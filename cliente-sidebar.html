@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<aside class="cliente-sidebar"
+       th:fragment="menu(paginaActiva)">
+
+    <!-- ==========================================
+         1. IDENTIDAD DEL SISTEMA
+         ========================================== -->
+
+    <div class="cliente-brand">
+
+        FIDNESS <span>WEB</span>
+
+    </div>
+
+    <!-- ==========================================
+         2. DASHBOARD
+         ========================================== -->
+
+    <a th:href="@{/cliente/dashboard}"
+       th:classappend="${paginaActiva == 'dashboard'
+                       ? 'active' : ''}">
+
+        <i class="bi bi-speedometer2"></i>
+
+        Dashboard
+
+    </a>
+
+    <!-- ==========================================
+         3. PERFIL PERSONAL
+         ========================================== -->
+
+    <a th:href="@{/cliente/perfil}"
+       th:classappend="${paginaActiva == 'perfil'
+                       ? 'active' : ''}">
+
+        <i class="bi bi-person-circle"></i>
+
+        Mi perfil
+
+    </a>
+
+    <!-- ==========================================
+         4. MEMBRESIA
+         ========================================== -->
+
+    <a th:href="@{/cliente/membresia}"
+       th:classappend="${paginaActiva == 'membresia'
+                       ? 'active' : ''}">
+
+        <i class="bi bi-credit-card"></i>
+
+        Mi membresía
+
+    </a>
+
+    <!-- ==========================================
+         5. RUTINA DE ENTRENAMIENTO
+         ========================================== -->
+
+    <a th:href="@{/cliente/rutina}"
+       th:classappend="${paginaActiva == 'rutina'
+                       ? 'active' : ''}">
+
+        <i class="bi bi-clipboard-data"></i>
+
+        Mi rutina
+
+    </a>
+
+    <!-- ==========================================
+         6. RESERVAR CLASES
+         ========================================== -->
+
+    <a th:href="@{/cliente/reservas/disponibles}"
+       th:classappend="${paginaActiva == 'reservar'
+                       ? 'active' : ''}">
+
+        <i class="bi bi-calendar-plus"></i>
+
+        Reservar clases
+
+    </a>
+
+    <!-- ==========================================
+         7. MIS RESERVAS
+         ========================================== -->
+
+    <a th:href="@{/cliente/reservas/mis-reservas}"
+       th:classappend="${paginaActiva == 'reservas'
+                       ? 'active' : ''}">
+
+        <i class="bi bi-calendar-check"></i>
+
+        Mis reservas
+
+    </a>
+
+    <!-- ==========================================
+         8. CERRAR SESION
+         ========================================== -->
+
+    <form th:action="@{/logout}"
+          method="post"
+          class="mt-4">
+
+        <button type="submit"
+                class="cliente-logout">
+
+            <i class="bi bi-box-arrow-right"></i>
+
+            Cerrar sesión
+
+        </button>
+
+    </form>
+
+</aside>
+
+</body>
+
+</html>

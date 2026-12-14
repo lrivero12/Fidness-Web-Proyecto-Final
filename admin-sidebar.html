@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<aside class="sidebar"
+       th:fragment="sidebar(seccion)">
+
+    <div class="sidebar-brand">
+        FIDNESS <span>WEB</span>
+    </div>
+
+    <a th:href="@{/admin/dashboard}"
+       th:classappend="${seccion == 'dashboard'}
+           ? 'active' : ''">
+
+        <i class="bi bi-speedometer2"></i>
+        Dashboard
+    </a>
+
+    <a th:href="@{/admin/clientes}"
+       th:classappend="${seccion == 'clientes'}
+           ? 'active' : ''">
+
+        <i class="bi bi-people"></i>
+        Gestión de clientes
+    </a>
+
+    <a th:href="@{/admin/entrenadores}"
+       th:classappend="${seccion == 'entrenadores'}
+           ? 'active' : ''">
+
+        <i class="bi bi-person-badge"></i>
+        Gestión de entrenadores
+    </a>
+
+    <a th:href="@{/admin/ejercicios}"
+       th:classappend="${seccion == 'ejercicios'}
+           ? 'active' : ''">
+
+        <i class="bi bi-activity"></i>
+        Gestión de ejercicios
+    </a>
+
+    <a th:href="@{/admin/categorias}"
+       th:classappend="${seccion == 'categorias'}
+           ? 'active' : ''">
+
+        <i class="bi bi-tags"></i>
+        Gestión de categorías
+    </a>
+
+    <!-- NUEVO: MEMBRESIAS -->
+
+    <a th:href="@{/admin/membresias}"
+       th:classappend="${seccion == 'membresias'}
+           ? 'active' : ''">
+
+        <i class="bi bi-credit-card"></i>
+        Gestión de membresías
+    </a>
+
+    <!-- NUEVO: ASIGNACIONES -->
+
+    <a th:href="@{/admin/membresias/asignaciones}"
+       th:classappend="${seccion == 'asignaciones'}
+           ? 'active' : ''">
+
+        <i class="bi bi-person-check"></i>
+        Asignar membresías
+    </a>
+
+    <!-- CERRAR SESION -->
+
+    <form th:action="@{/logout}"
+          method="post"
+          class="logout-form">
+
+        <button type="submit"
+                class="logout-btn">
+
+            <i class="bi bi-box-arrow-right"></i>
+            Cerrar sesión
+
+        </button>
+
+    </form>
+
+</aside>
+
+</body>
+</html>

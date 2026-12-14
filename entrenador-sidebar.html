@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+    <aside class="entrenador-sidebar"
+           th:fragment="menu(paginaActiva)">
+
+        <!-- LOGOTIPO -->
+
+        <div class="entrenador-brand">
+            FIDNESS <span>WEB</span>
+        </div>
+
+        <!-- DASHBOARD -->
+
+        <a th:href="@{/entrenador/dashboard}"
+           th:classappend="${paginaActiva == 'dashboard' ? 'active' : ''}">
+
+            <i class="bi bi-speedometer2"></i>
+            Dashboard
+
+        </a>
+
+        <!-- AGENDA -->
+
+        <a th:href="@{/entrenador/clases/agenda}"
+           th:classappend="${paginaActiva == 'agenda' ? 'active' : ''}">
+
+            <i class="bi bi-calendar-week"></i>
+            Mi agenda
+
+        </a>
+
+        <!-- CLASES -->
+
+        <a th:href="@{/entrenador/clases}"
+           th:classappend="${paginaActiva == 'clases' ? 'active' : ''}">
+
+            <i class="bi bi-journal-text"></i>
+            Mis clases
+
+        </a>
+
+        <!-- SOLICITUDES -->
+
+        <a th:href="@{/entrenador/solicitudes}"
+           th:classappend="${paginaActiva == 'solicitudes' ? 'active' : ''}">
+
+            <i class="bi bi-clipboard-check"></i>
+            Solicitudes
+
+        </a>
+
+        <!-- ASISTENTES -->
+
+        <a th:href="@{/entrenador/asistentes}"
+           th:classappend="${paginaActiva == 'asistentes' ? 'active' : ''}">
+
+            <i class="bi bi-people"></i>
+            Asistentes
+
+        </a>
+
+        <!-- GESTIÓN DE EJERCICIOS -->
+
+        <a th:href="@{/entrenador/ejercicios}"
+           th:classappend="${paginaActiva == 'ejercicios' ? 'active' : ''}">
+
+            <i class="bi bi-activity"></i>
+            Gestión de ejercicios
+
+        </a>
+
+        <!-- RUTINAS -->
+
+        <a th:href="@{/entrenador/rutinas}"
+           th:classappend="${paginaActiva == 'rutinas' ? 'active' : ''}">
+
+            <i class="bi bi-clipboard-data"></i>
+            Mis rutinas
+
+        </a>
+
+        <!-- ASIGNACIONES -->
+
+        <a th:href="@{/entrenador/rutinas/asignaciones}"
+           th:classappend="${paginaActiva == 'asignaciones' ? 'active' : ''}">
+
+            <i class="bi bi-person-check"></i>
+            Asignar rutinas
+
+        </a>
+
+        <!-- CERRAR SESIÓN -->
+
+        <form th:action="@{/logout}"
+              method="post"
+              class="mt-4">
+
+            <button type="submit"
+                    class="entrenador-logout">
+
+                <i class="bi bi-box-arrow-right"></i>
+                Cerrar sesión
+
+            </button>
+
+        </form>
+
+    </aside>
+
+</body>
+
+</html>
