@@ -1,0 +1,363 @@
+/* ==========================================
+   FIDNESS WEB
+   MENU LATERAL DEL CLIENTE
+   ========================================== */
+
+
+/* ==========================================
+   1. VARIABLES GENERALES
+   ========================================== */
+
+:root {
+
+    --cliente-sidebar-width: 240px;
+
+    --cliente-sidebar-background: #162846;
+
+    --cliente-sidebar-text: #e2e8f0;
+
+    --cliente-sidebar-primary: #2563eb;
+
+    --cliente-sidebar-brand: #60a5fa;
+
+    --cliente-sidebar-logout: #fca5a5;
+
+}
+
+
+/* ==========================================
+   2. CONTENEDOR PRINCIPAL
+   ========================================== */
+
+.cliente-sidebar {
+
+    position: fixed;
+
+    top: 0;
+
+    left: 0;
+
+    width: var(--cliente-sidebar-width);
+
+    height: 100vh;
+
+    background: var(--cliente-sidebar-background);
+
+    padding: 25px 12px;
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+    box-sizing: border-box;
+
+    z-index: 1000;
+
+}
+
+
+/* ==========================================
+   3. IDENTIDAD VISUAL
+   ========================================== */
+
+.cliente-brand {
+
+    color: #ffffff;
+
+    font-size: 25px;
+
+    font-weight: bold;
+
+    margin-bottom: 40px;
+
+    white-space: nowrap;
+
+}
+
+.cliente-brand span {
+
+    color: var(--cliente-sidebar-brand);
+
+}
+
+
+/* ==========================================
+   4. ENLACES DE NAVEGACION
+   ========================================== */
+
+.cliente-sidebar a {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    color: var(--cliente-sidebar-text);
+
+    padding: 14px 12px;
+
+    margin-bottom: 8px;
+
+    text-decoration: none;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+
+    transition:
+
+        background-color .2s ease,
+
+        color .2s ease;
+
+}
+
+
+/* ==========================================
+   5. ICONOS
+   ========================================== */
+
+.cliente-sidebar a i {
+
+    font-size: 16px;
+
+    min-width: 18px;
+
+    flex-shrink: 0;
+
+}
+
+
+/* ==========================================
+   6. ESTADO ACTIVO Y HOVER
+   ========================================== */
+
+.cliente-sidebar a:hover,
+
+.cliente-sidebar a.active {
+
+    background: var(--cliente-sidebar-primary);
+
+    color: #ffffff;
+
+}
+
+
+/* ==========================================
+   7. ACCESIBILIDAD
+   ========================================== */
+
+.cliente-sidebar a:focus-visible,
+
+.cliente-logout:focus-visible {
+
+    outline: 2px solid #93c5fd;
+
+    outline-offset: 2px;
+
+}
+
+
+/* ==========================================
+   8. BOTON CERRAR SESION
+   ========================================== */
+
+.cliente-logout {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    background: transparent;
+
+    border: none;
+
+    color: var(--cliente-sidebar-logout);
+
+    text-align: left;
+
+    padding: 14px 12px;
+
+    width: 100%;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition:
+
+        background-color .2s ease,
+
+        color .2s ease;
+
+}
+
+.cliente-logout i {
+
+    font-size: 16px;
+
+    min-width: 18px;
+
+    flex-shrink: 0;
+
+}
+
+.cliente-logout:hover {
+
+    background: rgba(239, 68, 68, .15);
+
+    color: #ffffff;
+
+}
+
+
+/* ==========================================
+   9. BARRA DE DESPLAZAMIENTO
+   ========================================== */
+
+.cliente-sidebar::-webkit-scrollbar {
+
+    width: 6px;
+
+}
+
+.cliente-sidebar::-webkit-scrollbar-track {
+
+    background: transparent;
+
+}
+
+.cliente-sidebar::-webkit-scrollbar-thumb {
+
+    background: rgba(255, 255, 255, .2);
+
+    border-radius: 10px;
+
+}
+
+.cliente-sidebar::-webkit-scrollbar-thumb:hover {
+
+    background: rgba(255, 255, 255, .35);
+
+}
+
+
+/* ==========================================
+   10. CONTENIDO PRINCIPAL
+   ========================================== */
+
+body .main-content {
+
+    margin-left: var(--cliente-sidebar-width);
+
+    padding: 32px;
+
+    min-height: 100vh;
+
+    min-width: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+/* ==========================================
+   11. DISEÑO RESPONSIVO PARA TABLETAS
+   ========================================== */
+
+@media (min-width: 769px)
+       and (max-width: 1200px) {
+
+    body .main-content {
+
+        padding: 24px;
+
+    }
+
+}
+
+
+/* ==========================================
+   12. DISEÑO RESPONSIVO PARA MOVILES
+   ========================================== */
+
+@media (max-width: 768px) {
+
+    .cliente-sidebar {
+
+        position: static;
+
+        width: 100%;
+
+        height: auto;
+
+        padding: 20px 12px;
+
+    }
+
+    .cliente-brand {
+
+        margin-bottom: 20px;
+
+    }
+
+    .cliente-sidebar a {
+
+        padding: 12px;
+
+        margin-bottom: 5px;
+
+    }
+
+    body .main-content {
+
+        margin-left: 0;
+
+        padding: 20px;
+
+    }
+
+}
+
+
+/* ==========================================
+   13. PANTALLAS PEQUEÑAS
+   ========================================== */
+
+@media (max-width: 480px) {
+
+    .cliente-brand {
+
+        font-size: 23px;
+
+    }
+
+    body .main-content {
+
+        padding: 15px;
+
+    }
+
+}
+
+
+/* ==========================================
+   14. REDUCCION DE ANIMACIONES
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cliente-sidebar a,
+
+    .cliente-logout {
+
+        transition: none;
+
+    }
+
+}

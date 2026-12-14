@@ -1,0 +1,228 @@
+/* ==========================================
+   FIDNESS WEB - MODULO DE MEMBRESIAS
+========================================== */
+
+/* MENU LATERAL COMPARTIDO */
+
+@import url("./admin-sidebar.css");
+
+/* ==========================================
+   ESTILOS GENERALES
+========================================== */
+
+body {
+    margin: 0;
+    background: #f1f5f9;
+    font-family: Arial, sans-serif;
+    color: #14213d;
+}
+
+/* ==========================================
+   ENCABEZADOS
+========================================== */
+
+.page-title {
+    font-weight: bold;
+    color: #14213d;
+}
+
+.page-subtitle {
+    color: #64748b;
+}
+
+/* ==========================================
+   TARJETAS
+========================================== */
+
+.content-card,
+.form-card,
+.stat-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+}
+
+.content-card {
+    margin-bottom: 25px;
+}
+
+.form-card {
+    max-width: 950px;
+    padding: 35px;
+}
+
+.section-title {
+    font-weight: bold;
+    color: #14213d;
+    margin-bottom: 20px;
+}
+
+/* ==========================================
+   ESTADISTICAS
+========================================== */
+
+.stat-card {
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.stat-label {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.stat-number {
+    font-size: 32px;
+    font-weight: bold;
+    color: #14213d;
+    margin: 0;
+}
+
+.stat-icon {
+    font-size: 30px;
+    color: #2563eb;
+}
+
+/* ==========================================
+   TABLAS
+========================================== */
+
+.table thead th {
+    background: #f8fafc;
+    color: #475569;
+    padding: 15px;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 15px;
+    vertical-align: middle;
+    border-color: #e2e8f0;
+}
+
+.table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.description-cell {
+    min-width: 180px;
+    max-width: 320px;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   FORMULARIOS
+========================================== */
+
+.form-label {
+    font-weight: 600;
+    color: #334155;
+}
+
+.form-control,
+.form-select {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.12);
+}
+
+.required-field {
+    color: #dc2626;
+}
+
+/* ==========================================
+   BOTONES
+========================================== */
+
+.btn-primary {
+    background: #2563eb;
+    border-color: #2563eb;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+/* ==========================================
+   RESUMEN DE MEMBRESIA
+========================================== */
+
+.membership-summary {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.summary-label {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.summary-value {
+    font-weight: bold;
+    color: #14213d;
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+.membership-price {
+    color: #16a34a;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* ==========================================
+   ESTADO VACIO
+========================================== */
+
+.empty-state {
+    text-align: center;
+    padding: 35px 15px;
+    color: #64748b;
+}
+
+.empty-state > i {
+    font-size: 38px;
+    color: #94a3b8;
+}
+
+/* ==========================================
+   DISENO RESPONSIVO
+========================================== */
+
+@media (max-width: 768px) {
+
+    .content-card,
+    .form-card,
+    .stat-card {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .content-card,
+    .form-card,
+    .stat-card {
+        padding: 15px;
+    }
+
+}
