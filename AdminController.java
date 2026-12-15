@@ -1,4 +1,3 @@
-
 package com.fidness.web.controller;
 
 import com.fidness.web.repository.UsuarioRepository;
@@ -8,8 +7,15 @@ import com.fidness.web.repository.CategoriaRepository;
 import com.fidness.web.repository.EjercicioRepository;
 import com.fidness.web.repository.ClaseRepository;
 import com.fidness.web.repository.ReservaRepository;
+import com.fidness.web.repository.MembresiaRepository;
+import com.fidness.web.repository.RutinaRepository;
+import com.fidness.web.repository.ClienteRutinaRepository;
+
+import com.fidness.web.service.ClienteMembresiaService;
 
 import com.fidness.web.domain.Clase;
+import com.fidness.web.domain.Rutina;
+import com.fidness.web.domain.ClienteRutina;
 
 import java.time.LocalDateTime;
 import java.util.Comparator;
@@ -25,6 +31,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/admin")
 public class AdminController {
 
+    // ==========================================
+    // REPOSITORIOS
+    // ==========================================
+
     private final UsuarioRepository usuarioRepository;
     private final ClienteRepository clienteRepository;
     private final EntrenadorRepository entrenadorRepository;
@@ -33,6 +43,20 @@ public class AdminController {
     private final ClaseRepository claseRepository;
     private final ReservaRepository reservaRepository;
 
+    private final MembresiaRepository membresiaRepository;
+    private final RutinaRepository rutinaRepository;
+    private final ClienteRutinaRepository clienteRutinaRepository;
+
+    // ==========================================
+    // SERVICIOS
+    // ==========================================
+
+    private final ClienteMembresiaService clienteMembresiaService;
+
+    // ==========================================
+    // CONSTRUCTOR
+    // ==========================================
+
     public AdminController(
             UsuarioRepository usuarioRepository,
             ClienteRepository clienteRepository,
@@ -40,7 +64,11 @@ public class AdminController {
             CategoriaRepository categoriaRepository,
             EjercicioRepository ejercicioRepository,
             ClaseRepository claseRepository,
-            ReservaRepository reservaRepository) {
+            ReservaRepository reservaRepository,
+            MembresiaRepository membresiaRepository,
+            RutinaRepository rutinaRepository,
+            ClienteRutinaRepository clienteRutinaRepository,
+            ClienteMembresiaService clienteMembresiaService) {
 
         this.usuarioRepository = usuarioRepository;
         this.clienteRepository = clienteRepository;
@@ -49,6 +77,12 @@ public class AdminController {
         this.ejercicioRepository = ejercicioRepository;
         this.claseRepository = claseRepository;
         this.reservaRepository = reservaRepository;
+
+        this.membresiaRepository = membresiaRepository;
+        this.rutinaRepository = rutinaRepository;
+        this.clienteRutinaRepository = clienteRutinaRepository;
+
+        this.clienteMembresiaService = clienteMembresiaService;
     }
 
     // ==========================================
@@ -59,7 +93,7 @@ public class AdminController {
     public String mostrarDashboard(Model model) {
 
         // ==========================================
-        // 1. ESTADÍSTICAS DE USUARIOS
+        // 1. ESTADISTICAS DE USUARIOS
         // ==========================================
 
         model.addAttribute(
@@ -78,7 +112,7 @@ public class AdminController {
         );
 
         // ==========================================
-        // 2. CATEGORÍAS Y EJERCICIOS
+        // 2. CATEGORIAS Y EJERCICIOS
         // ==========================================
 
         model.addAttribute(
@@ -92,7 +126,7 @@ public class AdminController {
         );
 
         // ==========================================
-        // 3. ESTADÍSTICAS DE CLASES
+        // 3. ESTADISTICAS DE CLASES
         // ==========================================
 
         List<Clase> clases = claseRepository.findAll();
@@ -125,7 +159,7 @@ public class AdminController {
         );
 
         // ==========================================
-        // 4. ESTADÍSTICAS DE RESERVAS
+        // 4. ESTADISTICAS DE RESERVAS
         // ==========================================
 
         model.addAttribute(
@@ -134,7 +168,138 @@ public class AdminController {
         );
 
         // ==========================================
-        // 5. BUSCAR PRÓXIMA CLASE PROGRAMADA
+        // 5. ESTADISTICAS DE MEMBRESIAS
+        // ==========================================
+
+        long totalMembresias =
+                membresiaRepository.count();
+
+        long membresiasVigentes =
+                clienteMembresiaService.contarVigentes();
+
+        long membresiasProximasAVencer =
+                clienteMembresiaService.contarProximasAVencer();
+
+        long membresiasVencidas =
+                clienteMembresiaService.contarVencidas();
+
+        model.addAttribute(
+                "totalMembresias",
+                totalMembresias
+        );
+
+        model.addAttribute(
+                "membresiasVigentes",
+                membresiasVigentes
+        );
+
+        model.addAttribute(
+                "membresiasProximasAVencer",
+                membresiasProximasAVencer
+        );
+
+        model.addAttribute(
+                "membresiasVencidas",
+                membresiasVencidas
+        );
+
+        // ==========================================
+        // 6. ESTADISTICAS DE RUTINAS
+        // ==========================================
+
+        List<Rutina> rutinas =
+                rutinaRepository.findAll();
+
+        long totalRutinas = rutinas.size();
+
+        long rutinasActivas = rutinas.stream()
+                .filter(r ->
+                        Boolean.TRUE.equals(r.getEstado()))
+                .count();
+
+        long rutinasInactivas = rutinas.stream()
+                .filter(r ->
+                        !Boolean.TRUE.equals(r.getEstado()))
+                .count();
+
+        model.addAttribute(
+                "totalRutinas",
+                totalRutinas
+        );
+
+        model.addAttribute(
+                "rutinasActivas",
+                rutinasActivas
+        );
+
+        model.addAttribute(
+                "rutinasInactivas",
+                rutinasInactivas
+        );
+
+        // ==========================================
+        // 7. ESTADISTICAS DE RUTINAS ASIGNADAS
+        // ==========================================
+
+        List<ClienteRutina> asignacionesRutinas =
+                clienteRutinaRepository.findAll();
+
+        long totalRutinasAsignadas =
+                asignacionesRutinas.size();
+
+        long rutinasVigentes =
+                asignacionesRutinas.stream()
+                        .filter(ClienteRutina::isVigente)
+                        .count();
+
+        long rutinasPendientes =
+                asignacionesRutinas.stream()
+                        .filter(r ->
+                                "PENDIENTE".equals(
+                                        r.getEstadoActual()))
+                        .count();
+
+        long rutinasFinalizadas =
+                asignacionesRutinas.stream()
+                        .filter(r ->
+                                "FINALIZADA".equals(
+                                        r.getEstadoActual()))
+                        .count();
+
+        long rutinasCanceladas =
+                asignacionesRutinas.stream()
+                        .filter(r ->
+                                "CANCELADA".equals(
+                                        r.getEstadoActual()))
+                        .count();
+
+        model.addAttribute(
+                "totalRutinasAsignadas",
+                totalRutinasAsignadas
+        );
+
+        model.addAttribute(
+                "rutinasVigentes",
+                rutinasVigentes
+        );
+
+        model.addAttribute(
+                "rutinasPendientes",
+                rutinasPendientes
+        );
+
+        model.addAttribute(
+                "rutinasFinalizadas",
+                rutinasFinalizadas
+        );
+
+        model.addAttribute(
+                "rutinasCanceladas",
+                rutinasCanceladas
+        );
+
+        // ==========================================
+        // 8. BUSCAR PROXIMA CLASE PROGRAMADA
         // ==========================================
 
         LocalDateTime ahora = LocalDateTime.now();
@@ -169,7 +334,7 @@ public class AdminController {
         );
 
         // ==========================================
-        // 6. TÍTULO DEL DASHBOARD
+        // 9. TITULO DEL DASHBOARD
         // ==========================================
 
         model.addAttribute(

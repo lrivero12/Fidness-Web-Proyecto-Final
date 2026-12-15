@@ -1,10 +1,10 @@
-
 package com.fidness.web.controller;
 
 import com.fidness.web.domain.Entrenador;
 import com.fidness.web.domain.Reserva;
-import com.fidness.web.repository.EntrenadorRepository;
+
 import com.fidness.web.repository.ReservaRepository;
+import com.fidness.web.service.UsuarioAutenticadoService;
 
 import java.util.List;
 
@@ -18,45 +18,27 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/entrenador/asistentes")
 public class AsistenteController {
 
+    // ==========================================
+    // 1. DEPENDENCIAS
+    // ==========================================
+
     private final ReservaRepository reservaRepository;
-    private final EntrenadorRepository entrenadorRepository;
+
+    private final UsuarioAutenticadoService
+            usuarioAutenticadoService;
 
     // ==========================================
-    // 1. CONSTRUCTOR
+    // 2. CONSTRUCTOR
     // ==========================================
 
     public AsistenteController(
             ReservaRepository reservaRepository,
-            EntrenadorRepository entrenadorRepository) {
+            UsuarioAutenticadoService usuarioAutenticadoService) {
 
         this.reservaRepository = reservaRepository;
-        this.entrenadorRepository = entrenadorRepository;
-    }
 
-    // ==========================================
-    // 2. OBTENER ENTRENADOR AUTENTICADO
-    // ==========================================
-
-    private Entrenador obtenerEntrenador(
-            Authentication authentication) {
-
-        if (authentication == null
-                || !authentication.isAuthenticated()) {
-
-            throw new IllegalStateException(
-                    "Debes iniciar sesión."
-            );
-        }
-
-        String correo = authentication.getName();
-
-        return entrenadorRepository
-                .findByUsuarioCorreoIgnoreCase(correo)
-                .orElseThrow(() ->
-                        new IllegalStateException(
-                                "No se encontró el entrenador autenticado."
-                        )
-                );
+        this.usuarioAutenticadoService =
+                usuarioAutenticadoService;
     }
 
     // ==========================================
@@ -68,19 +50,48 @@ public class AsistenteController {
             Authentication authentication,
             Model model) {
 
-        Entrenador entrenador =
-                obtenerEntrenador(authentication);
+        // ==========================================
+        // 3.1. VALIDAR ENTRENADOR AUTENTICADO
+        // ==========================================
 
-        // Consultar solamente reservas confirmadas
-        // de las clases del entrenador autenticado.
+        Entrenador entrenador = usuarioAutenticadoService
+                .obtenerEntrenador(authentication);
+
+        Integer idEntrenador =
+                entrenador.getIdEntrenador();
+
+        // ==========================================
+        // 3.2. CONSULTAR ASISTENTES AUTORIZADOS
+        // ==========================================
+
+        // Se consultan exclusivamente las reservas:
+        //
+        // - Correspondientes al entrenador autenticado.
+        // - Con estado CONFIRMADA.
+        // - Ordenadas por fecha y hora de la clase.
 
         List<Reserva> asistentes = reservaRepository
                 .findByClaseEntrenadorIdEntrenadorAndEstadoOrderByClaseFechaAscClaseHoraInicioAsc(
-                        entrenador.getIdEntrenador(),
+                        idEntrenador,
                         "CONFIRMADA"
                 );
 
-        // Datos para la vista HTML
+        // ==========================================
+        // 3.3. CALCULAR TOTAL DE ASISTENTES
+        // ==========================================
+
+        long totalAsistentes = asistentes.size();
+
+        // ==========================================
+        // 3.4. OBTENER INFORMACION DEL ENTRENADOR
+        // ==========================================
+
+        String nombreEntrenador =
+                entrenador.getUsuario().getNombre();
+
+        // ==========================================
+        // 3.5. ENVIAR INFORMACION A LA VISTA
+        // ==========================================
 
         model.addAttribute(
                 "asistentes",
@@ -89,13 +100,27 @@ public class AsistenteController {
 
         model.addAttribute(
                 "totalAsistentes",
-                asistentes.size()
+                totalAsistentes
         );
 
         model.addAttribute(
                 "nombreEntrenador",
-                entrenador.getUsuario().getNombre()
+                nombreEntrenador
         );
+
+        model.addAttribute(
+                "entrenador",
+                entrenador
+        );
+
+        model.addAttribute(
+                "titulo",
+                "Asistentes confirmados"
+        );
+
+        // ==========================================
+        // 3.6. CARGAR VISTA
+        // ==========================================
 
         return "entrenador/asistentes/listar";
     }
