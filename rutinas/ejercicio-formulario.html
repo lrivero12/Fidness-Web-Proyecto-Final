@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${titulo + ' | Fidness Web'}">
+        Configurar ejercicio | Fidness Web
+    </title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        /* =====================================
+           1. ESTILOS GENERALES
+        ===================================== */
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            font-family: Arial, sans-serif;
+            color: #14213d;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #14213d;
+        }
+
+        .subtitle {
+            color: #64748b;
+        }
+
+        /* =====================================
+           2. TARJETAS
+        ===================================== */
+
+        .content-card {
+            background: white;
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        /* =====================================
+           3. INFORMACIÓN DE LA RUTINA
+        ===================================== */
+
+        .routine-box {
+            background: linear-gradient(
+                135deg,
+                #162846,
+                #1e40af
+            );
+            color: white;
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .routine-label {
+            font-size: 13px;
+            color: #bfdbfe;
+            margin-bottom: 5px;
+        }
+
+        .routine-value {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .routine-box hr {
+            border-color: #93c5fd;
+        }
+
+        /* =====================================
+           4. FORMULARIO
+        ===================================== */
+
+        .form-label {
+            font-weight: 600;
+            color: #14213d;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 8px;
+            padding: 11px 12px;
+            border-color: #dbe2ea;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+
+        .form-text {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .required {
+            color: #dc2626;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .input-group-text {
+            background: #f8fafc;
+            border-color: #dbe2ea;
+            color: #64748b;
+        }
+
+        /* =====================================
+           5. RESUMEN DEL EJERCICIO
+        ===================================== */
+
+        .summary-box {
+            background: linear-gradient(
+                135deg,
+                #1e40af,
+                #2563eb
+            );
+            color: white;
+            padding: 24px;
+            border-radius: 14px;
+            margin-bottom: 24px;
+        }
+
+        .summary-label {
+            color: #dbeafe;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .summary-value {
+            font-size: 25px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .selected-exercise {
+            background: rgba(255,255,255,0.12);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .selected-exercise-name {
+            font-size: 18px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        /* =====================================
+           6. INFORMACIÓN Y RECOMENDACIONES
+        ===================================== */
+
+        .info-box {
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-left: 4px solid #2563eb;
+            color: #1e40af;
+            border-radius: 10px;
+            padding: 16px;
+            font-size: 14px;
+        }
+
+        .recommendation {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .recommendation-icon {
+            background: #eff6ff;
+            color: #2563eb;
+            width: 35px;
+            height: 35px;
+            min-width: 35px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* =====================================
+           7. BOTONES Y MENSAJES
+        ===================================== */
+
+        .btn {
+            border-radius: 8px;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            border-color: #1d4ed8;
+        }
+
+        .alert {
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        /* =====================================
+           8. PIE DE PÁGINA
+        ===================================== */
+
+        .footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 30px;
+            padding: 15px 0;
+        }
+
+        /* =====================================
+           9. DISEÑO RESPONSIVO
+        ===================================== */
+
+        @media (max-width: 768px) {
+
+            .page-title {
+                font-size: 26px;
+            }
+
+            .content-card,
+            .routine-box,
+            .summary-box {
+                padding: 20px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .content-card,
+            .routine-box,
+            .summary-box {
+                padding: 15px;
+            }
+
+            .summary-value {
+                font-size: 21px;
+            }
+
+        }
+
+    </style>
+
+    <!-- MENÚ LATERAL REUTILIZABLE -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/entrenador-sidebar.css}">
+
+</head>
+
+<body>
+
+    <!-- ========================================= -->
+    <!-- MENÚ LATERAL DEL ENTRENADOR -->
+    <!-- ========================================= -->
+
+    <aside th:replace="~{fragments/entrenador-sidebar :: menu('rutinas')}">
+    </aside>
+
+    <!-- ========================================= -->
+    <!-- CONTENIDO PRINCIPAL -->
+    <!-- ========================================= -->
+
+    <main class="main-content">
+
+        <!-- ===================================== -->
+        <!-- ENCABEZADO -->
+        <!-- ===================================== -->
+
+        <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-3 mb-4">
+
+            <div>
+
+                <h1 class="page-title"
+                    th:text="${titulo}">
+
+                    Agregar ejercicio
+
+                </h1>
+
+                <p class="subtitle mb-0"
+                   th:text="${editando
+                       ? 'Modifica la configuración del ejercicio seleccionado.'
+                       : 'Incorpora un ejercicio al programa de entrenamiento.'}">
+                </p>
+
+            </div>
+
+            <a th:href="@{/entrenador/rutinas/detalle/{id}(id=${rutina.idRutina})}"
+               class="btn btn-outline-secondary">
+
+                <i class="bi bi-arrow-left"></i>
+
+                Volver a la rutina
+
+            </a>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- MENSAJES DE ERROR -->
+        <!-- ===================================== -->
+
+        <div th:if="${error != null}"
+             class="alert alert-danger alert-dismissible fade show"
+             role="alert">
+
+            <i class="bi bi-exclamation-triangle me-2"></i>
+
+            <span th:text="${error}"></span>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- INFORMACIÓN DE LA RUTINA -->
+        <!-- ===================================== -->
+
+        <section class="routine-box">
+
+            <div class="d-flex justify-content-between
+                        align-items-start flex-wrap gap-3">
+
+                <div>
+
+                    <div class="routine-label">
+
+                        <i class="bi bi-clipboard-data"></i>
+
+                        Programa de entrenamiento
+
+                    </div>
+
+                    <h3 class="fw-bold mb-0"
+                        th:text="${rutina.nombre}">
+
+                        Hipertrofia Upper / Lower
+
+                    </h3>
+
+                </div>
+
+                <span th:if="${rutina.estado}"
+                      class="badge bg-success">
+
+                    Activa
+
+                </span>
+
+                <span th:unless="${rutina.estado}"
+                      class="badge bg-secondary">
+
+                    Inactiva
+
+                </span>
+
+            </div>
+
+            <hr>
+
+            <div class="row g-3">
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="routine-label">
+                        Objetivo
+                    </div>
+
+                    <div class="routine-value"
+                         th:text="${rutina.objetivo}">
+                    </div>
+
+                </div>
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="routine-label">
+                        Nivel
+                    </div>
+
+                    <div class="routine-value"
+                         th:text="${rutina.nivel}">
+                    </div>
+
+                </div>
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="routine-label">
+                        Frecuencia
+                    </div>
+
+                    <div class="routine-value"
+                         th:text="${rutina.diasSemana + ' días/semana'}">
+                    </div>
+
+                </div>
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="routine-label">
+                        Duración
+                    </div>
+
+                    <div class="routine-value"
+                         th:text="${rutina.duracionSemanas + ' semanas'}">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ===================================== -->
+        <!-- DISTRIBUCIÓN DEL CONTENIDO -->
+        <!-- ===================================== -->
+
+        <div class="row g-4">
+
+            <!-- ================================= -->
+            <!-- FORMULARIO PRINCIPAL -->
+            <!-- ================================= -->
+
+            <div class="col-xl-8">
+
+                <section class="content-card">
+
+                    <h5 class="fw-bold mb-4">
+
+                        <i class="bi bi-activity text-primary"></i>
+
+                        Configuración del ejercicio
+
+                    </h5>
+
+                    <form th:action="@{/entrenador/rutinas/{idRutina}/ejercicios/guardar(idRutina=${rutina.idRutina})}"
+                          method="post">
+
+                        <!-- IDENTIFICADOR DEL REGISTRO -->
+
+                        <input type="hidden"
+                               name="idRutinaEjercicio"
+                               th:value="${registro.idRutinaEjercicio}">
+
+                        <!-- ===================== -->
+                        <!-- SELECCIONAR EJERCICIO -->
+                        <!-- ===================== -->
+
+                        <div class="mb-4">
+
+                            <label for="idEjercicio"
+                                   class="form-label">
+
+                                Ejercicio
+
+                                <span class="required">*</span>
+
+                            </label>
+
+                            <select id="idEjercicio"
+                                    name="idEjercicio"
+                                    class="form-select"
+                                    required>
+
+                                <option value="">
+
+                                    Selecciona un ejercicio
+
+                                </option>
+
+                                <option th:each="ejercicio : ${ejerciciosDisponibles}"
+                                        th:value="${ejercicio.idEjercicio}"
+                                        th:text="${ejercicio.nombre}"
+                                        th:selected="${idEjercicio == ejercicio.idEjercicio}">
+                                </option>
+
+                            </select>
+
+                            <div class="form-text">
+
+                                Selecciona un ejercicio activo
+                                del catálogo del gimnasio.
+
+                            </div>
+
+                        </div>
+
+                        <!-- CATÁLOGO VACÍO -->
+
+                        <div th:if="${#lists.isEmpty(ejerciciosDisponibles)}"
+                             class="alert alert-warning">
+
+                            <i class="bi bi-exclamation-triangle"></i>
+
+                            No existen ejercicios activos en el catálogo.
+                            Es necesario registrar o activar ejercicios
+                            antes de continuar.
+
+                        </div>
+
+                        <!-- ===================== -->
+                        <!-- DÍA Y ORDEN -->
+                        <!-- ===================== -->
+
+                        <div class="row g-4 mb-4">
+
+                            <!-- DÍA DE ENTRENAMIENTO -->
+
+                            <div class="col-md-6">
+
+                                <label for="dia"
+                                       class="form-label">
+
+                                    Día de entrenamiento
+
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <select id="dia"
+                                        name="dia"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">
+
+                                        Selecciona un día
+
+                                    </option>
+
+                                    <option th:each="diaDisponible : ${dias}"
+                                            th:value="${diaDisponible}"
+                                            th:text="${'Día ' + diaDisponible}"
+                                            th:selected="${registro.dia == diaDisponible}">
+                                    </option>
+
+                                </select>
+
+                                <div class="form-text">
+
+                                    Día al que pertenece el ejercicio.
+
+                                </div>
+
+                            </div>
+
+                            <!-- ORDEN -->
+
+                            <div class="col-md-6">
+
+                                <label for="orden"
+                                       class="form-label">
+
+                                    Orden de ejecución
+
+                                </label>
+
+                                <input type="number"
+                                       id="orden"
+                                       name="orden"
+                                       class="form-control"
+                                       th:value="${registro.orden}"
+                                       min="1"
+                                       step="1"
+                                       placeholder="Automático">
+
+                                <div class="form-text">
+
+                                    Deja el campo vacío para que
+                                    el sistema asigne el orden.
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <hr class="my-4">
+
+                        <!-- ===================== -->
+                        <!-- PARÁMETROS -->
+                        <!-- ===================== -->
+
+                        <h6 class="fw-bold mb-4">
+
+                            <i class="bi bi-sliders text-primary"></i>
+
+                            Parámetros de entrenamiento
+
+                        </h6>
+
+                        <div class="row g-4 mb-4">
+
+                            <!-- SERIES -->
+
+                            <div class="col-md-4">
+
+                                <label for="series"
+                                       class="form-label">
+
+                                    Series
+
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <input type="number"
+                                       id="series"
+                                       name="series"
+                                       class="form-control"
+                                       th:value="${registro.series}"
+                                       min="1"
+                                       step="1"
+                                       required>
+
+                                <div class="form-text">
+
+                                    Cantidad de series.
+
+                                </div>
+
+                            </div>
+
+                            <!-- REPETICIONES -->
+
+                            <div class="col-md-4">
+
+                                <label for="repeticiones"
+                                       class="form-label">
+
+                                    Repeticiones
+
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <input type="text"
+                                       id="repeticiones"
+                                       name="repeticiones"
+                                       class="form-control"
+                                       th:value="${registro.repeticiones}"
+                                       maxlength="30"
+                                       placeholder="Ejemplo: 8-12"
+                                       required>
+
+                                <div class="form-text">
+
+                                    Ejemplos: 10, 8-12, 12-15.
+
+                                </div>
+
+                            </div>
+
+                            <!-- DESCANSO -->
+
+                            <div class="col-md-4">
+
+                                <label for="descansoSegundos"
+                                       class="form-label">
+
+                                    Descanso
+
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <div class="input-group">
+
+                                    <input type="number"
+                                           id="descansoSegundos"
+                                           name="descansoSegundos"
+                                           class="form-control"
+                                           th:value="${registro.descansoSegundos}"
+                                           min="0"
+                                           step="1"
+                                           required>
+
+                                    <span class="input-group-text">
+
+                                        seg.
+
+                                    </span>
+
+                                </div>
+
+                                <div class="form-text">
+
+                                    Descanso entre series.
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ===================== -->
+                        <!-- OBSERVACIONES -->
+                        <!-- ===================== -->
+
+                        <div class="mb-4">
+
+                            <label for="observaciones"
+                                   class="form-label">
+
+                                Observaciones
+
+                            </label>
+
+                            <textarea id="observaciones"
+                                      name="observaciones"
+                                      class="form-control"
+                                      rows="5"
+                                      th:text="${registro.observaciones}"
+                                      placeholder="Incluye indicaciones sobre técnica, intensidad, ejecución o recomendaciones específicas..."></textarea>
+
+                            <div class="form-text">
+
+                                Estas indicaciones estarán disponibles
+                                para el cliente al consultar su rutina.
+
+                            </div>
+
+                        </div>
+
+                        <!-- INFORMACIÓN DE CREACIÓN -->
+
+                        <div th:unless="${editando}"
+                             class="info-box mb-4">
+
+                            <i class="bi bi-info-circle"></i>
+
+                            Al guardar el ejercicio, el sistema
+                            actualizará los indicadores y el progreso
+                            de configuración de la rutina.
+
+                        </div>
+
+                        <!-- INFORMACIÓN DE EDICIÓN -->
+
+                        <div th:if="${editando}"
+                             class="info-box mb-4">
+
+                            <i class="bi bi-pencil-square"></i>
+
+                            Estás modificando un ejercicio existente.
+                            Los cambios se aplicarán a su configuración
+                            dentro de esta rutina.
+
+                        </div>
+
+                        <p class="small text-muted mb-0">
+
+                            <span class="required">*</span>
+
+                            Campos obligatorios.
+
+                        </p>
+
+                        <hr class="my-4">
+
+                        <!-- ===================== -->
+                        <!-- BOTONES -->
+                        <!-- ===================== -->
+
+                        <div class="d-flex justify-content-end
+                                    flex-wrap gap-2">
+
+                            <a th:href="@{/entrenador/rutinas/detalle/{id}(id=${rutina.idRutina})}"
+                               class="btn btn-outline-secondary">
+
+                                <i class="bi bi-x-circle"></i>
+
+                                Cancelar
+
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-primary"
+                                    th:disabled="${#lists.isEmpty(ejerciciosDisponibles)}">
+
+                                <i class="bi bi-floppy"></i>
+
+                                <span th:text="${editando
+                                    ? 'Guardar cambios'
+                                    : 'Agregar ejercicio'}">
+
+                                    Agregar ejercicio
+
+                                </span>
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+            <!-- ================================= -->
+            <!-- PANEL DERECHO -->
+            <!-- ================================= -->
+
+            <div class="col-xl-4">
+
+                <!-- ============================= -->
+                <!-- RESUMEN DINÁMICO -->
+                <!-- ============================= -->
+
+                <section class="summary-box">
+
+                    <h5 class="fw-bold mb-4">
+
+                        <i class="bi bi-clipboard-check"></i>
+
+                        Resumen del ejercicio
+
+                    </h5>
+
+                    <div aria-live="polite">
+
+                        <div class="selected-exercise">
+
+                            <div class="summary-label">
+
+                                Ejercicio seleccionado
+
+                            </div>
+
+                            <div class="selected-exercise-name"
+                                 id="resumenEjercicio">
+
+                                Sin seleccionar
+
+                            </div>
+
+                        </div>
+
+                        <div class="row g-4">
+
+                            <!-- DÍA -->
+
+                            <div class="col-6">
+
+                                <div class="summary-label">
+
+                                    Día
+
+                                </div>
+
+                                <div class="summary-value"
+                                     id="resumenDia">
+
+                                    —
+
+                                </div>
+
+                            </div>
+
+                            <!-- ORDEN -->
+
+                            <div class="col-6">
+
+                                <div class="summary-label">
+
+                                    Orden
+
+                                </div>
+
+                                <div class="summary-value"
+                                     id="resumenOrden">
+
+                                    Auto.
+
+                                </div>
+
+                            </div>
+
+                            <!-- SERIES -->
+
+                            <div class="col-6">
+
+                                <div class="summary-label">
+
+                                    Series
+
+                                </div>
+
+                                <div class="summary-value"
+                                     id="resumenSeries">
+
+                                    3
+
+                                </div>
+
+                            </div>
+
+                            <!-- REPETICIONES -->
+
+                            <div class="col-6">
+
+                                <div class="summary-label">
+
+                                    Repeticiones
+
+                                </div>
+
+                                <div class="summary-value"
+                                     id="resumenRepeticiones">
+
+                                    10-12
+
+                                </div>
+
+                            </div>
+
+                            <!-- DESCANSO -->
+
+                            <div class="col-12">
+
+                                <div class="summary-label">
+
+                                    Descanso entre series
+
+                                </div>
+
+                                <div class="summary-value"
+                                     id="resumenDescanso">
+
+                                    60 s
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- ============================= -->
+                <!-- GUÍA DE CONFIGURACIÓN -->
+                <!-- ============================= -->
+
+                <section class="content-card">
+
+                    <h5 class="fw-bold mb-4">
+
+                        <i class="bi bi-info-circle text-primary"></i>
+
+                        Guía de configuración
+
+                    </h5>
+
+                    <!-- ORDEN -->
+
+                    <div class="recommendation">
+
+                        <div class="recommendation-icon">
+
+                            <i class="bi bi-sort-numeric-down"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>Orden de ejecución</strong>
+
+                            <p class="small text-muted mb-0">
+
+                                Define la posición del ejercicio
+                                dentro de la sesión de entrenamiento.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- SERIES -->
+
+                    <div class="recommendation">
+
+                        <div class="recommendation-icon">
+
+                            <i class="bi bi-layers"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>Series</strong>
+
+                            <p class="small text-muted mb-0">
+
+                                Establece el número de bloques
+                                de repeticiones que debe realizar
+                                el cliente.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- REPETICIONES -->
+
+                    <div class="recommendation">
+
+                        <div class="recommendation-icon">
+
+                            <i class="bi bi-arrow-repeat"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>Repeticiones</strong>
+
+                            <p class="small text-muted mb-0">
+
+                                Puedes indicar una cantidad fija
+                                o un rango de repeticiones.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- DESCANSO -->
+
+                    <div class="recommendation">
+
+                        <div class="recommendation-icon">
+
+                            <i class="bi bi-stopwatch"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>Descanso</strong>
+
+                            <p class="small text-muted mb-0">
+
+                                Configura el tiempo de recuperación
+                                entre las series, expresado
+                                en segundos.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- OBSERVACIONES -->
+
+                    <div class="recommendation mb-0">
+
+                        <div class="recommendation-icon">
+
+                            <i class="bi bi-chat-left-text"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>Observaciones</strong>
+
+                            <p class="small text-muted mb-0">
+
+                                Incluye recomendaciones específicas
+                                sobre la ejecución del ejercicio.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- ============================= -->
+                <!-- CONFIGURACIÓN DE LA RUTINA -->
+                <!-- ============================= -->
+
+                <div class="info-box">
+
+                    <div class="d-flex align-items-start gap-2">
+
+                        <i class="bi bi-calendar-check fs-5"></i>
+
+                        <div>
+
+                            <strong>
+
+                                Completar la rutina
+
+                            </strong>
+
+                            <p class="mb-0 mt-2">
+
+                                Recuerda configurar al menos un
+                                ejercicio en cada día de entrenamiento
+                                antes de asignar la rutina a un cliente.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- PIE DE PÁGINA -->
+        <!-- ===================================== -->
+
+        <footer class="footer">
+
+            © 2026 Fidness Web |
+            Sistema de gestión integral de gimnasio
+
+        </footer>
+
+    </main>
+
+    <!-- ========================================= -->
+    <!-- BOOTSTRAP JAVASCRIPT -->
+    <!-- ========================================= -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- ========================================= -->
+    <!-- RESUMEN DINÁMICO DEL EJERCICIO -->
+    <!-- ========================================= -->
+
+    <script>
+
+        const ejercicioInput =
+                document.getElementById("idEjercicio");
+
+        const diaInput =
+                document.getElementById("dia");
+
+        const ordenInput =
+                document.getElementById("orden");
+
+        const seriesInput =
+                document.getElementById("series");
+
+        const repeticionesInput =
+                document.getElementById("repeticiones");
+
+        const descansoInput =
+                document.getElementById("descansoSegundos");
+
+        function actualizarResumen() {
+
+            const ejercicioSeleccionado =
+                    ejercicioInput.value
+                    ? ejercicioInput.options[
+                        ejercicioInput.selectedIndex
+                      ].textContent.trim()
+                    : "Sin seleccionar";
+
+            document.getElementById("resumenEjercicio")
+                    .textContent = ejercicioSeleccionado;
+
+            document.getElementById("resumenDia")
+                    .textContent = diaInput.value
+                    ? "Día " + diaInput.value
+                    : "—";
+
+            document.getElementById("resumenOrden")
+                    .textContent = ordenInput.value
+                    ? ordenInput.value
+                    : "Auto.";
+
+            document.getElementById("resumenSeries")
+                    .textContent = seriesInput.value || "—";
+
+            document.getElementById("resumenRepeticiones")
+                    .textContent =
+                    repeticionesInput.value.trim() || "—";
+
+            document.getElementById("resumenDescanso")
+                    .textContent = descansoInput.value !== ""
+                    ? descansoInput.value + " s"
+                    : "—";
+
+        }
+
+        [
+            ejercicioInput,
+            diaInput,
+            ordenInput,
+            seriesInput,
+            repeticionesInput,
+            descansoInput
+
+        ].forEach(function (campo) {
+
+            campo.addEventListener(
+                    "input",
+                    actualizarResumen
+            );
+
+            campo.addEventListener(
+                    "change",
+                    actualizarResumen
+            );
+
+        });
+
+        actualizarResumen();
+
+    </script>
+
+</body>
+
+</html>

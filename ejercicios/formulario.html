@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${titulo} + ' | Fidness Web'">
+        Formulario de ejercicio | Fidness Web
+    </title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            font-family: Arial, sans-serif;
+            color: #14213d;
+        }
+
+        .page-title {
+            font-size: 30px;
+            font-weight: 700;
+            color: #14213d;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .breadcrumb {
+            font-size: 14px;
+        }
+
+        .breadcrumb a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        /* ======================================
+           TARJETAS
+           ====================================== */
+
+        .content-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #14213d;
+            margin-bottom: 8px;
+        }
+
+        .section-description {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        /* ======================================
+           FORMULARIO
+           ====================================== */
+
+        .form-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        .required-field {
+            color: #dc2626;
+        }
+
+        .form-control,
+        .form-select {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            min-height: 44px;
+            font-size: 14px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .form-text {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .character-counter {
+            font-size: 12px;
+            color: #94a3b8;
+            text-align: right;
+            margin-top: 5px;
+        }
+
+        .form-section {
+            margin-bottom: 28px;
+        }
+
+        .form-section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #14213d;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        /* ======================================
+           BOTONES
+           ====================================== */
+
+        .btn {
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            border-color: #1d4ed8;
+        }
+
+        /* ======================================
+           ESTADOS
+           ====================================== */
+
+        .status-badge {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status-inactive {
+            background: #e2e8f0;
+            color: #64748b;
+        }
+
+        /* ======================================
+           VISTA PREVIA DE IMAGEN
+           ====================================== */
+
+        .image-preview-container {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 230px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-preview {
+            width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .image-placeholder {
+            color: #64748b;
+            text-align: center;
+        }
+
+        .image-placeholder i {
+            display: block;
+            font-size: 42px;
+            color: #94a3b8;
+            margin-bottom: 12px;
+        }
+
+        /* ======================================
+           INFORMACION COMPLEMENTARIA
+           ====================================== */
+
+        .information-card {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+            padding: 22px;
+            color: #1e40af;
+            margin-bottom: 24px;
+        }
+
+        .information-card h6 {
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .information-card p,
+        .information-card li {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .warning-card {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 12px;
+            padding: 20px;
+            color: #92400e;
+            margin-bottom: 24px;
+        }
+
+        .warning-card h6 {
+            font-weight: 700;
+        }
+
+        .warning-card p {
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        .guide-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .guide-icon {
+            flex-shrink: 0;
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            background: #eff6ff;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .guide-item h6 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .guide-item p {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .page-footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 13px;
+            padding: 12px 0;
+        }
+
+        @media (max-width: 576px) {
+
+            .page-title {
+                font-size: 24px;
+            }
+
+            .content-card {
+                padding: 18px;
+            }
+
+        }
+
+    </style>
+
+    <!-- ESTILOS COMPARTIDOS -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/entrenador-sidebar.css}">
+
+</head>
+
+<body>
+
+<!-- ==========================================
+     MENU LATERAL COMPARTIDO
+     ========================================== -->
+
+<aside th:replace="~{fragments/entrenador-sidebar :: menu('ejercicios')}">
+</aside>
+
+<main class="main-content">
+
+    <!-- ======================================
+         NAVEGACION
+         ====================================== -->
+
+    <nav aria-label="breadcrumb">
+
+        <ol class="breadcrumb mb-4">
+
+            <li class="breadcrumb-item">
+
+                <a th:href="@{/entrenador/dashboard}">
+                    Dashboard
+                </a>
+
+            </li>
+
+            <li class="breadcrumb-item">
+
+                <a th:href="@{/entrenador/ejercicios}">
+                    Gestión de ejercicios
+                </a>
+
+            </li>
+
+            <li class="breadcrumb-item active"
+                aria-current="page"
+                th:text="${editando}
+                    ? 'Editar ejercicio'
+                    : 'Nuevo ejercicio'">
+
+                Nuevo ejercicio
+
+            </li>
+
+        </ol>
+
+    </nav>
+
+    <!-- ======================================
+         ENCABEZADO
+         ====================================== -->
+
+    <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+
+            <h2 class="page-title"
+                th:text="${titulo}">
+
+                Nuevo ejercicio
+
+            </h2>
+
+            <p class="page-subtitle mb-0"
+               th:text="${editando}
+                   ? 'Actualiza la información técnica del ejercicio.'
+                   : 'Registra un nuevo ejercicio para el catálogo de entrenamiento.'">
+            </p>
+
+        </div>
+
+        <a th:href="@{/entrenador/ejercicios}"
+           class="btn btn-outline-secondary">
+
+            <i class="bi bi-arrow-left me-1"></i>
+
+            Regresar al catálogo
+
+        </a>
+
+    </div>
+
+    <!-- ======================================
+         MENSAJES
+         ====================================== -->
+
+    <div th:if="${mensajeError}"
+         class="alert alert-danger alert-dismissible fade show"
+         role="alert">
+
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+        <span th:text="${mensajeError}"></span>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Cerrar">
+        </button>
+
+    </div>
+
+    <div th:if="${mensaje}"
+         class="alert alert-success alert-dismissible fade show"
+         role="alert">
+
+        <i class="bi bi-check-circle-fill me-2"></i>
+
+        <span th:text="${mensaje}"></span>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Cerrar">
+        </button>
+
+    </div>
+
+    <div class="row g-4">
+
+        <!-- ==================================
+             COLUMNA PRINCIPAL
+             ================================== -->
+
+        <div class="col-xl-8">
+
+            <div class="content-card">
+
+                <div class="d-flex justify-content-between
+                            align-items-center flex-wrap gap-2 mb-4">
+
+                    <div>
+
+                        <h5 class="section-title">
+
+                            <i class="bi bi-activity text-primary me-2"></i>
+
+                            Información del ejercicio
+
+                        </h5>
+
+                        <p class="section-description mb-0">
+
+                            Los campos marcados con asterisco
+                            son obligatorios.
+
+                        </p>
+
+                    </div>
+
+                    <!-- ESTADO ACTUAL -->
+
+                    <div th:if="${editando}">
+
+                        <span th:if="${ejercicio.estado}"
+                              class="status-badge status-active">
+
+                            <i class="bi bi-check-circle me-1"></i>
+
+                            Activo
+
+                        </span>
+
+                        <span th:unless="${ejercicio.estado}"
+                              class="status-badge status-inactive">
+
+                            <i class="bi bi-slash-circle me-1"></i>
+
+                            Inactivo
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- ==================================
+                     FORMULARIO
+                     ================================== -->
+
+                <form id="ejercicioForm"
+                      th:action="@{/entrenador/ejercicios/guardar}"
+                      th:object="${ejercicio}"
+                      method="post">
+
+                    <input type="hidden"
+                           th:field="*{idEjercicio}">
+
+                    <!-- ERRORES GENERALES -->
+
+                    <div th:if="${#fields.hasGlobalErrors()}"
+                         class="alert alert-danger">
+
+                        <div th:each="errorGlobal : ${#fields.globalErrors()}"
+                             th:text="${errorGlobal}">
+                        </div>
+
+                    </div>
+
+                    <!-- ==================================
+                         DATOS GENERALES
+                         ================================== -->
+
+                    <div class="form-section">
+
+                        <h6 class="form-section-title">
+
+                            <i class="bi bi-card-list text-primary me-2"></i>
+
+                            Datos generales
+
+                        </h6>
+
+                        <!-- NOMBRE -->
+
+                        <div class="mb-4">
+
+                            <label for="nombre"
+                                   class="form-label">
+
+                                Nombre del ejercicio
+
+                                <span class="required-field">*</span>
+
+                            </label>
+
+                            <input type="text"
+                                   id="nombre"
+                                   th:field="*{nombre}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('nombre')}
+                                       ? 'is-invalid' : ''"
+                                   maxlength="100"
+                                   placeholder="Ejemplo: Press de banca con mancuernas"
+                                   required>
+
+                            <div class="invalid-feedback"
+                                 th:errors="*{nombre}">
+                            </div>
+
+                            <div class="character-counter">
+
+                                <span id="contadorNombre">0</span>/100
+
+                            </div>
+
+                            <div class="form-text">
+
+                                Utiliza un nombre claro y específico
+                                que permita identificar el ejercicio.
+
+                            </div>
+
+                        </div>
+
+                        <div class="row g-3">
+
+                            <!-- CATEGORIA -->
+
+                            <div class="col-md-6">
+
+                                <label for="categoria"
+                                       class="form-label">
+
+                                    Categoría
+
+                                    <span class="required-field">*</span>
+
+                                </label>
+
+                                <select id="categoria"
+                                        th:field="*{categoria.idCategoria}"
+                                        class="form-select"
+                                        th:classappend="${#fields.hasErrors('categoria.idCategoria') or #fields.hasErrors('categoria')}
+                                            ? 'is-invalid' : ''"
+                                        required>
+
+                                    <option value="">
+
+                                        Selecciona una categoría
+
+                                    </option>
+
+                                    <option th:each="categoriaDisponible : ${categorias}"
+                                            th:value="${categoriaDisponible.idCategoria}"
+                                            th:text="${categoriaDisponible.nombre
+                                                + (categoriaDisponible.estado
+                                                    ? ''
+                                                    : ' (Inactiva)')}">
+
+                                    </option>
+
+                                </select>
+
+                                <div class="invalid-feedback"
+                                     th:if="${#fields.hasErrors('categoria.idCategoria')}"
+                                     th:errors="*{categoria.idCategoria}">
+                                </div>
+
+                                <div class="invalid-feedback"
+                                     th:if="${#fields.hasErrors('categoria')}"
+                                     th:errors="*{categoria}">
+                                </div>
+
+                                <div class="form-text">
+
+                                    Grupo muscular o tipo de actividad.
+
+                                </div>
+
+                            </div>
+
+                            <!-- NIVEL -->
+
+                            <div class="col-md-6">
+
+                                <label for="nivel"
+                                       class="form-label">
+
+                                    Nivel de dificultad
+
+                                    <span class="required-field">*</span>
+
+                                </label>
+
+                                <select id="nivel"
+                                        th:field="*{nivel}"
+                                        class="form-select"
+                                        th:classappend="${#fields.hasErrors('nivel')}
+                                            ? 'is-invalid' : ''"
+                                        required>
+
+                                    <option value="">
+
+                                        Selecciona un nivel
+
+                                    </option>
+
+                                    <option th:each="nivelDisponible : ${niveles}"
+                                            th:value="${nivelDisponible}"
+                                            th:text="${nivelDisponible}">
+                                    </option>
+
+                                </select>
+
+                                <div class="invalid-feedback"
+                                     th:errors="*{nivel}">
+                                </div>
+
+                                <div class="form-text">
+
+                                    Dificultad técnica del ejercicio.
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ==================================
+                         INFORMACION TECNICA
+                         ================================== -->
+
+                    <div class="form-section">
+
+                        <h6 class="form-section-title">
+
+                            <i class="bi bi-journal-text text-primary me-2"></i>
+
+                            Información técnica
+
+                        </h6>
+
+                        <!-- DESCRIPCION -->
+
+                        <div class="mb-4">
+
+                            <label for="descripcion"
+                                   class="form-label">
+
+                                Descripción del ejercicio
+
+                            </label>
+
+                            <textarea id="descripcion"
+                                      th:field="*{descripcion}"
+                                      class="form-control"
+                                      th:classappend="${#fields.hasErrors('descripcion')}
+                                          ? 'is-invalid' : ''"
+                                      rows="4"
+                                      placeholder="Describe el ejercicio, los músculos involucrados y sus principales beneficios."></textarea>
+
+                            <div class="invalid-feedback"
+                                 th:errors="*{descripcion}">
+                            </div>
+
+                            <div class="form-text">
+
+                                Explica el propósito del ejercicio
+                                y su aporte al entrenamiento.
+
+                            </div>
+
+                        </div>
+
+                        <!-- INSTRUCCIONES -->
+
+                        <div class="mb-3">
+
+                            <label for="instrucciones"
+                                   class="form-label">
+
+                                Instrucciones de ejecución
+
+                            </label>
+
+                            <textarea id="instrucciones"
+                                      th:field="*{instrucciones}"
+                                      class="form-control"
+                                      th:classappend="${#fields.hasErrors('instrucciones')}
+                                          ? 'is-invalid' : ''"
+                                      rows="7"
+                                      placeholder="1. Adopta la posición inicial.
+2. Realiza el movimiento de forma controlada.
+3. Mantén una técnica adecuada.
+4. Regresa a la posición inicial."></textarea>
+
+                            <div class="invalid-feedback"
+                                 th:errors="*{instrucciones}">
+                            </div>
+
+                            <div class="form-text">
+
+                                Incluye recomendaciones de postura,
+                                respiración, técnica y seguridad.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ==================================
+                         IMAGEN DEL EJERCICIO
+                         ================================== -->
+
+                    <div class="form-section">
+
+                        <h6 class="form-section-title">
+
+                            <i class="bi bi-image text-primary me-2"></i>
+
+                            Imagen de referencia
+
+                        </h6>
+
+                        <div class="mb-3">
+
+                            <label for="imagen"
+                                   class="form-label">
+
+                                URL o ruta de la imagen
+
+                            </label>
+
+                            <div class="input-group">
+
+                                <span class="input-group-text bg-white">
+
+                                    <i class="bi bi-link-45deg"></i>
+
+                                </span>
+
+                                <input type="text"
+                                       id="imagen"
+                                       th:field="*{imagen}"
+                                       class="form-control"
+                                       th:classappend="${#fields.hasErrors('imagen')}
+                                           ? 'is-invalid' : ''"
+                                       maxlength="255"
+                                       placeholder="https://ejemplo.com/ejercicio.jpg">
+
+                                <div class="invalid-feedback"
+                                     th:errors="*{imagen}">
+                                </div>
+
+                            </div>
+
+                            <div class="character-counter">
+
+                                <span id="contadorImagen">0</span>/255
+
+                            </div>
+
+                            <div class="form-text">
+
+                                Campo opcional. Puedes utilizar una
+                                URL HTTPS o una ruta de imagen
+                                disponible dentro de Fidness Web.
+
+                            </div>
+
+                        </div>
+
+                        <button type="button"
+                                id="btnVistaPrevia"
+                                class="btn btn-sm btn-outline-primary">
+
+                            <i class="bi bi-eye me-1"></i>
+
+                            Actualizar vista previa
+
+                        </button>
+
+                    </div>
+
+                    <!-- ==================================
+                         BOTONES
+                         ================================== -->
+
+                    <hr class="my-4">
+
+                    <div class="d-flex justify-content-end
+                                flex-wrap gap-2">
+
+                        <a th:href="@{/entrenador/ejercicios}"
+                           class="btn btn-outline-secondary px-4">
+
+                            <i class="bi bi-x-circle me-1"></i>
+
+                            Cancelar
+
+                        </a>
+
+                        <button type="submit"
+                                class="btn btn-primary px-4">
+
+                            <i class="bi bi-save me-1"></i>
+
+                            <span th:text="${editando}
+                                ? 'Guardar cambios'
+                                : 'Registrar ejercicio'">
+
+                                Registrar ejercicio
+
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- ==================================
+             COLUMNA COMPLEMENTARIA
+             ================================== -->
+
+        <div class="col-xl-4">
+
+            <!-- VISTA PREVIA -->
+
+            <div class="content-card">
+
+                <h5 class="section-title">
+
+                    <i class="bi bi-image text-primary me-2"></i>
+
+                    Vista previa
+
+                </h5>
+
+                <p class="section-description mb-3">
+
+                    Imagen de referencia del ejercicio.
+
+                </p>
+
+                <div class="image-preview-container">
+
+                    <img id="vistaPreviaImagen"
+                         class="image-preview"
+                         alt="Imagen de referencia del ejercicio"
+                         referrerpolicy="no-referrer"
+                         hidden>
+
+                    <div id="imagenPlaceholder"
+                         class="image-placeholder">
+
+                        <i class="bi bi-image"></i>
+
+                        <span id="mensajeImagen">
+
+                            No se ha seleccionado una imagen.
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- GUIA PARA EL ENTRENADOR -->
+
+            <div class="content-card">
+
+                <h5 class="section-title mb-4">
+
+                    <i class="bi bi-lightbulb text-primary me-2"></i>
+
+                    Guía de registro
+
+                </h5>
+
+                <div class="guide-item">
+
+                    <div class="guide-icon">
+
+                        <i class="bi bi-pencil-square"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h6>Nombre descriptivo</h6>
+
+                        <p>
+
+                            Identifica el movimiento y su variante
+                            para evitar confusiones con otros ejercicios.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="guide-item">
+
+                    <div class="guide-icon">
+
+                        <i class="bi bi-tags"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h6>Categoría adecuada</h6>
+
+                        <p>
+
+                            Selecciona el grupo muscular principal
+                            o el tipo de actividad correspondiente.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="guide-item">
+
+                    <div class="guide-icon">
+
+                        <i class="bi bi-bar-chart"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h6>Nivel de dificultad</h6>
+
+                        <p>
+
+                            Considera la experiencia, coordinación
+                            y exigencia técnica del movimiento.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="guide-item mb-0">
+
+                    <div class="guide-icon">
+
+                        <i class="bi bi-shield-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h6>Técnica y seguridad</h6>
+
+                        <p>
+
+                            Proporciona instrucciones que ayuden
+                            al cliente a comprender la ejecución.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- INFORMACION PARA NUEVOS REGISTROS -->
+
+            <div class="information-card"
+                 th:unless="${editando}">
+
+                <h6>
+
+                    <i class="bi bi-info-circle-fill me-2"></i>
+
+                    Catálogo compartido
+
+                </h6>
+
+                <p>
+
+                    Los nuevos ejercicios se registrarán
+                    inicialmente como activos.
+
+                </p>
+
+                <p class="mb-0">
+
+                    Una vez registrados, estarán disponibles
+                    para los administradores y entrenadores,
+                    y podrán incorporarse a nuevas rutinas
+                    según las reglas del sistema.
+
+                </p>
+
+            </div>
+
+            <!-- ADVERTENCIA PARA EDICION -->
+
+            <div class="warning-card"
+                 th:if="${editando}">
+
+                <h6>
+
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+                    Consideración importante
+
+                </h6>
+
+                <p>
+
+                    Este ejercicio pertenece al catálogo
+                    compartido de Fidness Web.
+
+                    Las modificaciones realizadas pueden
+                    reflejarse en las rutinas existentes
+                    que utilizan este ejercicio.
+
+                    El estado actual del registro se conserva
+                    al guardar los cambios.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PIE DE PAGINA -->
+
+    <footer class="page-footer">
+
+        Fidness Web | Sistema de gestión integral de gimnasios
+
+    </footer>
+
+</main>
+
+<!-- ==========================================
+     BOOTSTRAP JAVASCRIPT
+     ========================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+<script>
+
+    document.addEventListener('DOMContentLoaded', function() {
+
+        const nombre = document.getElementById('nombre');
+
+        const imagen = document.getElementById('imagen');
+
+        const contadorNombre =
+            document.getElementById('contadorNombre');
+
+        const contadorImagen =
+            document.getElementById('contadorImagen');
+
+        const vistaPrevia =
+            document.getElementById('vistaPreviaImagen');
+
+        const placeholder =
+            document.getElementById('imagenPlaceholder');
+
+        const mensajeImagen =
+            document.getElementById('mensajeImagen');
+
+        const formulario =
+            document.getElementById('ejercicioForm');
+
+        const btnVistaPrevia =
+            document.getElementById('btnVistaPrevia');
+
+        // ======================================
+        // CONTADORES DE CARACTERES
+        // ======================================
+
+        function actualizarContadores() {
+
+            contadorNombre.textContent =
+                nombre.value.length;
+
+            contadorImagen.textContent =
+                imagen.value.length;
+
+        }
+
+        nombre.addEventListener(
+            'input',
+            actualizarContadores
+        );
+
+        imagen.addEventListener(
+            'input',
+            actualizarContadores
+        );
+
+        actualizarContadores();
+
+        // ======================================
+        // MOSTRAR IMAGEN NO DISPONIBLE
+        // ======================================
+
+        function mostrarPlaceholder(mensaje) {
+
+            vistaPrevia.hidden = true;
+
+            placeholder.hidden = false;
+
+            mensajeImagen.textContent = mensaje;
+
+        }
+
+        // ======================================
+        // VISTA PREVIA DE IMAGEN
+        // ======================================
+
+        function actualizarVistaPrevia() {
+
+            const ruta = imagen.value.trim();
+
+            if (ruta === '') {
+
+                vistaPrevia.removeAttribute('src');
+
+                mostrarPlaceholder(
+                    'No se ha seleccionado una imagen.'
+                );
+
+                return;
+
+            }
+
+            try {
+
+                const url = new URL(
+                    ruta,
+                    window.location.origin + '/'
+                );
+
+                const permitida =
+                    url.protocol === 'https:' ||
+                    (
+                        url.origin === window.location.origin &&
+                        url.protocol === window.location.protocol
+                    );
+
+                if (!permitida) {
+
+                    mostrarPlaceholder(
+                        'Utiliza una URL HTTPS o una ruta local válida.'
+                    );
+
+                    return;
+
+                }
+
+                mostrarPlaceholder(
+                    'Cargando imagen...'
+                );
+
+                vistaPrevia.src = url.href;
+
+            } catch (error) {
+
+                mostrarPlaceholder(
+                    'La dirección de la imagen no es válida.'
+                );
+
+            }
+
+        }
+
+        vistaPrevia.addEventListener('load', function() {
+
+            vistaPrevia.hidden = false;
+
+            placeholder.hidden = true;
+
+        });
+
+        vistaPrevia.addEventListener('error', function() {
+
+            mostrarPlaceholder(
+                'No fue posible cargar la imagen.'
+            );
+
+        });
+
+        btnVistaPrevia.addEventListener(
+            'click',
+            actualizarVistaPrevia
+        );
+
+        imagen.addEventListener(
+            'change',
+            actualizarVistaPrevia
+        );
+
+        // Cargar imagen existente durante la edición
+
+        actualizarVistaPrevia();
+
+        // ======================================
+        // VALIDACION ANTES DE GUARDAR
+        // ======================================
+
+        nombre.addEventListener('input', function() {
+
+            nombre.setCustomValidity('');
+
+        });
+
+        formulario.addEventListener('submit', function(evento) {
+
+            nombre.value = nombre.value.trim();
+
+            imagen.value = imagen.value.trim();
+
+            if (nombre.value === '') {
+
+                evento.preventDefault();
+
+                nombre.setCustomValidity(
+                    'El nombre del ejercicio es obligatorio.'
+                );
+
+                nombre.reportValidity();
+
+                return;
+
+            }
+
+            nombre.setCustomValidity('');
+
+            if (!formulario.checkValidity()) {
+
+                evento.preventDefault();
+
+                formulario.reportValidity();
+
+                return;
+
+            }
+
+            const confirmar = window.confirm(
+                '¿Deseas guardar la información de este ejercicio en el catálogo compartido?'
+            );
+
+            if (!confirmar) {
+
+                evento.preventDefault();
+
+            }
+
+        });
+
+    });
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Gestión de ejercicios | Fidness Web</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            font-family: Arial, sans-serif;
+            color: #14213d;
+        }
+
+        .page-title {
+            font-size: 30px;
+            font-weight: 700;
+            color: #14213d;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .breadcrumb {
+            font-size: 14px;
+        }
+
+        .breadcrumb a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        /* ======================================
+           TARJETAS ESTADISTICAS
+           ====================================== */
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 22px;
+            height: 100%;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 23px;
+            margin-bottom: 16px;
+        }
+
+        .icon-blue {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .icon-green {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .icon-gray {
+            background: #e2e8f0;
+            color: #64748b;
+        }
+
+        .icon-purple {
+            background: #ede9fe;
+            color: #7c3aed;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 6px;
+        }
+
+        .stat-value {
+            font-size: 30px;
+            font-weight: 700;
+            color: #14213d;
+            margin: 0;
+        }
+
+        /* ======================================
+           TARJETAS DE CONTENIDO
+           ====================================== */
+
+        .content-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 24px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #14213d;
+        }
+
+        .section-description {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        /* ======================================
+           FILTROS
+           ====================================== */
+
+        .form-label {
+            color: #334155;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-control,
+        .form-select {
+            border-color: #cbd5e1;
+            border-radius: 8px;
+            min-height: 43px;
+            font-size: 14px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+        }
+
+        /* ======================================
+           BOTONES
+           ====================================== */
+
+        .btn {
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            border-color: #1d4ed8;
+        }
+
+        /* ======================================
+           TABLA
+           ====================================== */
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            background: #f8fafc;
+            color: #475569;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 15px;
+            white-space: nowrap;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .table tbody td {
+            padding: 16px 15px;
+            vertical-align: middle;
+            font-size: 14px;
+            color: #334155;
+            border-color: #f1f5f9;
+        }
+
+        .exercise-name {
+            font-weight: 700;
+            color: #14213d;
+        }
+
+        .exercise-id {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .exercise-description {
+            color: #64748b;
+            font-size: 13px;
+            min-width: 180px;
+            max-width: 300px;
+            overflow-wrap: anywhere;
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: #eff6ff;
+            color: #1d4ed8;
+            padding: 6px 10px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .level-beginner {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .level-intermediate {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .level-advanced {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .level-other {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .status-active {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status-inactive {
+            background: #e2e8f0;
+            color: #64748b;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            min-width: 220px;
+        }
+
+        .actions form {
+            margin: 0;
+        }
+
+        /* ======================================
+           ESTADO VACIO
+           ====================================== */
+
+        .empty-state {
+            padding: 45px 20px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .empty-state-icon {
+            font-size: 45px;
+            color: #94a3b8;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        /* ======================================
+           VENTANAS MODALES
+           ====================================== */
+
+        .modal-content {
+            border: none;
+            border-radius: 16px;
+        }
+
+        .modal-header {
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            border-radius: 16px 16px 0 0;
+            padding: 22px;
+        }
+
+        .modal-title {
+            color: #14213d;
+            font-weight: 700;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .detail-label {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .detail-value {
+            color: #14213d;
+            font-weight: 600;
+        }
+
+        .detail-text {
+            color: #475569;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .exercise-image {
+            width: 100%;
+            max-height: 320px;
+            object-fit: contain;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+        }
+
+        .image-placeholder {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 35px;
+            color: #64748b;
+            text-align: center;
+        }
+
+        .image-placeholder i {
+            font-size: 38px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* ======================================
+           INFORMACION DEL CATALOGO
+           ====================================== */
+
+        .information-card {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+            padding: 20px;
+            color: #1e40af;
+            margin-bottom: 24px;
+        }
+
+        .information-card h6 {
+            font-weight: 700;
+        }
+
+        .information-card p {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .page-footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 13px;
+            padding: 12px 0;
+        }
+
+        @media (max-width: 576px) {
+
+            .page-title {
+                font-size: 24px;
+            }
+
+            .content-card {
+                padding: 18px;
+            }
+
+            .stat-card {
+                padding: 18px;
+            }
+
+            .stat-value {
+                font-size: 26px;
+            }
+        }
+
+    </style>
+
+    <!-- ESTILOS COMPARTIDOS DEL ENTRENADOR -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/entrenador-sidebar.css}">
+
+</head>
+
+<body>
+
+<!-- ==========================================
+     MENU LATERAL COMPARTIDO
+     ========================================== -->
+
+<aside th:replace="~{fragments/entrenador-sidebar :: menu('ejercicios')}">
+</aside>
+
+<main class="main-content">
+
+    <!-- ======================================
+         NAVEGACION
+         ====================================== -->
+
+    <nav aria-label="breadcrumb">
+
+        <ol class="breadcrumb mb-4">
+
+            <li class="breadcrumb-item">
+
+                <a th:href="@{/entrenador/dashboard}">
+                    Dashboard
+                </a>
+
+            </li>
+
+            <li class="breadcrumb-item active"
+                aria-current="page">
+
+                Gestión de ejercicios
+
+            </li>
+
+        </ol>
+
+    </nav>
+
+    <!-- ======================================
+         ENCABEZADO
+         ====================================== -->
+
+    <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+
+            <h2 class="page-title">
+                Gestión de ejercicios
+            </h2>
+
+            <p class="page-subtitle mb-0">
+
+                Consulta y administra los ejercicios
+                disponibles para tus programas de entrenamiento.
+
+            </p>
+
+        </div>
+
+        <a th:href="@{/entrenador/ejercicios/nuevo}"
+           class="btn btn-primary px-4 py-2">
+
+            <i class="bi bi-plus-circle me-1"></i>
+
+            Nuevo ejercicio
+
+        </a>
+
+    </div>
+
+    <!-- ======================================
+         MENSAJES
+         ====================================== -->
+
+    <div th:if="${mensaje}"
+         class="alert alert-success alert-dismissible fade show"
+         role="alert">
+
+        <i class="bi bi-check-circle-fill me-2"></i>
+
+        <span th:text="${mensaje}"></span>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Cerrar">
+        </button>
+
+    </div>
+
+    <div th:if="${mensajeError}"
+         class="alert alert-danger alert-dismissible fade show"
+         role="alert">
+
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+        <span th:text="${mensajeError}"></span>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Cerrar">
+        </button>
+
+    </div>
+
+    <!-- ======================================
+         INDICADORES ESTADISTICOS
+         ====================================== -->
+
+    <div class="row g-3 mb-4">
+
+        <!-- TOTAL EJERCICIOS -->
+
+        <div class="col-6 col-xl-3">
+
+            <div class="stat-card">
+
+                <div class="stat-icon icon-blue">
+
+                    <i class="bi bi-activity"></i>
+
+                </div>
+
+                <div class="stat-label">
+                    Total de ejercicios
+                </div>
+
+                <h3 class="stat-value"
+                    th:text="${totalEjercicios}">
+                    0
+                </h3>
+
+            </div>
+
+        </div>
+
+        <!-- EJERCICIOS ACTIVOS -->
+
+        <div class="col-6 col-xl-3">
+
+            <div class="stat-card">
+
+                <div class="stat-icon icon-green">
+
+                    <i class="bi bi-check-circle"></i>
+
+                </div>
+
+                <div class="stat-label">
+                    Ejercicios activos
+                </div>
+
+                <h3 class="stat-value"
+                    th:text="${totalActivos}">
+                    0
+                </h3>
+
+            </div>
+
+        </div>
+
+        <!-- EJERCICIOS INACTIVOS -->
+
+        <div class="col-6 col-xl-3">
+
+            <div class="stat-card">
+
+                <div class="stat-icon icon-gray">
+
+                    <i class="bi bi-slash-circle"></i>
+
+                </div>
+
+                <div class="stat-label">
+                    Ejercicios inactivos
+                </div>
+
+                <h3 class="stat-value"
+                    th:text="${totalInactivos}">
+                    0
+                </h3>
+
+            </div>
+
+        </div>
+
+        <!-- CATEGORIAS ACTIVAS -->
+
+        <div class="col-6 col-xl-3">
+
+            <div class="stat-card">
+
+                <div class="stat-icon icon-purple">
+
+                    <i class="bi bi-tags"></i>
+
+                </div>
+
+                <div class="stat-label">
+                    Categorías activas
+                </div>
+
+                <h3 class="stat-value"
+                    th:text="${totalCategoriasActivas}">
+                    0
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ======================================
+         BUSCADOR Y FILTROS
+         ====================================== -->
+
+    <div class="content-card">
+
+        <h5 class="section-title">
+
+            <i class="bi bi-funnel text-primary me-2"></i>
+
+            Buscar y filtrar ejercicios
+
+        </h5>
+
+        <p class="section-description mb-4">
+
+            Utiliza los filtros para localizar los ejercicios
+            que necesitas incorporar a tus rutinas.
+
+        </p>
+
+        <form th:action="@{/entrenador/ejercicios}"
+              method="get">
+
+            <div class="row g-3">
+
+                <!-- NOMBRE -->
+
+                <div class="col-md-6 col-xl-3">
+
+                    <label for="nombre"
+                           class="form-label">
+
+                        Nombre del ejercicio
+
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text bg-white">
+
+                            <i class="bi bi-search"></i>
+
+                        </span>
+
+                        <input type="text"
+                               id="nombre"
+                               name="nombre"
+                               class="form-control"
+                               th:value="${nombre}"
+                               maxlength="100"
+                               placeholder="Ejemplo: Sentadilla">
+
+                    </div>
+
+                </div>
+
+                <!-- CATEGORIA -->
+
+                <div class="col-md-6 col-xl-3">
+
+                    <label for="idCategoria"
+                           class="form-label">
+
+                        Categoría
+
+                    </label>
+
+                    <select id="idCategoria"
+                            name="idCategoria"
+                            class="form-select">
+
+                        <option value="">
+                            Todas las categorías
+                        </option>
+
+                        <option th:each="categoria : ${categorias}"
+                                th:value="${categoria.idCategoria}"
+                                th:text="${categoria.nombre
+                                    + (categoria.estado
+                                        ? ''
+                                        : ' (Inactiva)')}"
+                                th:selected="${idCategoria != null
+                                    && idCategoria == categoria.idCategoria}">
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- NIVEL -->
+
+                <div class="col-md-6 col-xl-3">
+
+                    <label for="nivel"
+                           class="form-label">
+
+                        Nivel de dificultad
+
+                    </label>
+
+                    <select id="nivel"
+                            name="nivel"
+                            class="form-select">
+
+                        <option value="">
+                            Todos los niveles
+                        </option>
+
+                        <option th:each="nivelDisponible : ${niveles}"
+                                th:value="${nivelDisponible}"
+                                th:text="${nivelDisponible}"
+                                th:selected="${nivel == nivelDisponible}">
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- ESTADO -->
+
+                <div class="col-md-6 col-xl-3">
+
+                    <label for="estado"
+                           class="form-label">
+
+                        Estado
+
+                    </label>
+
+                    <select id="estado"
+                            name="estado"
+                            class="form-select">
+
+                        <option value=""
+                                th:selected="${estado == null}">
+
+                            Todos los estados
+
+                        </option>
+
+                        <option value="true"
+                                th:selected="${estado != null
+                                    && estado == true}">
+
+                            Activos
+
+                        </option>
+
+                        <option value="false"
+                                th:selected="${estado != null
+                                    && estado == false}">
+
+                            Inactivos
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <!-- BOTONES DE FILTROS -->
+
+            <div class="d-flex flex-wrap gap-2 mt-4">
+
+                <button type="submit"
+                        class="btn btn-primary px-4">
+
+                    <i class="bi bi-search me-1"></i>
+
+                    Buscar ejercicios
+
+                </button>
+
+                <a th:href="@{/entrenador/ejercicios}"
+                   class="btn btn-outline-secondary px-4">
+
+                    <i class="bi bi-arrow-counterclockwise me-1"></i>
+
+                    Limpiar filtros
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- ======================================
+         LISTADO DE EJERCICIOS
+         ====================================== -->
+
+    <div class="content-card">
+
+        <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-2 mb-4">
+
+            <div>
+
+                <h5 class="section-title mb-1">
+
+                    <i class="bi bi-list-ul text-primary me-2"></i>
+
+                    Catálogo de ejercicios
+
+                </h5>
+
+                <p class="section-description mb-0">
+
+                    Mostrando
+
+                    <strong th:text="${totalResultados}">
+                        0
+                    </strong>
+
+                    de
+
+                    <strong th:text="${totalEjercicios}">
+                        0
+                    </strong>
+
+                    ejercicios registrados.
+
+                </p>
+
+            </div>
+
+            <span class="badge bg-light text-dark border px-3 py-2">
+
+                <i class="bi bi-database me-1"></i>
+
+                Catálogo compartido
+
+            </span>
+
+        </div>
+
+        <div class="table-responsive"
+             th:unless="${#lists.isEmpty(ejercicios)}">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Ejercicio</th>
+                        <th>Categoría</th>
+                        <th>Nivel</th>
+                        <th>Descripción</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="ejercicio : ${ejercicios}">
+
+                        <!-- NOMBRE -->
+
+                        <td>
+
+                            <div class="exercise-name"
+                                 th:text="${ejercicio.nombre}">
+                            </div>
+
+                            <div class="exercise-id">
+
+                                ID:
+
+                                <span th:text="${ejercicio.idEjercicio}">
+                                </span>
+
+                            </div>
+
+                        </td>
+
+                        <!-- CATEGORIA -->
+
+                        <td>
+
+                            <span class="category-badge"
+                                  th:text="${ejercicio.categoria != null
+                                      ? ejercicio.categoria.nombre
+                                      : 'Sin categoría'}">
+                            </span>
+
+                            <div th:if="${ejercicio.categoria != null
+                                         && !ejercicio.categoria.estado}"
+                                 class="small text-danger mt-1">
+
+                                Categoría inactiva
+
+                            </div>
+
+                        </td>
+
+                        <!-- NIVEL -->
+
+                        <td>
+
+                            <span class="level-badge"
+                                  th:classappend="${#strings.equalsIgnoreCase(
+                                      ejercicio.nivel, 'PRINCIPIANTE')}
+                                      ? 'level-beginner'
+                                      : (${#strings.equalsIgnoreCase(
+                                          ejercicio.nivel, 'INTERMEDIO')}
+                                          ? 'level-intermediate'
+                                          : (${#strings.equalsIgnoreCase(
+                                              ejercicio.nivel, 'AVANZADO')}
+                                              ? 'level-advanced'
+                                              : 'level-other'))"
+                                  th:text="${ejercicio.nivel}">
+
+                            </span>
+
+                        </td>
+
+                        <!-- DESCRIPCION -->
+
+                        <td>
+
+                            <div class="exercise-description"
+                                 th:text="${ejercicio.descripcion == null
+                                     || #strings.isEmpty(ejercicio.descripcion)
+                                     ? 'Sin descripción'
+                                     : (#strings.length(ejercicio.descripcion) > 100
+                                         ? #strings.substring(
+                                             ejercicio.descripcion, 0, 100) + '...'
+                                         : ejercicio.descripcion)}">
+                            </div>
+
+                        </td>
+
+                        <!-- ESTADO -->
+
+                        <td>
+
+                            <span th:if="${ejercicio.estado}"
+                                  class="status-badge status-active">
+
+                                <i class="bi bi-check-circle me-1"></i>
+
+                                Activo
+
+                            </span>
+
+                            <span th:unless="${ejercicio.estado}"
+                                  class="status-badge status-inactive">
+
+                                <i class="bi bi-slash-circle me-1"></i>
+
+                                Inactivo
+
+                            </span>
+
+                        </td>
+
+                        <!-- ACCIONES -->
+
+                        <td>
+
+                            <div class="actions">
+
+                                <!-- VER DETALLES -->
+
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-secondary"
+                                        data-bs-toggle="modal"
+                                        th:attr="data-bs-target=|#ejercicioModal${ejercicio.idEjercicio}|"
+                                        title="Ver detalles">
+
+                                    <i class="bi bi-eye"></i>
+
+                                    Ver
+
+                                </button>
+
+                                <!-- EDITAR -->
+
+                                <a th:href="@{/entrenador/ejercicios/editar/{id}
+                                   (id=${ejercicio.idEjercicio})}"
+                                   class="btn btn-sm btn-outline-primary">
+
+                                    <i class="bi bi-pencil-square"></i>
+
+                                    Editar
+
+                                </a>
+
+                                <!-- CAMBIAR ESTADO -->
+
+                                <form th:action="@{/entrenador/ejercicios/estado/{id}
+                                      (id=${ejercicio.idEjercicio})}"
+                                      method="post"
+                                      onsubmit="return confirm('¿Deseas cambiar el estado de este ejercicio? El cambio se aplicará al catálogo compartido.');">
+
+                                    <button type="submit"
+                                            class="btn btn-sm"
+                                            th:classappend="${ejercicio.estado}
+                                                ? 'btn-outline-danger'
+                                                : 'btn-outline-success'">
+
+                                        <i th:class="${ejercicio.estado}
+                                            ? 'bi bi-slash-circle'
+                                            : 'bi bi-check-circle'">
+                                        </i>
+
+                                        <span th:text="${ejercicio.estado}
+                                              ? 'Desactivar'
+                                              : 'Activar'">
+                                        </span>
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- ==================================
+             SIN RESULTADOS
+             ================================== -->
+
+        <div th:if="${#lists.isEmpty(ejercicios)}"
+             class="empty-state">
+
+            <i class="bi bi-search empty-state-icon"></i>
+
+            <h5 class="fw-bold">
+
+                No se encontraron ejercicios
+
+            </h5>
+
+            <p>
+
+                No existen ejercicios que coincidan
+                con los filtros seleccionados.
+
+            </p>
+
+            <a th:href="@{/entrenador/ejercicios}"
+               class="btn btn-outline-primary">
+
+                <i class="bi bi-arrow-counterclockwise"></i>
+
+                Limpiar filtros
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- ======================================
+         INFORMACION DEL CATALOGO
+         ====================================== -->
+
+    <div class="information-card">
+
+        <h6>
+
+            <i class="bi bi-info-circle-fill me-2"></i>
+
+            Información sobre el catálogo de ejercicios
+
+        </h6>
+
+        <p>
+
+            Los ejercicios registrados forman parte del
+            catálogo compartido de Fidness Web.
+
+            Los administradores y entrenadores pueden
+            consultar y administrar estos registros.
+
+            Las modificaciones realizadas sobre un ejercicio
+            existente también se reflejarán en las rutinas
+            que lo utilizan.
+
+            La desactivación conserva el registro y sus
+            relaciones con las rutinas existentes.
+
+        </p>
+
+    </div>
+
+    <!-- PIE DE PAGINA -->
+
+    <footer class="page-footer">
+
+        Fidness Web | Sistema de gestión integral de gimnasios
+
+    </footer>
+
+</main>
+
+<!-- ==========================================
+     MODALES DE DETALLES DE EJERCICIOS
+     ========================================== -->
+
+<div th:each="ejercicio : ${ejercicios}">
+
+    <div class="modal fade"
+         th:id="|ejercicioModal${ejercicio.idEjercicio}|"
+         tabindex="-1"
+         th:attr="aria-labelledby=|ejercicioTitulo${ejercicio.idEjercicio}|"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-lg
+                    modal-dialog-centered modal-dialog-scrollable">
+
+            <div class="modal-content">
+
+                <!-- ENCABEZADO DEL MODAL -->
+
+                <div class="modal-header">
+
+                    <div>
+
+                        <h5 class="modal-title"
+                            th:id="|ejercicioTitulo${ejercicio.idEjercicio}|"
+                            th:text="${ejercicio.nombre}">
+                        </h5>
+
+                        <small class="text-muted">
+
+                            Información detallada del ejercicio
+
+                        </small>
+
+                    </div>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar">
+                    </button>
+
+                </div>
+
+                <!-- CONTENIDO DEL MODAL -->
+
+                <div class="modal-body">
+
+                    <!-- IMAGEN -->
+
+                    <div class="mb-4">
+
+                        <div th:if="${ejercicio.imagen != null
+                                     && !#strings.isEmpty(ejercicio.imagen)}">
+
+                            <img class="exercise-image"
+                                 th:attr="data-image-url=${ejercicio.imagen}"
+                                 th:alt="${ejercicio.nombre}"
+                                 referrerpolicy="no-referrer"
+                                 loading="lazy"
+                                 hidden
+                                 onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+
+                            <div class="image-placeholder" hidden>
+
+                                <i class="bi bi-image"></i>
+
+                                Imagen no disponible
+
+                            </div>
+
+                        </div>
+
+                        <div th:if="${ejercicio.imagen == null
+                                     || #strings.isEmpty(ejercicio.imagen)}"
+                             class="image-placeholder">
+
+                            <i class="bi bi-image"></i>
+
+                            Este ejercicio no tiene una imagen registrada.
+
+                        </div>
+
+                    </div>
+
+                    <!-- INFORMACION GENERAL -->
+
+                    <div class="row g-3 mb-4">
+
+                        <div class="col-md-4">
+
+                            <div class="detail-label">
+                                Identificador
+                            </div>
+
+                            <div class="detail-value"
+                                 th:text="${ejercicio.idEjercicio}">
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <div class="detail-label">
+                                Categoría
+                            </div>
+
+                            <div class="detail-value"
+                                 th:text="${ejercicio.categoria != null
+                                     ? ejercicio.categoria.nombre
+                                     : 'Sin categoría'}">
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <div class="detail-label">
+                                Nivel de dificultad
+                            </div>
+
+                            <div class="detail-value"
+                                 th:text="${ejercicio.nivel}">
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <div class="detail-label">
+                                Estado
+                            </div>
+
+                            <span th:if="${ejercicio.estado}"
+                                  class="status-badge status-active">
+
+                                Activo
+
+                            </span>
+
+                            <span th:unless="${ejercicio.estado}"
+                                  class="status-badge status-inactive">
+
+                                Inactivo
+
+                            </span>
+
+                        </div>
+
+                        <div class="col-md-4"
+                             th:if="${ejercicio.categoria != null}">
+
+                            <div class="detail-label">
+                                Series recomendadas
+                            </div>
+
+                            <div class="detail-value"
+                                 th:text="${ejercicio.categoria.seriesRecomendadas != null
+                                     ? ejercicio.categoria.seriesRecomendadas
+                                     : 'No definidas'}">
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-4"
+                             th:if="${ejercicio.categoria != null}">
+
+                            <div class="detail-label">
+                                Repeticiones recomendadas
+                            </div>
+
+                            <div class="detail-value"
+                                 th:text="${ejercicio.categoria.repeticionesRecomendadas != null
+                                     ? ejercicio.categoria.repeticionesRecomendadas
+                                     : 'No definidas'}">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <!-- DESCRIPCION -->
+
+                    <div class="mb-4">
+
+                        <h6 class="fw-bold">
+
+                            <i class="bi bi-card-text text-primary me-2"></i>
+
+                            Descripción
+
+                        </h6>
+
+                        <p class="detail-text"
+                           th:text="${ejercicio.descripcion != null
+                               && !#strings.isEmpty(ejercicio.descripcion)
+                               ? ejercicio.descripcion
+                               : 'No se ha registrado una descripción.'}">
+                        </p>
+
+                    </div>
+
+                    <!-- INSTRUCCIONES -->
+
+                    <div class="mb-3">
+
+                        <h6 class="fw-bold">
+
+                            <i class="bi bi-list-check text-primary me-2"></i>
+
+                            Instrucciones de ejecución
+
+                        </h6>
+
+                        <p class="detail-text"
+                           th:text="${ejercicio.instrucciones != null
+                               && !#strings.isEmpty(ejercicio.instrucciones)
+                               ? ejercicio.instrucciones
+                               : 'No se han registrado instrucciones.'}">
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- BOTONES DEL MODAL -->
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal">
+
+                        Cerrar
+
+                    </button>
+
+                    <a th:href="@{/entrenador/ejercicios/editar/{id}
+                       (id=${ejercicio.idEjercicio})}"
+                       class="btn btn-primary">
+
+                        <i class="bi bi-pencil-square me-1"></i>
+
+                        Editar ejercicio
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ==========================================
+     BOOTSTRAP JAVASCRIPT
+     ========================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+<script>
+
+    // Cargar la imagen cuando se abre el modal.
+    // Permitir HTTPS o recursos del mismo origen.
+
+    document.querySelectorAll('.modal').forEach(function(modal) {
+
+        modal.addEventListener('show.bs.modal', function() {
+
+            const imagen = modal.querySelector('[data-image-url]');
+
+            if (!imagen || imagen.dataset.loaded === 'true') {
+                return;
+            }
+
+            const alternativa = imagen.nextElementSibling;
+
+            try {
+
+                const url = new URL(
+                    imagen.dataset.imageUrl,
+                    window.location.origin + '/'
+                );
+
+                const permitida =
+                    url.protocol === 'https:' ||
+                    (
+                        url.origin === window.location.origin &&
+                        url.protocol === window.location.protocol
+                    );
+
+                if (!permitida) {
+
+                    throw new Error('URL no permitida');
+
+                }
+
+                imagen.hidden = false;
+                imagen.src = url.href;
+                imagen.dataset.loaded = 'true';
+
+            } catch (error) {
+
+                imagen.hidden = true;
+                alternativa.hidden = false;
+
+            }
+
+        });
+
+    });
+
+</script>
+
+</body>
+
+</html>
