@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Asignar rutina | Fidness Web</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <style>
+
+        body {
+            background: #f1f5f9;
+            font-family: Arial, sans-serif;
+            color: #14213d;
+            margin: 0;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 15px;
+            margin-bottom: 0;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, .04);
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .section-title i {
+            color: #2563eb;
+        }
+
+        .form-label {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .required {
+            color: #dc2626;
+        }
+
+        .form-control,
+        .form-select {
+            border-color: #d5deea;
+            border-radius: 8px;
+            min-height: 46px;
+            font-size: 14px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, .10);
+        }
+
+        .form-control[readonly] {
+            background: #f1f5f9;
+        }
+
+        .form-text {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        textarea.form-control {
+            min-height: 145px;
+            resize: vertical;
+        }
+
+        .form-section {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .form-section i {
+            color: #2563eb;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            border-color: #1d4ed8;
+        }
+
+        .summary-card {
+            background: linear-gradient(
+                135deg,
+                #1e40af,
+                #2563eb
+            );
+            color: white;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 24px;
+            box-shadow: 0 5px 15px rgba(37, 99, 235, .12);
+        }
+
+        .summary-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .selected-box {
+            background: rgba(255, 255, 255, .13);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .summary-label {
+            color: #dbeafe;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .summary-value {
+            font-size: 17px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .summary-number {
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .summary-description {
+            color: #dbeafe;
+            font-size: 13px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .summary-divider {
+            border-color: rgba(255, 255, 255, .3);
+            margin: 22px 0;
+        }
+
+        .guide-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            margin-bottom: 22px;
+        }
+
+        .guide-icon {
+            background: #eff6ff;
+            color: #2563eb;
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .guide-item h6 {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .guide-item p {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .info-box {
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-left: 4px solid #2563eb;
+            border-radius: 9px;
+            padding: 18px;
+            font-size: 13px;
+            color: #1e40af;
+            line-height: 1.6;
+        }
+
+        .period-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .period-label {
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .period-value {
+            color: #14213d;
+            font-weight: 700;
+            font-size: 17px;
+        }
+
+        .footer-text {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+            padding: 15px 0;
+        }
+
+        .main-content {
+            min-width: 0;
+        }
+
+        @media (max-width: 768px) {
+
+            .page-title {
+                font-size: 26px;
+            }
+
+            .content-card {
+                padding: 20px;
+            }
+
+            .summary-card {
+                padding: 20px;
+            }
+
+            .summary-number {
+                font-size: 22px;
+            }
+
+        }
+
+    </style>
+
+    <link rel="stylesheet"
+          th:href="@{/css/entrenador-sidebar.css}">
+
+</head>
+
+<body>
+
+<!-- ==========================================
+     1. MENÚ LATERAL
+     ========================================== -->
+
+<aside th:replace="~{fragments/entrenador-sidebar :: menu('asignaciones')}">
+</aside>
+
+
+<main class="main-content">
+
+    <!-- ==========================================
+         2. ENCABEZADO
+         ========================================== -->
+
+    <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+
+            <h1 class="page-title">
+                Asignar rutina
+            </h1>
+
+            <p class="subtitle">
+                Configura un programa de entrenamiento
+                personalizado para un cliente.
+            </p>
+
+        </div>
+
+        <a th:href="@{/entrenador/rutinas/asignaciones}"
+           class="btn btn-outline-secondary">
+
+            <i class="bi bi-arrow-left"></i>
+            Volver a asignaciones
+
+        </a>
+
+    </div>
+
+
+    <!-- ==========================================
+         3. MENSAJES DEL SISTEMA
+         ========================================== -->
+
+    <div th:if="${error != null}"
+         class="alert alert-danger alert-dismissible fade show"
+         role="alert">
+
+        <i class="bi bi-exclamation-triangle me-2"></i>
+
+        <span th:text="${error}"></span>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert">
+        </button>
+
+    </div>
+
+
+    <!-- ==========================================
+         4. VALIDAR DISPONIBILIDAD DE CLIENTES
+         ========================================== -->
+
+    <div th:if="${#lists.isEmpty(clientes)}"
+         class="alert alert-warning">
+
+        <i class="bi bi-exclamation-circle me-2"></i>
+
+        No existen clientes activos disponibles
+        para realizar una asignación.
+
+    </div>
+
+
+    <!-- ==========================================
+         5. VALIDAR DISPONIBILIDAD DE RUTINAS
+         ========================================== -->
+
+    <div th:if="${#lists.isEmpty(rutinas)}"
+         class="alert alert-warning">
+
+        <i class="bi bi-exclamation-circle me-2"></i>
+
+        No tienes rutinas activas y completamente
+        configuradas disponibles para asignar.
+
+        <a th:href="@{/entrenador/rutinas}"
+           class="alert-link ms-2">
+
+            Administrar rutinas
+
+        </a>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <!-- ==========================================
+             6. FORMULARIO PRINCIPAL
+             ========================================== -->
+
+        <div class="col-12 col-xl-8">
+
+            <div class="content-card">
+
+                <h2 class="section-title">
+
+                    <i class="bi bi-person-check me-1"></i>
+                    Información de la asignación
+
+                </h2>
+
+                <form id="formAsignacion"
+                      th:action="@{/entrenador/rutinas/asignaciones/guardar}"
+                      method="post">
+
+                    <!-- Selección del cliente -->
+
+                    <div class="mb-4">
+
+                        <label for="idCliente"
+                               class="form-label">
+
+                            Cliente
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <select id="idCliente"
+                                name="idCliente"
+                                class="form-select"
+                                required>
+
+                            <option value="">
+                                Selecciona un cliente
+                            </option>
+
+                            <option th:each="cliente : ${clientes}"
+
+                                    th:value="${cliente.idCliente}"
+
+                                    th:text="${cliente.usuario.nombre
+                                             + ' '
+                                             + cliente.usuario.apellidos
+                                             + ' - '
+                                             + cliente.usuario.correo}"
+
+                                    th:selected="${idCliente != null
+                                                 and idCliente == cliente.idCliente}"
+
+                                    th:attr="data-nombre=${cliente.usuario.nombre
+                                                         + ' '
+                                                         + cliente.usuario.apellidos},
+                                             data-correo=${cliente.usuario.correo}">
+
+                            </option>
+
+                        </select>
+
+                        <div class="form-text">
+
+                            Selecciona el cliente que recibirá
+                            el programa de entrenamiento.
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Selección de la rutina -->
+
+                    <div class="mb-4">
+
+                        <label for="idRutina"
+                               class="form-label">
+
+                            Rutina de entrenamiento
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <select id="idRutina"
+                                name="idRutina"
+                                class="form-select"
+                                required>
+
+                            <option value="">
+                                Selecciona una rutina
+                            </option>
+
+                            <option th:each="rutina : ${rutinas}"
+
+                                    th:value="${rutina.idRutina}"
+
+                                    th:text="${rutina.nombre
+                                             + ' - '
+                                             + rutina.duracionSemanas
+                                             + ' semanas'}"
+
+                                    th:selected="${idRutina != null
+                                                 and idRutina == rutina.idRutina}"
+
+                                    th:attr="data-nombre=${rutina.nombre},
+                                             data-objetivo=${rutina.objetivo},
+                                             data-nivel=${rutina.nivel},
+                                             data-dias=${rutina.diasSemana},
+                                             data-semanas=${rutina.duracionSemanas},
+                                             data-descripcion=${rutina.descripcion}">
+
+                            </option>
+
+                        </select>
+
+                        <div class="form-text">
+
+                            Únicamente se muestran las rutinas
+                            disponibles para asignación.
+
+                        </div>
+
+                    </div>
+
+
+                    <hr class="my-4">
+
+
+                    <!-- ==========================================
+                         7. PERÍODO DE ENTRENAMIENTO
+                         ========================================== -->
+
+                    <h3 class="form-section">
+
+                        <i class="bi bi-calendar-range me-1"></i>
+                        Período de entrenamiento
+
+                    </h3>
+
+                    <div class="row g-4">
+
+                        <!-- Fecha de inicio -->
+
+                        <div class="col-md-6">
+
+                            <label for="fechaInicio"
+                                   class="form-label">
+
+                                Fecha de inicio
+                                <span class="required">*</span>
+
+                            </label>
+
+                            <input type="date"
+                                   id="fechaInicio"
+                                   name="fechaInicio"
+                                   class="form-control"
+                                   th:value="${fechaInicio}"
+                                   th:min="${fechaMinima}"
+                                   required>
+
+                            <div class="form-text">
+
+                                Fecha en la que comenzará
+                                el programa.
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Fecha de finalización -->
+
+                        <div class="col-md-6">
+
+                            <label for="fechaFin"
+                                   class="form-label">
+
+                                Fecha de finalización
+
+                            </label>
+
+                            <input type="date"
+                                   id="fechaFin"
+                                   class="form-control"
+                                   readonly>
+
+                            <div class="form-text">
+
+                                Se calcula automáticamente
+                                según la duración de la rutina.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Resumen del período -->
+
+                    <div class="period-box">
+
+                        <div class="row g-3">
+
+                            <div class="col-6 col-md-4">
+
+                                <div class="period-label">
+
+                                    <i class="bi bi-calendar3"></i>
+                                    Duración total
+
+                                </div>
+
+                                <div class="period-value"
+                                     id="periodoDias">
+
+                                    0 días
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-6 col-md-4">
+
+                                <div class="period-label">
+
+                                    <i class="bi bi-activity"></i>
+                                    Sesiones previstas
+
+                                </div>
+
+                                <div class="period-value"
+                                     id="periodoSesiones">
+
+                                    0 sesiones
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-12 col-md-4">
+
+                                <div class="period-label">
+
+                                    <i class="bi bi-info-circle"></i>
+                                    Estado inicial
+
+                                </div>
+
+                                <span id="estadoInicial"
+                                      class="badge text-bg-secondary">
+
+                                    Sin configurar
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <hr class="my-4">
+
+
+                    <!-- ==========================================
+                         8. OBSERVACIONES
+                         ========================================== -->
+
+                    <h3 class="form-section">
+
+                        <i class="bi bi-chat-left-text me-1"></i>
+                        Indicaciones para el cliente
+
+                    </h3>
+
+                    <div class="mb-4">
+
+                        <label for="observaciones"
+                               class="form-label">
+
+                            Observaciones
+
+                        </label>
+
+                        <textarea id="observaciones"
+                                  name="observaciones"
+                                  class="form-control"
+                                  placeholder="Escribe recomendaciones, indicaciones o consideraciones especiales para el cliente..."
+                                  th:text="${observaciones}"></textarea>
+
+                        <div class="form-text">
+
+                            Estas indicaciones estarán disponibles
+                            para el cliente al consultar su rutina.
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Información importante -->
+
+                    <div class="info-box mb-4">
+
+                        <div class="d-flex align-items-start gap-3">
+
+                            <i class="bi bi-shield-check fs-4"></i>
+
+                            <div>
+
+                                <strong>
+                                    Conservación del historial
+                                </strong>
+
+                                <p class="mt-2 mb-0">
+
+                                    Una vez asignada, la configuración
+                                    de la rutina estará protegida para
+                                    conservar el historial de entrenamiento.
+                                    Si necesitas modificar el programa,
+                                    puedes crear una copia de la rutina.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <p class="form-text">
+
+                        <span class="required">*</span>
+                        Campos obligatorios.
+
+                    </p>
+
+                    <hr class="my-4">
+
+
+                    <!-- ==========================================
+                         9. BOTONES DEL FORMULARIO
+                         ========================================== -->
+
+                    <div class="d-flex justify-content-end
+                                flex-wrap gap-2">
+
+                        <a th:href="@{/entrenador/rutinas/asignaciones}"
+                           class="btn btn-outline-secondary">
+
+                            <i class="bi bi-x-circle"></i>
+                            Cancelar
+
+                        </a>
+
+                        <button type="submit"
+                                id="btnAsignar"
+                                class="btn btn-primary"
+
+                                th:disabled="${#lists.isEmpty(clientes)
+                                              or #lists.isEmpty(rutinas)}">
+
+                            <i class="bi bi-person-check"></i>
+                            Asignar rutina
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==========================================
+             10. PANEL LATERAL DE RESUMEN
+             ========================================== -->
+
+        <div class="col-12 col-xl-4">
+
+            <div class="summary-card">
+
+                <h2 class="summary-title">
+
+                    <i class="bi bi-clipboard-check"></i>
+                    Resumen de la asignación
+
+                </h2>
+
+
+                <!-- Cliente seleccionado -->
+
+                <div class="selected-box">
+
+                    <div class="summary-label">
+                        Cliente seleccionado
+                    </div>
+
+                    <div class="summary-value"
+                         id="resumenCliente">
+
+                        Sin seleccionar
+
+                    </div>
+
+                    <div class="summary-description mt-2"
+                         id="resumenCorreo">
+                    </div>
+
+                </div>
+
+
+                <!-- Rutina seleccionada -->
+
+                <div class="selected-box">
+
+                    <div class="summary-label">
+                        Programa de entrenamiento
+                    </div>
+
+                    <div class="summary-value"
+                         id="resumenRutina">
+
+                        Sin seleccionar
+
+                    </div>
+
+                </div>
+
+
+                <!-- Objetivo y nivel -->
+
+                <div class="row g-4 mt-1">
+
+                    <div class="col-6">
+
+                        <div class="summary-label">
+                            Objetivo
+                        </div>
+
+                        <div class="summary-value"
+                             id="resumenObjetivo">
+
+                            --
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-6">
+
+                        <div class="summary-label">
+                            Nivel
+                        </div>
+
+                        <div class="summary-value"
+                             id="resumenNivel">
+
+                            --
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Días por semana -->
+
+                    <div class="col-6">
+
+                        <div class="summary-label">
+                            Días por semana
+                        </div>
+
+                        <div class="summary-number"
+                             id="resumenDias">
+
+                            0
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Duración -->
+
+                    <div class="col-6">
+
+                        <div class="summary-label">
+                            Semanas
+                        </div>
+
+                        <div class="summary-number"
+                             id="resumenSemanas">
+
+                            0
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Días calendario -->
+
+                    <div class="col-6">
+
+                        <div class="summary-label">
+                            Días calendario
+                        </div>
+
+                        <div class="summary-number"
+                             id="resumenDuracion">
+
+                            0
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Sesiones previstas -->
+
+                    <div class="col-6">
+
+                        <div class="summary-label">
+                            Sesiones previstas
+                        </div>
+
+                        <div class="summary-number"
+                             id="resumenSesiones">
+
+                            0
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <hr class="summary-divider">
+
+
+                <!-- Fechas del programa -->
+
+                <div class="row g-3">
+
+                    <div class="col-6">
+
+                        <div class="summary-label">
+                            Fecha de inicio
+                        </div>
+
+                        <div class="summary-value"
+                             id="resumenInicio">
+
+                            --
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-6">
+
+                        <div class="summary-label">
+                            Fecha de finalización
+                        </div>
+
+                        <div class="summary-value"
+                             id="resumenFin">
+
+                            --
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <hr class="summary-divider">
+
+
+                <!-- Descripción de la rutina -->
+
+                <div class="summary-label">
+                    Descripción del programa
+                </div>
+
+                <div class="summary-description"
+                     id="resumenDescripcion">
+
+                    Selecciona una rutina para consultar
+                    la información del programa.
+
+                </div>
+
+            </div>
+
+
+            <!-- ==========================================
+                 11. GUÍA DE ASIGNACIÓN
+                 ========================================== -->
+
+            <div class="content-card">
+
+                <h2 class="section-title">
+
+                    <i class="bi bi-info-circle"></i>
+                    Guía de asignación
+
+                </h2>
+
+                <div class="guide-item">
+
+                    <div class="guide-icon">
+                        <i class="bi bi-person"></i>
+                    </div>
+
+                    <div>
+
+                        <h6>Seleccionar cliente</h6>
+
+                        <p>
+                            Elige un cliente activo del gimnasio
+                            que recibirá el programa.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="guide-item">
+
+                    <div class="guide-icon">
+                        <i class="bi bi-clipboard-data"></i>
+                    </div>
+
+                    <div>
+
+                        <h6>Seleccionar rutina</h6>
+
+                        <p>
+                            Elige un programa activo y con todos
+                            sus días de entrenamiento configurados.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="guide-item">
+
+                    <div class="guide-icon">
+                        <i class="bi bi-calendar-event"></i>
+                    </div>
+
+                    <div>
+
+                        <h6>Establecer fecha de inicio</h6>
+
+                        <p>
+                            La fecha de finalización se calculará
+                            según las semanas del programa.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="guide-item">
+
+                    <div class="guide-icon">
+                        <i class="bi bi-chat-text"></i>
+                    </div>
+
+                    <div>
+
+                        <h6>Personalizar indicaciones</h6>
+
+                        <p>
+                            Agrega recomendaciones específicas
+                            para orientar al cliente.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="guide-item mb-0">
+
+                    <div class="guide-icon">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+
+                    <div>
+
+                        <h6>Confirmar asignación</h6>
+
+                        <p>
+                            Revisa la información y guarda
+                            el programa de entrenamiento.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==========================================
+                 12. VALIDACIONES
+                 ========================================== -->
+
+            <div class="info-box mb-4">
+
+                <div class="d-flex align-items-start gap-3">
+
+                    <i class="bi bi-calendar-x fs-4"></i>
+
+                    <div>
+
+                        <strong>
+                            Validación de períodos
+                        </strong>
+
+                        <p class="mt-2 mb-0">
+
+                            El sistema debe verificar que el
+                            período seleccionado no se superponga
+                            con otra asignación incompatible
+                            del cliente.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         13. PIE DE PÁGINA
+         ========================================== -->
+
+    <footer class="footer-text">
+
+        © 2026 Fidness Web |
+        Sistema de gestión integral de gimnasio
+
+    </footer>
+
+</main>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+<!-- ==========================================
+     14. RESUMEN DINÁMICO DEL FORMULARIO
+     ========================================== -->
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const cliente = document.getElementById("idCliente");
+
+        const rutina = document.getElementById("idRutina");
+
+        const fechaInicio = document.getElementById("fechaInicio");
+
+        const fechaFin = document.getElementById("fechaFin");
+
+        const formulario = document.getElementById("formAsignacion");
+
+        const btnAsignar = document.getElementById("btnAsignar");
+
+
+        // ==========================================
+        // ACTUALIZAR TEXTO DE UN ELEMENTO
+        // ==========================================
+
+        function actualizarTexto(id, valor) {
+
+            document.getElementById(id).textContent = valor;
+
+        }
+
+
+        // ==========================================
+        // FORMATEAR FECHA PARA MOSTRAR
+        // ==========================================
+
+        function formatearFecha(valor) {
+
+            if (!valor) {
+
+                return "--";
+
+            }
+
+            const partes = valor.split("-");
+
+            return partes[2] + "/" + partes[1] + "/" + partes[0];
+
+        }
+
+
+        // ==========================================
+        // CALCULAR FECHA FINAL
+        // ==========================================
+
+        function calcularFechaFin(inicio, semanas) {
+
+            if (!inicio || semanas <= 0) {
+
+                return "";
+
+            }
+
+            const partes = inicio.split("-");
+
+            const fecha = new Date(Date.UTC(
+                Number(partes[0]),
+                Number(partes[1]) - 1,
+                Number(partes[2])
+            ));
+
+            if (Number.isNaN(fecha.getTime())) {
+
+                return "";
+
+            }
+
+            const diasTotales = semanas * 7;
+
+            fecha.setUTCDate(
+                fecha.getUTCDate() + diasTotales - 1
+            );
+
+            return fecha.toISOString().slice(0, 10);
+
+        }
+
+
+        // ==========================================
+        // ACTUALIZAR ESTADO INICIAL
+        // ==========================================
+
+        function actualizarEstadoInicial() {
+
+            const estado = document.getElementById(
+                "estadoInicial"
+            );
+
+            const hoy = fechaInicio.min;
+
+            if (!fechaInicio.value || !rutina.value) {
+
+                estado.textContent = "Sin configurar";
+
+                estado.className = "badge text-bg-secondary";
+
+                return;
+
+            }
+
+            if (fechaInicio.value < hoy) {
+
+                estado.textContent = "Fecha no válida";
+
+                estado.className = "badge text-bg-danger";
+
+            } else if (fechaInicio.value > hoy) {
+
+                estado.textContent = "Pendiente";
+
+                estado.className = "badge text-bg-primary";
+
+            } else {
+
+                estado.textContent = "Activa";
+
+                estado.className = "badge text-bg-success";
+
+            }
+
+        }
+
+
+        // ==========================================
+        // ACTUALIZAR CLIENTE
+        // ==========================================
+
+        function actualizarCliente() {
+
+            const opcion = cliente.options[
+                cliente.selectedIndex
+            ];
+
+            if (!cliente.value || !opcion) {
+
+                actualizarTexto(
+                    "resumenCliente",
+                    "Sin seleccionar"
+                );
+
+                actualizarTexto("resumenCorreo", "");
+
+                return;
+
+            }
+
+            actualizarTexto(
+                "resumenCliente",
+                opcion.dataset.nombre || "--"
+            );
+
+            actualizarTexto(
+                "resumenCorreo",
+                opcion.dataset.correo || ""
+            );
+
+        }
+
+
+        // ==========================================
+        // ACTUALIZAR RUTINA Y ESTADÍSTICAS
+        // ==========================================
+
+        function actualizarRutina() {
+
+            const opcion = rutina.options[
+                rutina.selectedIndex
+            ];
+
+            if (!rutina.value || !opcion) {
+
+                actualizarTexto(
+                    "resumenRutina",
+                    "Sin seleccionar"
+                );
+
+                actualizarTexto("resumenObjetivo", "--");
+
+                actualizarTexto("resumenNivel", "--");
+
+                actualizarTexto("resumenDias", "0");
+
+                actualizarTexto("resumenSemanas", "0");
+
+                actualizarTexto("resumenDuracion", "0");
+
+                actualizarTexto("resumenSesiones", "0");
+
+                actualizarTexto("periodoDias", "0 días");
+
+                actualizarTexto("periodoSesiones", "0 sesiones");
+
+                actualizarTexto(
+                    "resumenDescripcion",
+                    "Selecciona una rutina para consultar la información del programa."
+                );
+
+                fechaFin.value = "";
+
+                actualizarFechas();
+
+                return;
+
+            }
+
+            const dias = Number(opcion.dataset.dias) || 0;
+
+            const semanas = Number(opcion.dataset.semanas) || 0;
+
+            const duracion = semanas * 7;
+
+            const sesiones = dias * semanas;
+
+
+            actualizarTexto(
+                "resumenRutina",
+                opcion.dataset.nombre || "--"
+            );
+
+            actualizarTexto(
+                "resumenObjetivo",
+                opcion.dataset.objetivo || "--"
+            );
+
+            actualizarTexto(
+                "resumenNivel",
+                opcion.dataset.nivel || "--"
+            );
+
+            actualizarTexto("resumenDias", dias);
+
+            actualizarTexto("resumenSemanas", semanas);
+
+            actualizarTexto("resumenDuracion", duracion);
+
+            actualizarTexto("resumenSesiones", sesiones);
+
+            actualizarTexto(
+                "periodoDias",
+                duracion + " días"
+            );
+
+            actualizarTexto(
+                "periodoSesiones",
+                sesiones + " sesiones"
+            );
+
+            actualizarTexto(
+                "resumenDescripcion",
+                opcion.dataset.descripcion
+                    || "No se ha registrado una descripción."
+            );
+
+
+            fechaFin.value = calcularFechaFin(
+                fechaInicio.value,
+                semanas
+            );
+
+            actualizarFechas();
+
+        }
+
+
+        // ==========================================
+        // ACTUALIZAR FECHAS DEL RESUMEN
+        // ==========================================
+
+        function actualizarFechas() {
+
+            actualizarTexto(
+                "resumenInicio",
+                formatearFecha(fechaInicio.value)
+            );
+
+            actualizarTexto(
+                "resumenFin",
+                formatearFecha(fechaFin.value)
+            );
+
+            actualizarEstadoInicial();
+
+        }
+
+
+        // ==========================================
+        // CONTROLAR DISPONIBILIDAD DEL BOTÓN
+        // ==========================================
+
+        function actualizarBoton() {
+
+            btnAsignar.disabled =
+                !cliente.value
+                || !rutina.value
+                || !fechaInicio.value
+                || !fechaInicio.checkValidity()
+                || !fechaFin.value;
+
+        }
+
+
+        // ==========================================
+        // ACTUALIZIZAR TODO EL RESUMEN
+        // ==========================================
+
+        function actualizarResumen() {
+
+            actualizarCliente();
+
+            actualizarRutina();
+
+            actualizarBoton();
+
+        }
+
+
+        // ==========================================
+        // EVENTOS
+        // ==========================================
+
+        cliente.addEventListener(
+            "change",
+            actualizarResumen
+        );
+
+        rutina.addEventListener(
+            "change",
+            actualizarResumen
+        );
+
+        fechaInicio.addEventListener(
+            "change",
+            actualizarResumen
+        );
+
+        fechaInicio.addEventListener(
+            "input",
+            actualizarResumen
+        );
+
+
+        // ==========================================
+        // CONFIRMAR ASIGNACIÓN
+        // ==========================================
+
+        formulario.addEventListener("submit", function (event) {
+
+            if (!formulario.checkValidity()) {
+
+                event.preventDefault();
+
+                formulario.reportValidity();
+
+                return;
+
+            }
+
+            const nombreCliente =
+                document.getElementById(
+                    "resumenCliente"
+                ).textContent;
+
+            const nombreRutina =
+                document.getElementById(
+                    "resumenRutina"
+                ).textContent;
+
+            const mensaje =
+                "¿Deseas asignar la rutina "
+                + nombreRutina
+                + " al cliente "
+                + nombreCliente
+                + "?\n\n"
+                + "Fecha de inicio: "
+                + formatearFecha(fechaInicio.value)
+                + "\n"
+                + "Fecha de finalización: "
+                + formatearFecha(fechaFin.value);
+
+            if (!window.confirm(mensaje)) {
+
+                event.preventDefault();
+
+                return;
+
+            }
+
+            btnAsignar.disabled = true;
+
+            btnAsignar.innerHTML =
+                '<span class="spinner-border spinner-border-sm me-2"></span>'
+                + 'Guardando asignación...';
+
+        });
+
+
+        // ==========================================
+        // CARGAR RESUMEN INICIAL
+        // ==========================================
+
+        actualizarResumen();
+
+    });
+
+</script>
+
+</body>
+
+</html>

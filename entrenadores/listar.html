@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Gestión de entrenadores | Fidness Web</title>
+
+    <!-- Bootstrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        /* ==========================================
+           ESTILOS GENERALES
+        ========================================== */
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            font-family: Arial, sans-serif;
+            color: #14213d;
+        }
+
+        .page-title {
+            font-size: 29px;
+            font-weight: 700;
+            color: #14213d;
+            margin-bottom: 7px;
+        }
+
+        .page-subtitle {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        /* ==========================================
+           TARJETAS ESTADISTICAS
+        ========================================== */
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 13px;
+            padding: 22px;
+            height: 100%;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .stat-number {
+            color: #14213d;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-description {
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 0;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            flex-shrink: 0;
+        }
+
+        .icon-blue {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .icon-green {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .icon-gray {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        /* ==========================================
+           TARJETAS DE CONTENIDO
+        ========================================== */
+
+        .content-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            color: #14213d;
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .section-description {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* ==========================================
+           FILTROS
+        ========================================== */
+
+        .form-label {
+            font-weight: 600;
+            font-size: 13px;
+            color: #334155;
+        }
+
+        .form-control,
+        .form-select {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            min-height: 43px;
+            font-size: 14px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+        }
+
+        .input-group-text {
+            background: #f8fafc;
+            color: #64748b;
+            border-color: #cbd5e1;
+        }
+
+        /* ==========================================
+           TABLA
+        ========================================== */
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            background: #f8fafc;
+            color: #475569;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 15px;
+            white-space: nowrap;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .table tbody td {
+            padding: 15px;
+            font-size: 13px;
+            color: #334155;
+            vertical-align: middle;
+            border-color: #e2e8f0;
+        }
+
+        .trainer-avatar {
+            width: 43px;
+            height: 43px;
+            border-radius: 50%;
+            background: #dbeafe;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .trainer-name {
+            color: #14213d;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+
+        .trainer-id {
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        .contact-text {
+            overflow-wrap: anywhere;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status-active {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status-inactive {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .table-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            min-width: 190px;
+        }
+
+        /* ==========================================
+           BOTONES
+        ========================================== */
+
+        .btn {
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            border-color: #1d4ed8;
+        }
+
+        /* ==========================================
+           ESTADOS VACIOS
+        ========================================== */
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 15px;
+            color: #64748b;
+        }
+
+        .empty-state-icon {
+            display: block;
+            font-size: 45px;
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h5 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .empty-state p {
+            font-size: 13px;
+        }
+
+        /* ==========================================
+           INFORMACION COMPLEMENTARIA
+        ========================================== */
+
+        .information-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+            padding: 20px;
+            color: #1e40af;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .information-box > i {
+            font-size: 23px;
+        }
+
+        .feature-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            height: 100%;
+        }
+
+        .feature-icon {
+            width: 42px;
+            height: 42px;
+            background: #eff6ff;
+            color: #2563eb;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #14213d;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .alert {
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .page-footer {
+            color: #94a3b8;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+        }
+
+        /* ==========================================
+           DISENO RESPONSIVO
+        ========================================== */
+
+        @media (max-width: 768px) {
+
+            .page-title {
+                font-size: 25px;
+            }
+
+            .content-card,
+            .stat-card {
+                padding: 20px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .content-card,
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-number {
+                font-size: 27px;
+            }
+
+        }
+
+    </style>
+
+    <!-- Menu lateral compartido -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin-sidebar.css}">
+
+</head>
+
+<body>
+
+    <!-- ==========================================
+         MENU LATERAL COMPARTIDO
+    =========================================== -->
+
+    <aside th:replace="~{fragments/admin-sidebar :: sidebar('entrenadores')}">
+    </aside>
+
+    <main class="main-content">
+
+        <!-- ======================================
+             NAVEGACION
+        ======================================= -->
+
+        <nav aria-label="breadcrumb">
+
+            <ol class="breadcrumb">
+
+                <li class="breadcrumb-item">
+
+                    <a th:href="@{/admin/dashboard}">
+                        Dashboard
+                    </a>
+
+                </li>
+
+                <li class="breadcrumb-item active"
+                    aria-current="page">
+
+                    Gestión de entrenadores
+
+                </li>
+
+            </ol>
+
+        </nav>
+
+        <!-- ======================================
+             ENCABEZADO
+        ======================================= -->
+
+        <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-3 mb-4">
+
+            <div>
+
+                <h1 class="page-title">
+
+                    Gestión de entrenadores
+
+                </h1>
+
+                <p class="page-subtitle mb-0">
+
+                    Registra, consulta y administra los
+                    entrenadores de Fidness Web desde
+                    un único lugar.
+
+                </p>
+
+            </div>
+
+            <a th:href="@{/admin/entrenadores/nuevo}"
+               class="btn btn-primary px-4 py-2">
+
+                <i class="bi bi-person-plus me-2"></i>
+
+                Registrar entrenador
+
+            </a>
+
+        </div>
+
+        <!-- ======================================
+             MENSAJES
+        ======================================= -->
+
+        <div th:if="${mensaje}"
+             class="alert alert-success alert-dismissible fade show"
+             role="alert">
+
+            <i class="bi bi-check-circle-fill me-2"></i>
+
+            <span th:text="${mensaje}"></span>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+
+        <div th:if="${mensajeError}"
+             class="alert alert-danger alert-dismissible fade show"
+             role="alert">
+
+            <i class="bi bi-exclamation-circle-fill me-2"></i>
+
+            <span th:text="${mensajeError}"></span>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+
+        <!-- ======================================
+             ESTADISTICAS
+        ======================================= -->
+
+        <div class="row g-3 mb-4">
+
+            <!-- Total de entrenadores -->
+
+            <div class="col-12 col-md-4">
+
+                <div class="stat-card">
+
+                    <div class="stat-header">
+
+                        <span class="stat-label">
+
+                            Entrenadores registrados
+
+                        </span>
+
+                        <div class="stat-icon icon-blue">
+
+                            <i class="bi bi-person-badge"></i>
+
+                        </div>
+
+                    </div>
+
+                    <div class="stat-number"
+                         th:text="${#lists.size(entrenadores)}">
+
+                        0
+
+                    </div>
+
+                    <p class="stat-description">
+
+                        Total de entrenadores del sistema.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Entrenadores activos -->
+
+            <div class="col-12 col-md-4">
+
+                <div class="stat-card">
+
+                    <div class="stat-header">
+
+                        <span class="stat-label">
+
+                            Entrenadores activos
+
+                        </span>
+
+                        <div class="stat-icon icon-green">
+
+                            <i class="bi bi-person-check"></i>
+
+                        </div>
+
+                    </div>
+
+                    <div class="stat-number"
+                         th:text="${#lists.size(entrenadores.?[usuario.estado == true])}">
+
+                        0
+
+                    </div>
+
+                    <p class="stat-description">
+
+                        Cuentas de entrenadores habilitadas.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Entrenadores inactivos -->
+
+            <div class="col-12 col-md-4">
+
+                <div class="stat-card">
+
+                    <div class="stat-header">
+
+                        <span class="stat-label">
+
+                            Entrenadores inactivos
+
+                        </span>
+
+                        <div class="stat-icon icon-gray">
+
+                            <i class="bi bi-person-x"></i>
+
+                        </div>
+
+                    </div>
+
+                    <div class="stat-number"
+                         th:text="${#lists.size(entrenadores.?[usuario.estado == false])}">
+
+                        0
+
+                    </div>
+
+                    <p class="stat-description">
+
+                        Cuentas de entrenadores deshabilitadas.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ======================================
+             FILTROS DE BUSQUEDA
+        ======================================= -->
+
+        <section class="content-card">
+
+            <h2 class="section-title">
+
+                <i class="bi bi-funnel text-primary me-2"></i>
+
+                Filtros de búsqueda
+
+            </h2>
+
+            <p class="section-description mb-4">
+
+                Localiza entrenadores mediante su información
+                personal o el estado de su cuenta.
+
+            </p>
+
+            <div class="row g-3 align-items-end">
+
+                <!-- Buscador -->
+
+                <div class="col-12 col-lg-6">
+
+                    <label for="buscarEntrenador"
+                           class="form-label">
+
+                        Buscar entrenador
+
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+
+                            <i class="bi bi-search"></i>
+
+                        </span>
+
+                        <input type="search"
+                               class="form-control"
+                               id="buscarEntrenador"
+                               placeholder="Nombre, correo, teléfono o ID">
+
+                    </div>
+
+                </div>
+
+                <!-- Estado -->
+
+                <div class="col-12 col-md-6 col-lg-3">
+
+                    <label for="filtroEstado"
+                           class="form-label">
+
+                        Estado de la cuenta
+
+                    </label>
+
+                    <select class="form-select"
+                            id="filtroEstado">
+
+                        <option value="">
+
+                            Todos los estados
+
+                        </option>
+
+                        <option value="activo">
+
+                            Activos
+
+                        </option>
+
+                        <option value="inactivo">
+
+                            Inactivos
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Limpiar filtros -->
+
+                <div class="col-12 col-md-6 col-lg-3">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary w-100"
+                            id="limpiarFiltros"
+                            style="min-height: 43px;">
+
+                        <i class="bi bi-arrow-counterclockwise me-2"></i>
+
+                        Limpiar filtros
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ======================================
+             LISTADO DE ENTRENADORES
+        ======================================= -->
+
+        <section class="content-card">
+
+            <div class="d-flex justify-content-between
+                        align-items-center flex-wrap gap-3 mb-4">
+
+                <div>
+
+                    <h2 class="section-title">
+
+                        <i class="bi bi-person-badge-fill text-primary me-2"></i>
+
+                        Listado de entrenadores
+
+                    </h2>
+
+                    <p class="section-description mb-0">
+
+                        Consulta la información y administra
+                        las cuentas de los entrenadores.
+
+                    </p>
+
+                </div>
+
+                <span class="text-secondary small"
+                      aria-live="polite">
+
+                    Mostrando
+
+                    <strong id="totalResultados"
+                            th:text="${#lists.size(entrenadores)}">
+
+                        0
+
+                    </strong>
+
+                    de
+
+                    <strong th:text="${#lists.size(entrenadores)}">
+
+                        0
+
+                    </strong>
+
+                    entrenadores
+
+                </span>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Nombre completo</th>
+
+                            <th>Correo electrónico</th>
+
+                            <th>Teléfono</th>
+
+                            <th>Estado</th>
+
+                            <th>Acciones</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="tablaEntrenadores">
+
+                        <!-- Registros -->
+
+                        <tr th:each="entrenador : ${entrenadores}"
+                            class="entrenador-row"
+                            th:attr="data-estado=${entrenador.usuario.estado == true ? 'activo' : 'inactivo'},
+                            data-busqueda=${entrenador.idEntrenador + ' ' +
+                            entrenador.usuario.nombre + ' ' +
+                            entrenador.usuario.apellidos + ' ' +
+                            entrenador.usuario.correo + ' ' +
+                            (entrenador.usuario.telefono != null ? entrenador.usuario.telefono : '')}">
+
+                            <!-- ID -->
+
+                            <td>
+
+                                <span class="text-secondary"
+                                      th:text="${entrenador.idEntrenador}">
+                                </span>
+
+                            </td>
+
+                            <!-- Nombre -->
+
+                            <td>
+
+                                <div class="d-flex align-items-center gap-3">
+
+                                    <div class="trainer-avatar">
+
+                                        <i class="bi bi-person-badge-fill"></i>
+
+                                    </div>
+
+                                    <div>
+
+                                        <div class="trainer-name"
+                                             th:text="${entrenador.usuario.nombre + ' ' + entrenador.usuario.apellidos}">
+                                        </div>
+
+                                        <div class="trainer-id">
+
+                                            Entrenador #
+
+                                            <span th:text="${entrenador.idEntrenador}">
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            <!-- Correo -->
+
+                            <td>
+
+                                <div class="contact-text">
+
+                                    <i class="bi bi-envelope text-secondary me-1"></i>
+
+                                    <span th:text="${entrenador.usuario.correo}">
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+                            <!-- Telefono -->
+
+                            <td>
+
+                                <span th:if="${entrenador.usuario.telefono != null
+                                      && !entrenador.usuario.telefono.isEmpty()}">
+
+                                    <i class="bi bi-telephone text-secondary me-1"></i>
+
+                                    <span th:text="${entrenador.usuario.telefono}">
+                                    </span>
+
+                                </span>
+
+                                <span th:if="${entrenador.usuario.telefono == null
+                                      || entrenador.usuario.telefono.isEmpty()}"
+                                      class="text-secondary">
+
+                                    No registrado
+
+                                </span>
+
+                            </td>
+
+                            <!-- Estado -->
+
+                            <td>
+
+                                <span th:if="${entrenador.usuario.estado}"
+                                      class="status-badge status-active">
+
+                                    <i class="bi bi-check-circle-fill"></i>
+
+                                    Activo
+
+                                </span>
+
+                                <span th:unless="${entrenador.usuario.estado}"
+                                      class="status-badge status-inactive">
+
+                                    <i class="bi bi-slash-circle"></i>
+
+                                    Inactivo
+
+                                </span>
+
+                            </td>
+
+                            <!-- Acciones -->
+
+                            <td>
+
+                                <div class="table-actions">
+
+                                    <!-- Editar -->
+
+                                    <a th:href="@{/admin/entrenadores/editar/{id}(id=${entrenador.idEntrenador})}"
+                                       class="btn btn-sm btn-outline-primary"
+                                       title="Editar entrenador">
+
+                                        <i class="bi bi-pencil-square me-1"></i>
+
+                                        Editar
+
+                                    </a>
+
+                                    <!-- Activar o desactivar -->
+
+                                    <form th:action="@{/admin/entrenadores/estado/{id}(id=${entrenador.idEntrenador})}"
+                                          method="post"
+                                          onsubmit="return confirm('¿Deseas cambiar el estado de este entrenador?');">
+
+                                        <button type="submit"
+                                                class="btn btn-sm"
+                                                th:classappend="${entrenador.usuario.estado} ? 'btn-outline-danger' : 'btn-outline-success'">
+
+                                            <i th:class="${entrenador.usuario.estado
+                                               ? 'bi bi-person-x me-1'
+                                               : 'bi bi-person-check me-1'}">
+                                            </i>
+
+                                            <span th:text="${entrenador.usuario.estado
+                                                  ? 'Desactivar'
+                                                  : 'Activar'}">
+                                            </span>
+
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        <!-- Sin entrenadores registrados -->
+
+                        <tr th:if="${#lists.isEmpty(entrenadores)}">
+
+                            <td colspan="6">
+
+                                <div class="empty-state">
+
+                                    <i class="bi bi-person-badge empty-state-icon"></i>
+
+                                    <h5>
+
+                                        No hay entrenadores registrados
+
+                                    </h5>
+
+                                    <p>
+
+                                        Registra el primer entrenador
+                                        para comenzar a utilizar
+                                        este módulo.
+
+                                    </p>
+
+                                    <a th:href="@{/admin/entrenadores/nuevo}"
+                                       class="btn btn-primary">
+
+                                        <i class="bi bi-person-plus me-2"></i>
+
+                                        Registrar entrenador
+
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        <!-- Sin resultados -->
+
+                        <tr id="sinResultados"
+                            class="d-none">
+
+                            <td colspan="6">
+
+                                <div class="empty-state">
+
+                                    <i class="bi bi-search empty-state-icon"></i>
+
+                                    <h5>
+
+                                        No se encontraron entrenadores
+
+                                    </h5>
+
+                                    <p class="mb-0">
+
+                                        Modifica los criterios de
+                                        búsqueda e inténtalo nuevamente.
+
+                                    </p>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- ======================================
+             RESPONSABILIDADES DEL ENTRENADOR
+        ======================================= -->
+
+        <section class="mb-4">
+
+            <h2 class="section-title">
+
+                Responsabilidades de los entrenadores
+
+            </h2>
+
+            <p class="section-description mb-3">
+
+                Principales funcionalidades disponibles
+                para el personal de entrenamiento.
+
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-12 col-md-6 col-xl-3">
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <i class="bi bi-calendar-week"></i>
+
+                        </div>
+
+                        <h3>Gestión de clases</h3>
+
+                        <p>
+
+                            Programar actividades grupales
+                            y administrar su agenda de clases.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-12 col-md-6 col-xl-3">
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <i class="bi bi-clipboard2-pulse"></i>
+
+                        </div>
+
+                        <h3>Rutinas de entrenamiento</h3>
+
+                        <p>
+
+                            Diseñar programas de entrenamiento
+                            y asignarlos a los clientes.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-12 col-md-6 col-xl-3">
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <i class="bi bi-calendar-check"></i>
+
+                        </div>
+
+                        <h3>Gestión de reservas</h3>
+
+                        <p>
+
+                            Confirmar o rechazar las solicitudes
+                            de reserva de sus clases.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-12 col-md-6 col-xl-3">
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <i class="bi bi-people"></i>
+
+                        </div>
+
+                        <h3>Control de asistentes</h3>
+
+                        <p>
+
+                            Consultar los clientes inscritos
+                            en las actividades programadas.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ======================================
+             INFORMACION COMPLEMENTARIA
+        ======================================= -->
+
+        <div class="information-box d-flex align-items-start gap-3">
+
+            <i class="bi bi-info-circle-fill"></i>
+
+            <div>
+
+                <strong>
+
+                    Administración de entrenadores
+
+                </strong>
+
+                <p class="mb-2 mt-2">
+
+                    La desactivación de un entrenador permite
+                    deshabilitar su cuenta sin eliminar
+                    físicamente su registro de la base de datos.
+
+                </p>
+
+                <p class="mb-0">
+
+                    Antes de desactivar una cuenta, se recomienda
+                    revisar las clases programadas, las reservas
+                    pendientes y las rutinas asignadas a clientes.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- ======================================
+             PIE DE PAGINA
+        ======================================= -->
+
+        <footer class="page-footer">
+
+            Fidness Web © 2026 |
+            Sistema integral de gestión de gimnasios |
+            Panel administrativo
+
+        </footer>
+
+    </main>
+
+    <!-- Bootstrap JavaScript -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- ==========================================
+         FILTROS DE BUSQUEDA
+    =========================================== -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const buscarEntrenador =
+                    document.getElementById("buscarEntrenador");
+
+            const filtroEstado =
+                    document.getElementById("filtroEstado");
+
+            const limpiarFiltros =
+                    document.getElementById("limpiarFiltros");
+
+            const totalResultados =
+                    document.getElementById("totalResultados");
+
+            const sinResultados =
+                    document.getElementById("sinResultados");
+
+            const filas =
+                    document.querySelectorAll(".entrenador-row");
+
+            /*
+             * Normalizar texto para permitir búsquedas
+             * sin distinguir mayúsculas ni tildes.
+             */
+
+            function normalizar(texto) {
+
+                return String(texto || "")
+                        .toLowerCase()
+                        .normalize("NFD")
+                        .replace(/[\u0300-\u036f]/g, "")
+                        .trim();
+
+            }
+
+            function aplicarFiltros() {
+
+                const busqueda =
+                        normalizar(buscarEntrenador.value);
+
+                const estado =
+                        filtroEstado.value;
+
+                const palabras =
+                        busqueda.split(/\s+/).filter(Boolean);
+
+                let resultados = 0;
+
+                filas.forEach(function (fila) {
+
+                    const datos =
+                            normalizar(fila.dataset.busqueda);
+
+                    const estadoEntrenador =
+                            fila.dataset.estado;
+
+                    const coincideBusqueda =
+                            palabras.every(function (palabra) {
+
+                                return datos.includes(palabra);
+
+                            });
+
+                    const coincideEstado =
+                            estado === ""
+                            || estadoEntrenador === estado;
+
+                    const visible =
+                            coincideBusqueda && coincideEstado;
+
+                    fila.classList.toggle(
+                            "d-none",
+                            !visible
+                    );
+
+                    if (visible) {
+
+                        resultados++;
+
+                    }
+
+                });
+
+                totalResultados.textContent = resultados;
+
+                sinResultados.classList.toggle(
+                        "d-none",
+                        resultados !== 0 || filas.length === 0
+                );
+
+            }
+
+            buscarEntrenador.addEventListener(
+                    "input",
+                    aplicarFiltros
+            );
+
+            filtroEstado.addEventListener(
+                    "change",
+                    aplicarFiltros
+            );
+
+            limpiarFiltros.addEventListener(
+                    "click",
+                    function () {
+
+                        buscarEntrenador.value = "";
+
+                        filtroEstado.value = "";
+
+                        aplicarFiltros();
+
+                        buscarEntrenador.focus();
+
+                    }
+            );
+
+            aplicarFiltros();
+
+        });
+
+    </script>
+
+</body>
+
+</html>
