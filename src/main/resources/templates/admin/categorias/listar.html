@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Gestión de categorías | Fidness Web</title>
+
+    <!-- Bootstrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        /* ==========================================
+           ESTILOS GENERALES
+        ========================================== */
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            font-family: Arial, sans-serif;
+            color: #14213d;
+        }
+
+        .page-title {
+            font-size: 29px;
+            font-weight: 700;
+            color: #14213d;
+            margin-bottom: 7px;
+        }
+
+        .page-subtitle {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        /* ==========================================
+           TARJETAS ESTADISTICAS
+        ========================================== */
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 13px;
+            padding: 22px;
+            height: 100%;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .stat-number {
+            color: #14213d;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-description {
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 0;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            flex-shrink: 0;
+        }
+
+        .icon-blue {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .icon-green {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .icon-gray {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        /* ==========================================
+           TARJETAS DE CONTENIDO
+        ========================================== */
+
+        .content-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            color: #14213d;
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .section-description {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* ==========================================
+           FILTROS
+        ========================================== */
+
+        .form-label {
+            font-weight: 600;
+            font-size: 13px;
+            color: #334155;
+        }
+
+        .form-control,
+        .form-select {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            min-height: 43px;
+            font-size: 14px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+        }
+
+        .input-group-text {
+            background: #f8fafc;
+            color: #64748b;
+            border-color: #cbd5e1;
+        }
+
+        /* ==========================================
+           TABLA
+        ========================================== */
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            background: #f8fafc;
+            color: #475569;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 15px;
+            white-space: nowrap;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .table tbody td {
+            padding: 15px;
+            font-size: 13px;
+            color: #334155;
+            vertical-align: middle;
+            border-color: #e2e8f0;
+        }
+
+        .category-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 10px;
+            background: #dbeafe;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            flex-shrink: 0;
+        }
+
+        .category-name {
+            color: #14213d;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+
+        .category-id {
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        .category-description {
+            min-width: 180px;
+            max-width: 350px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .training-value {
+            display: inline-block;
+            background: #eff6ff;
+            color: #1d4ed8;
+            padding: 6px 12px;
+            border-radius: 7px;
+            font-weight: 600;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status-active {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status-inactive {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .table-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            min-width: 190px;
+        }
+
+        /* ==========================================
+           BOTONES
+        ========================================== */
+
+        .btn {
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            border-color: #1d4ed8;
+        }
+
+        /* ==========================================
+           ESTADOS VACIOS
+        ========================================== */
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 15px;
+            color: #64748b;
+        }
+
+        .empty-state-icon {
+            display: block;
+            font-size: 45px;
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h5 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .empty-state p {
+            font-size: 13px;
+        }
+
+        /* ==========================================
+           INFORMACION COMPLEMENTARIA
+        ========================================== */
+
+        .information-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+            padding: 20px;
+            color: #1e40af;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .information-box > i {
+            font-size: 23px;
+        }
+
+        .feature-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            height: 100%;
+        }
+
+        .feature-icon {
+            width: 42px;
+            height: 42px;
+            background: #eff6ff;
+            color: #2563eb;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #14213d;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .alert {
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .page-footer {
+            color: #94a3b8;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+        }
+
+        /* ==========================================
+           DISENO RESPONSIVO
+        ========================================== */
+
+        @media (max-width: 768px) {
+
+            .page-title {
+                font-size: 25px;
+            }
+
+            .content-card,
+            .stat-card {
+                padding: 20px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .content-card,
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-number {
+                font-size: 27px;
+            }
+
+        }
+
+    </style>
+
+    <!-- Menu lateral compartido -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin-sidebar.css}">
+
+</head>
+
+<body>
+
+    <!-- ==========================================
+         MENU LATERAL COMPARTIDO
+    =========================================== -->
+
+    <aside th:replace="~{fragments/admin-sidebar :: sidebar('categorias')}">
+    </aside>
+
+    <main class="main-content">
+
+        <!-- ======================================
+             NAVEGACION
+        ======================================= -->
+
+        <nav aria-label="breadcrumb">
+
+            <ol class="breadcrumb">
+
+                <li class="breadcrumb-item">
+
+                    <a th:href="@{/admin/dashboard}">
+                        Dashboard
+                    </a>
+
+                </li>
+
+                <li class="breadcrumb-item active"
+                    aria-current="page">
+
+                    Gestión de categorías
+
+                </li>
+
+            </ol>
+
+        </nav>
+
+        <!-- ======================================
+             ENCABEZADO
+        ======================================= -->
+
+        <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-3 mb-4">
+
+            <div>
+
+                <h1 class="page-title">
+
+                    Gestión de categorías
+
+                </h1>
+
+                <p class="page-subtitle mb-0">
+
+                    Organiza y administra las categorías
+                    del catálogo de ejercicios de Fidness Web.
+
+                </p>
+
+            </div>
+
+            <a th:href="@{/admin/categorias/nueva}"
+               class="btn btn-primary px-4 py-2">
+
+                <i class="bi bi-plus-circle me-2"></i>
+
+                Nueva categoría
+
+            </a>
+
+        </div>
+
+        <!-- ======================================
+             MENSAJES
+        ======================================= -->
+
+        <div th:if="${mensaje}"
+             class="alert alert-success alert-dismissible fade show"
+             role="alert">
+
+            <i class="bi bi-check-circle-fill me-2"></i>
+
+            <span th:text="${mensaje}"></span>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+
+        <div th:if="${error}"
+             class="alert alert-danger alert-dismissible fade show"
+             role="alert">
+
+            <i class="bi bi-exclamation-circle-fill me-2"></i>
+
+            <span th:text="${error}"></span>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+
+        <!-- ======================================
+             ESTADISTICAS
+        ======================================= -->
+
+        <div class="row g-3 mb-4">
+
+            <!-- Total de categorias -->
+
+            <div class="col-12 col-md-4">
+
+                <div class="stat-card">
+
+                    <div class="stat-header">
+
+                        <span class="stat-label">
+
+                            Categorías registradas
+
+                        </span>
+
+                        <div class="stat-icon icon-blue">
+
+                            <i class="bi bi-tags"></i>
+
+                        </div>
+
+                    </div>
+
+                    <div class="stat-number"
+                         th:text="${#lists.size(categorias)}">
+
+                        0
+
+                    </div>
+
+                    <p class="stat-description">
+
+                        Total de categorías del catálogo.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Categorias activas -->
+
+            <div class="col-12 col-md-4">
+
+                <div class="stat-card">
+
+                    <div class="stat-header">
+
+                        <span class="stat-label">
+
+                            Categorías activas
+
+                        </span>
+
+                        <div class="stat-icon icon-green">
+
+                            <i class="bi bi-check-circle"></i>
+
+                        </div>
+
+                    </div>
+
+                    <div class="stat-number"
+                         th:text="${#lists.size(categorias.?[estado == true])}">
+
+                        0
+
+                    </div>
+
+                    <p class="stat-description">
+
+                        Categorías habilitadas.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Categorias inactivas -->
+
+            <div class="col-12 col-md-4">
+
+                <div class="stat-card">
+
+                    <div class="stat-header">
+
+                        <span class="stat-label">
+
+                            Categorías inactivas
+
+                        </span>
+
+                        <div class="stat-icon icon-gray">
+
+                            <i class="bi bi-slash-circle"></i>
+
+                        </div>
+
+                    </div>
+
+                    <div class="stat-number"
+                         th:text="${#lists.size(categorias.?[estado == false])}">
+
+                        0
+
+                    </div>
+
+                    <p class="stat-description">
+
+                        Categorías deshabilitadas.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ======================================
+             FILTROS DE BUSQUEDA
+        ======================================= -->
+
+        <section class="content-card">
+
+            <h2 class="section-title">
+
+                <i class="bi bi-funnel text-primary me-2"></i>
+
+                Filtros de búsqueda
+
+            </h2>
+
+            <p class="section-description mb-4">
+
+                Localiza categorías mediante su nombre,
+                descripción, identificador o estado.
+
+            </p>
+
+            <div class="row g-3 align-items-end">
+
+                <div class="col-12 col-lg-6">
+
+                    <label for="buscarCategoria"
+                           class="form-label">
+
+                        Buscar categoría
+
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+
+                            <i class="bi bi-search"></i>
+
+                        </span>
+
+                        <input type="search"
+                               class="form-control"
+                               id="buscarCategoria"
+                               placeholder="Nombre, descripción o ID">
+
+                    </div>
+
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-3">
+
+                    <label for="filtroEstado"
+                           class="form-label">
+
+                        Estado de la categoría
+
+                    </label>
+
+                    <select class="form-select"
+                            id="filtroEstado">
+
+                        <option value="">
+
+                            Todos los estados
+
+                        </option>
+
+                        <option value="activa">
+
+                            Activas
+
+                        </option>
+
+                        <option value="inactiva">
+
+                            Inactivas
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-3">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary w-100"
+                            id="limpiarFiltros"
+                            style="min-height: 43px;">
+
+                        <i class="bi bi-arrow-counterclockwise me-2"></i>
+
+                        Limpiar filtros
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ======================================
+             LISTADO DE CATEGORIAS
+        ======================================= -->
+
+        <section class="content-card">
+
+            <div class="d-flex justify-content-between
+                        align-items-center flex-wrap gap-3 mb-4">
+
+                <div>
+
+                    <h2 class="section-title">
+
+                        <i class="bi bi-tags-fill text-primary me-2"></i>
+
+                        Categorías registradas
+
+                    </h2>
+
+                    <p class="section-description mb-0">
+
+                        Consulta las categorías y sus
+                        parámetros de entrenamiento recomendados.
+
+                    </p>
+
+                </div>
+
+                <span class="text-secondary small"
+                      aria-live="polite">
+
+                    Mostrando
+
+                    <strong id="totalResultados"
+                            th:text="${#lists.size(categorias)}">
+
+                        0
+
+                    </strong>
+
+                    de
+
+                    <strong th:text="${#lists.size(categorias)}">
+
+                        0
+
+                    </strong>
+
+                    categorías
+
+                </span>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Nombre</th>
+
+                            <th>Descripción</th>
+
+                            <th>Series</th>
+
+                            <th>Repeticiones</th>
+
+                            <th>Estado</th>
+
+                            <th>Acciones</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <!-- Categorias registradas -->
+
+                        <tr th:each="categoria : ${categorias}"
+                            class="categoria-row"
+                            th:attr="data-estado=${categoria.estado == true ? 'activa' : 'inactiva'},
+                            data-busqueda=${categoria.idCategoria + ' ' +
+                            categoria.nombre + ' ' +
+                            (categoria.descripcion != null ? categoria.descripcion : '')}">
+
+                            <!-- ID -->
+
+                            <td>
+
+                                <span class="text-secondary"
+                                      th:text="${categoria.idCategoria}">
+                                </span>
+
+                            </td>
+
+                            <!-- Nombre -->
+
+                            <td>
+
+                                <div class="d-flex align-items-center gap-3">
+
+                                    <div class="category-icon">
+
+                                        <i class="bi bi-tag-fill"></i>
+
+                                    </div>
+
+                                    <div>
+
+                                        <div class="category-name"
+                                             th:text="${categoria.nombre}">
+                                        </div>
+
+                                        <div class="category-id">
+
+                                            Categoría #
+
+                                            <span th:text="${categoria.idCategoria}">
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            <!-- Descripcion -->
+
+                            <td>
+
+                                <div class="category-description"
+                                     th:text="${categoria.descripcion != null
+                                     && !categoria.descripcion.isEmpty()
+                                     ? categoria.descripcion
+                                     : 'Sin descripción'}">
+
+                                </div>
+
+                            </td>
+
+                            <!-- Series -->
+
+                            <td>
+
+                                <span class="training-value"
+                                      th:if="${categoria.seriesRecomendadas != null}"
+                                      th:text="${categoria.seriesRecomendadas}">
+
+                                    4
+
+                                </span>
+
+                                <span class="text-secondary"
+                                      th:if="${categoria.seriesRecomendadas == null}">
+
+                                    No definido
+
+                                </span>
+
+                            </td>
+
+                            <!-- Repeticiones -->
+
+                            <td>
+
+                                <span class="training-value"
+                                      th:if="${categoria.repeticionesRecomendadas != null
+                                      && !categoria.repeticionesRecomendadas.isEmpty()}"
+                                      th:text="${categoria.repeticionesRecomendadas}">
+
+                                    10-12
+
+                                </span>
+
+                                <span class="text-secondary"
+                                      th:if="${categoria.repeticionesRecomendadas == null
+                                      || categoria.repeticionesRecomendadas.isEmpty()}">
+
+                                    No definido
+
+                                </span>
+
+                            </td>
+
+                            <!-- Estado -->
+
+                            <td>
+
+                                <span th:if="${categoria.estado}"
+                                      class="status-badge status-active">
+
+                                    <i class="bi bi-check-circle-fill"></i>
+
+                                    Activa
+
+                                </span>
+
+                                <span th:unless="${categoria.estado}"
+                                      class="status-badge status-inactive">
+
+                                    <i class="bi bi-slash-circle"></i>
+
+                                    Inactiva
+
+                                </span>
+
+                            </td>
+
+                            <!-- Acciones -->
+
+                            <td>
+
+                                <div class="table-actions">
+
+                                    <a th:href="@{/admin/categorias/editar/{id}(id=${categoria.idCategoria})}"
+                                       class="btn btn-sm btn-outline-primary"
+                                       title="Editar categoría">
+
+                                        <i class="bi bi-pencil-square me-1"></i>
+
+                                        Editar
+
+                                    </a>
+
+                                    <form th:action="@{/admin/categorias/estado/{id}(id=${categoria.idCategoria})}"
+                                          method="post"
+                                          th:attr="data-activa=${categoria.estado}"
+                                          onsubmit="return confirmarEstado(this);">
+
+                                        <button type="submit"
+                                                class="btn btn-sm"
+                                                th:classappend="${categoria.estado}
+                                                ? 'btn-outline-danger'
+                                                : 'btn-outline-success'">
+
+                                            <i th:class="${categoria.estado
+                                               ? 'bi bi-slash-circle me-1'
+                                               : 'bi bi-check-circle me-1'}">
+                                            </i>
+
+                                            <span th:text="${categoria.estado
+                                                  ? 'Desactivar'
+                                                  : 'Activar'}">
+                                            </span>
+
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        <!-- Sin categorias registradas -->
+
+                        <tr th:if="${#lists.isEmpty(categorias)}">
+
+                            <td colspan="7">
+
+                                <div class="empty-state">
+
+                                    <i class="bi bi-tags empty-state-icon"></i>
+
+                                    <h5>
+
+                                        No hay categorías registradas
+
+                                    </h5>
+
+                                    <p>
+
+                                        Registra la primera categoría
+                                        para organizar el catálogo
+                                        de ejercicios.
+
+                                    </p>
+
+                                    <a th:href="@{/admin/categorias/nueva}"
+                                       class="btn btn-primary">
+
+                                        <i class="bi bi-plus-circle me-2"></i>
+
+                                        Nueva categoría
+
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        <!-- Sin resultados de busqueda -->
+
+                        <tr id="sinResultados"
+                            class="d-none">
+
+                            <td colspan="7">
+
+                                <div class="empty-state">
+
+                                    <i class="bi bi-search empty-state-icon"></i>
+
+                                    <h5>
+
+                                        No se encontraron categorías
+
+                                    </h5>
+
+                                    <p class="mb-0">
+
+                                        Modifica los criterios de
+                                        búsqueda e inténtalo nuevamente.
+
+                                    </p>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- ======================================
+             FUNCION DE LAS CATEGORIAS
+        ======================================= -->
+
+        <section class="mb-4">
+
+            <h2 class="section-title">
+
+                Organización del catálogo de ejercicios
+
+            </h2>
+
+            <p class="section-description mb-3">
+
+                Las categorías facilitan la clasificación
+                de ejercicios y la planificación del entrenamiento.
+
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-12 col-md-6 col-xl-3">
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <i class="bi bi-tags"></i>
+
+                        </div>
+
+                        <h3>Clasificación</h3>
+
+                        <p>
+
+                            Organizar los ejercicios según
+                            grupos musculares o tipos
+                            de entrenamiento.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-12 col-md-6 col-xl-3">
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <i class="bi bi-repeat"></i>
+
+                        </div>
+
+                        <h3>Series recomendadas</h3>
+
+                        <p>
+
+                            Establecer valores orientativos
+                            para la planificación de los
+                            ejercicios.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-12 col-md-6 col-xl-3">
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <i class="bi bi-list-ol"></i>
+
+                        </div>
+
+                        <h3>Repeticiones</h3>
+
+                        <p>
+
+                            Definir rangos de referencia
+                            que faciliten la elaboración
+                            de programas de entrenamiento.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-12 col-md-6 col-xl-3">
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <i class="bi bi-clipboard2-pulse"></i>
+
+                        </div>
+
+                        <h3>Diseño de rutinas</h3>
+
+                        <p>
+
+                            Facilitar la selección organizada
+                            de ejercicios durante la creación
+                            de rutinas.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ======================================
+             INFORMACION COMPLEMENTARIA
+        ======================================= -->
+
+        <div class="information-box d-flex align-items-start gap-3">
+
+            <i class="bi bi-info-circle-fill"></i>
+
+            <div>
+
+                <strong>
+
+                    Administración de categorías
+
+                </strong>
+
+                <p class="mt-2 mb-2">
+
+                    Las categorías permiten mantener
+                    organizado el catálogo de ejercicios
+                    utilizado por administradores y entrenadores.
+
+                </p>
+
+                <p class="mb-2">
+
+                    Antes de desactivar una categoría,
+                    verifica los ejercicios que se encuentran
+                    asociados a ella.
+
+                </p>
+
+                <p class="mb-0">
+
+                    Las series y repeticiones recomendadas
+                    son valores orientativos. El entrenador
+                    puede establecer parámetros diferentes
+                    según los objetivos de cada rutina.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- ======================================
+             PIE DE PAGINA
+        ======================================= -->
+
+        <footer class="page-footer">
+
+            Fidness Web © 2026 |
+            Sistema integral de gestión de gimnasios |
+            Panel administrativo
+
+        </footer>
+
+    </main>
+
+    <!-- Bootstrap JavaScript -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- ==========================================
+         FUNCIONALIDADES DE BUSQUEDA
+    =========================================== -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const buscarCategoria =
+                    document.getElementById("buscarCategoria");
+
+            const filtroEstado =
+                    document.getElementById("filtroEstado");
+
+            const limpiarFiltros =
+                    document.getElementById("limpiarFiltros");
+
+            const totalResultados =
+                    document.getElementById("totalResultados");
+
+            const sinResultados =
+                    document.getElementById("sinResultados");
+
+            const filas =
+                    document.querySelectorAll(".categoria-row");
+
+            /*
+             * Normalizar texto para permitir busquedas
+             * sin distinguir mayusculas ni tildes.
+             */
+
+            function normalizar(texto) {
+
+                return String(texto || "")
+                        .toLowerCase()
+                        .normalize("NFD")
+                        .replace(/[\u0300-\u036f]/g, "")
+                        .trim();
+
+            }
+
+            function aplicarFiltros() {
+
+                const busqueda =
+                        normalizar(buscarCategoria.value);
+
+                const estado =
+                        filtroEstado.value;
+
+                const palabras =
+                        busqueda.split(/\s+/).filter(Boolean);
+
+                let resultados = 0;
+
+                filas.forEach(function (fila) {
+
+                    const datos =
+                            normalizar(fila.dataset.busqueda);
+
+                    const estadoCategoria =
+                            fila.dataset.estado;
+
+                    const coincideBusqueda =
+                            palabras.every(function (palabra) {
+
+                                return datos.includes(palabra);
+
+                            });
+
+                    const coincideEstado =
+                            estado === ""
+                            || estadoCategoria === estado;
+
+                    const visible =
+                            coincideBusqueda && coincideEstado;
+
+                    fila.classList.toggle(
+                            "d-none",
+                            !visible
+                    );
+
+                    if (visible) {
+
+                        resultados++;
+
+                    }
+
+                });
+
+                totalResultados.textContent = resultados;
+
+                sinResultados.classList.toggle(
+                        "d-none",
+                        resultados !== 0 || filas.length === 0
+                );
+
+            }
+
+            buscarCategoria.addEventListener(
+                    "input",
+                    aplicarFiltros
+            );
+
+            filtroEstado.addEventListener(
+                    "change",
+                    aplicarFiltros
+            );
+
+            limpiarFiltros.addEventListener(
+                    "click",
+                    function () {
+
+                        buscarCategoria.value = "";
+
+                        filtroEstado.value = "";
+
+                        aplicarFiltros();
+
+                        buscarCategoria.focus();
+
+                    }
+            );
+
+            aplicarFiltros();
+
+        });
+
+        /* ==========================================
+           CONFIRMAR CAMBIO DE ESTADO
+        ========================================== */
+
+        function confirmarEstado(formulario) {
+
+            const activa =
+                    formulario.dataset.activa === "true";
+
+            if (activa) {
+
+                return window.confirm(
+                        "¿Deseas desactivar esta categoría?\n\n"
+                        + "Antes de continuar, verifica los ejercicios asociados."
+                );
+
+            }
+
+            return window.confirm(
+                    "¿Deseas activar nuevamente esta categoría?"
+            );
+
+        }
+
+    </script>
+
+</body>
+
+</html>

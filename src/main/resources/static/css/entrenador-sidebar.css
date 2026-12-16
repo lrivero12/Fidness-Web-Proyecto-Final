@@ -1,0 +1,113 @@
+/* ==========================================
+   MENÚ LATERAL DEL ENTRENADOR
+   FIDNESS WEB
+   ========================================== */
+
+.entrenador-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 100vh;
+    background: #162846;
+    padding: 25px 12px;
+    overflow-y: auto;
+    box-sizing: border-box;
+    z-index: 1000;
+}
+
+/* LOGOTIPO */
+
+.entrenador-brand {
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 40px;
+    white-space: nowrap;
+}
+
+.entrenador-brand span {
+    color: #60a5fa;
+}
+
+/* OPCIONES DEL MENÚ */
+
+.entrenador-sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #e2e8f0;
+    padding: 14px 12px;
+    margin-bottom: 8px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: background-color 0.2s,
+                color 0.2s;
+}
+
+/* ICONOS */
+
+.entrenador-sidebar a i {
+    font-size: 16px;
+    min-width: 18px;
+}
+
+/* OPCIÓN ACTIVA */
+
+.entrenador-sidebar a:hover,
+.entrenador-sidebar a.active {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+/* CERRAR SESIÓN */
+
+.entrenador-logout {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    border: none;
+    color: #fca5a5;
+    text-align: left;
+    padding: 14px 12px;
+    width: 100%;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.entrenador-logout:hover {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ffffff;
+}
+
+/* CONTENIDO PRINCIPAL */
+
+body .main-content {
+    margin-left: 240px;
+    padding: 32px;
+}
+
+/* DISEÑO RESPONSIVO */
+
+@media (max-width: 768px) {
+
+    .entrenador-sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    .entrenador-brand {
+        margin-bottom: 20px;
+    }
+
+    body .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+}

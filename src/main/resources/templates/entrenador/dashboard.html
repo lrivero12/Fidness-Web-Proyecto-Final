@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Panel del entrenador | Fidness Web</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        /* ESTILOS GENERALES */
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            font-family: Arial, sans-serif;
+            color: #14213d;
+        }
+
+        .page-title {
+            font-size: 29px;
+            font-weight: 700;
+            color: #14213d;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* BANNER DE BIENVENIDA */
+
+        .welcome-banner {
+            background: linear-gradient(120deg, #162846, #1e40af);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .welcome-banner h2 {
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .welcome-banner p {
+            color: #dbeafe;
+            font-size: 14px;
+            line-height: 1.7;
+            max-width: 700px;
+            margin-bottom: 0;
+        }
+
+        .welcome-icon {
+            font-size: 75px;
+            color: rgba(255,255,255,0.20);
+        }
+
+        .role-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        /* ENCABEZADOS */
+
+        .group-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: #14213d;
+            margin-bottom: 6px;
+        }
+
+        .group-description {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 18px;
+        }
+
+        /* TARJETAS ESTADÍSTICAS */
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 13px;
+            padding: 22px;
+            height: 100%;
+            box-shadow: 0 3px 12px rgba(15,23,42,0.03);
+            transition: transform 0.2s ease,
+                        box-shadow 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(15,23,42,0.07);
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .stat-number {
+            color: #14213d;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .stat-description {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.5;
+            margin-bottom: 0;
+        }
+
+        .stat-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .icon-blue {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .icon-green {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .icon-purple {
+            background: #ede9fe;
+            color: #7c3aed;
+        }
+
+        .icon-orange {
+            background: #ffedd5;
+            color: #ea580c;
+        }
+
+        .icon-red {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .icon-cyan {
+            background: #cffafe;
+            color: #0891b2;
+        }
+
+        .icon-yellow {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        /* TARJETAS DE CONTENIDO */
+
+        .section-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 25px;
+            height: 100%;
+            box-shadow: 0 3px 12px rgba(15,23,42,0.03);
+        }
+
+        .section-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: #14213d;
+            margin-bottom: 8px;
+        }
+
+        .section-description {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* PRÓXIMA CLASE */
+
+        .class-name {
+            color: #14213d;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .class-detail {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 15px;
+            height: 100%;
+        }
+
+        .class-detail-label {
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .class-detail-label i {
+            color: #2563eb;
+            margin-right: 6px;
+        }
+
+        .class-detail-value {
+            color: #14213d;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 0;
+        }
+
+        .class-status {
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* ESTADO VACÍO */
+
+        .empty-state {
+            text-align: center;
+            padding: 35px 15px;
+            color: #64748b;
+        }
+
+        .empty-state-icon {
+            display: block;
+            font-size: 45px;
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h5 {
+            color: #334155;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .empty-state p {
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* ACCESOS RÁPIDOS */
+
+        .quick-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 18px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 11px;
+            text-decoration: none;
+            height: 100%;
+            transition: 0.2s ease;
+        }
+
+        .quick-link:hover {
+            background: #eff6ff;
+            border-color: #93c5fd;
+            transform: translateY(-2px);
+        }
+
+        .quick-link-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            background: #dbeafe;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            flex-shrink: 0;
+        }
+
+        .quick-link-content {
+            flex: 1;
+        }
+
+        .quick-link-title {
+            color: #14213d;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .quick-link-description {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.5;
+            margin-bottom: 0;
+        }
+
+        .quick-link-arrow {
+            color: #94a3b8;
+            font-size: 17px;
+        }
+
+        /* RESUMEN DE ACTIVIDAD */
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-item-label {
+            font-size: 13px;
+            color: #475569;
+        }
+
+        .summary-item-label i {
+            color: #2563eb;
+            margin-right: 7px;
+        }
+
+        .summary-item-value {
+            font-size: 17px;
+            font-weight: 700;
+            color: #14213d;
+        }
+
+        /* PIE DE PÁGINA */
+
+        .page-footer {
+            color: #94a3b8;
+            text-align: center;
+            font-size: 12px;
+            margin-top: 30px;
+            padding: 15px;
+        }
+
+        /* DISEÑO RESPONSIVO */
+
+        @media (max-width: 768px) {
+
+            .page-title {
+                font-size: 25px;
+            }
+
+            .welcome-banner {
+                padding: 23px;
+            }
+
+            .welcome-banner h2 {
+                font-size: 22px;
+            }
+
+            .welcome-icon {
+                display: none;
+            }
+
+            .stat-card,
+            .section-card {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .stat-card,
+            .section-card {
+                padding: 16px;
+            }
+
+            .stat-number {
+                font-size: 27px;
+            }
+
+            .quick-link {
+                padding: 14px;
+            }
+        }
+
+    </style>
+
+    <!-- MENÚ LATERAL COMPARTIDO -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/entrenador-sidebar.css}">
+
+</head>
+
+<body>
+
+    <!-- MENÚ LATERAL -->
+
+    <aside th:replace="~{fragments/entrenador-sidebar :: menu('dashboard')}">
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="main-content">
+
+        <!-- ENCABEZADO -->
+
+        <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-3 mb-4">
+
+            <div>
+                <h1 class="page-title">
+                    Panel del entrenador
+                </h1>
+
+                <p class="page-subtitle mb-0">
+                    Administra tus clases, ejercicios,
+                    rutinas y clientes desde un mismo lugar.
+                </p>
+            </div>
+
+            <span class="text-secondary small">
+                <i class="bi bi-calendar3 me-2"></i>
+                <span id="fechaActual"></span>
+            </span>
+
+        </div>
+
+        <!-- BANNER DE BIENVENIDA -->
+
+        <div class="welcome-banner mb-4">
+
+            <div class="d-flex justify-content-between
+                        align-items-center gap-3">
+
+                <div>
+
+                    <div class="role-label">
+                        <i class="bi bi-person-badge"></i>
+                        Perfil de entrenador
+                    </div>
+
+                    <h2>
+                        Bienvenido,
+                        <span th:text="${usuario.nombre}">
+                            Entrenador
+                        </span>
+                    </h2>
+
+                    <p>
+                        Consulta tus actividades programadas,
+                        administra las solicitudes de reserva,
+                        diseña rutinas personalizadas y realiza
+                        el seguimiento de los programas de
+                        entrenamiento asignados a tus clientes.
+                    </p>
+
+                    <div class="mt-3 small">
+                        <i class="bi bi-envelope me-2"></i>
+                        <span th:text="${usuario.correo}"></span>
+                    </div>
+
+                </div>
+
+                <i class="bi bi-person-badge welcome-icon"></i>
+
+            </div>
+
+        </div>
+
+        <!-- MENSAJES -->
+
+        <div th:if="${mensaje}"
+             class="alert alert-success"
+             role="alert">
+
+            <i class="bi bi-check-circle-fill me-2"></i>
+            <span th:text="${mensaje}"></span>
+
+        </div>
+
+        <div th:if="${mensajeError}"
+             class="alert alert-danger"
+             role="alert">
+
+            <i class="bi bi-exclamation-circle-fill me-2"></i>
+            <span th:text="${mensajeError}"></span>
+
+        </div>
+
+        <!-- ======================================
+             CLASES Y RESERVAS
+        ======================================= -->
+
+        <section class="mb-4">
+
+            <h2 class="group-title">
+                <i class="bi bi-calendar-week text-primary me-2"></i>
+                Clases y reservas
+            </h2>
+
+            <p class="group-description">
+                Indicadores de tus actividades grupales
+                y solicitudes de participación.
+            </p>
+
+            <div class="row g-3">
+
+                <!-- TOTAL CLASES -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+                                Total de clases
+                            </span>
+
+                            <div class="stat-icon icon-blue">
+                                <i class="bi bi-journal-text"></i>
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${totalClases}">
+                            0
+                        </div>
+
+                        <p class="stat-description">
+                            Historial de tus clases registradas.
+                        </p>
+
+                    </div>
+                </div>
+
+                <!-- CLASES PROGRAMADAS -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+                                Clases programadas
+                            </span>
+
+                            <div class="stat-icon icon-green">
+                                <i class="bi bi-calendar-check"></i>
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${clasesProgramadas}">
+                            0
+                        </div>
+
+                        <p class="stat-description">
+                            Clases con estado programado.
+                        </p>
+
+                    </div>
+                </div>
+
+                <!-- SOLICITUDES PENDIENTES -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+                                Solicitudes pendientes
+                            </span>
+
+                            <div class="stat-icon icon-yellow">
+                                <i class="bi bi-hourglass-split"></i>
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${solicitudesPendientes}">
+                            0
+                        </div>
+
+                        <p class="stat-description">
+                            Solicitudes pendientes de revisión.
+                        </p>
+
+                    </div>
+                </div>
+
+                <!-- RESERVAS CONFIRMADAS -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+                                Reservas confirmadas
+                            </span>
+
+                            <div class="stat-icon icon-cyan">
+                                <i class="bi bi-person-check"></i>
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${reservasConfirmadas}">
+                            0
+                        </div>
+
+                        <p class="stat-description">
+                            Reservas con estado confirmado.
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ======================================
+             EJERCICIOS Y RUTINAS
+        ======================================= -->
+
+        <section class="mb-4">
+
+            <h2 class="group-title">
+                <i class="bi bi-activity text-primary me-2"></i>
+                Ejercicios y rutinas
+            </h2>
+
+            <p class="group-description">
+                Consulta el catálogo general de ejercicios
+                y los programas de entrenamiento que has creado.
+            </p>
+
+            <div class="row g-3">
+
+                <!-- TOTAL EJERCICIOS -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+                                Ejercicios registrados
+                            </span>
+
+                            <div class="stat-icon icon-blue">
+                                <i class="bi bi-activity"></i>
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${totalEjercicios}">
+                            0
+                        </div>
+
+                        <p class="stat-description">
+                            Ejercicios del catálogo compartido.
+                        </p>
+
+                    </div>
+                </div>
+
+                <!-- EJERCICIOS ACTIVOS -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+                                Ejercicios activos
+                            </span>
+
+                            <div class="stat-icon icon-green">
+                                <i class="bi bi-check-circle"></i>
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${ejerciciosActivos}">
+                            0
+                        </div>
+
+                        <p class="stat-description">
+                            Ejercicios con estado activo.
+                        </p>
+
+                    </div>
+                </div>
+
+                <!-- TOTAL RUTINAS -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+                                Mis rutinas
+                            </span>
+
+                            <div class="stat-icon icon-purple">
+                                <i class="bi bi-clipboard-data"></i>
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${totalRutinas}">
+                            0
+                        </div>
+
+                        <p class="stat-description">
+                            Programas de entrenamiento propios.
+                        </p>
+
+                    </div>
+                </div>
+
+                <!-- RUTINAS ACTIVAS -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+                                Rutinas activas
+                            </span>
+
+                            <div class="stat-icon icon-green">
+                                <i class="bi bi-list-check"></i>
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${rutinasActivas}">
+                            0
+                        </div>
+
+                        <p class="stat-description">
+                            Rutinas propias con estado activo.
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ======================================
+             ASIGNACIONES DE ENTRENAMIENTO
+        ======================================= -->
+
+        <section class="mb-4">
+
+            <h2 class="group-title">
+                <i class="bi bi-person-check text-primary me-2"></i>
+                Asignaciones de entrenamiento
+            </h2>
+
+            <p class="group-description">
+                Seguimiento de la vigencia de los programas
+                asignados a tus clientes.
+            </p>
+
+            <div class="row g-3">
+
+                <!-- TOTAL ASIGNACIONES -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+                                Rutinas asignadas
+                            </span>
+
+                            <div class="stat-icon icon-blue">
+                                <i class="bi bi-person-lines-fill"></i>
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${totalRutinasAsignadas}">
+                            0
+                        </div>
+
+                        <p class="stat-description">
+                            Historial de asignaciones propias.
+                        </p>
+
+                    </div>
+                </div>
+
+                <!-- RUTINAS VIGENTES -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+                                Asignaciones vigentes
+                            </span>
+
+                            <div class="stat-icon icon-green">
+                                <i class="bi bi-clipboard-check"></i>
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${rutinasVigentes}">
+                            0
+                        </div>
+
+                        <p class="stat-description">
+                            Programas actualmente en vigencia.
+                        </p>
+
+                    </div>
+                </div>
+
+                <!-- ASIGNACIONES PENDIENTES -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+                                Asignaciones pendientes
+                            </span>
+
+                            <div class="stat-icon icon-yellow">
+                                <i class="bi bi-clock-history"></i>
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${rutinasPendientes}">
+                            0
+                        </div>
+
+                        <p class="stat-description">
+                            Programas con fecha de inicio futura.
+                        </p>
+
+                    </div>
+                </div>
+
+                <!-- ASIGNACIONES FINALIZADAS -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+                                Asignaciones finalizadas
+                            </span>
+
+                            <div class="stat-icon icon-cyan">
+                                <i class="bi bi-calendar2-check"></i>
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${rutinasFinalizadas}">
+                            0
+                        </div>
+
+                        <p class="stat-description">
+                            Programas cuyo período ha terminado.
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ======================================
+             ALERTAS DE SEGUIMIENTO
+        ======================================= -->
+
+        <div th:if="${solicitudesPendientes > 0}"
+             class="alert alert-warning d-flex
+                    align-items-center justify-content-between
+                    flex-wrap gap-3 mb-4">
+
+            <div>
+
+                <i class="bi bi-exclamation-circle me-2"></i>
+
+                Tienes
+
+                <strong th:text="${solicitudesPendientes}"></strong>
+
+                solicitudes de reserva pendientes de revisión.
+
+            </div>
+
+            <a th:href="@{/entrenador/solicitudes}"
+               class="btn btn-sm btn-outline-dark">
+
+                Revisar solicitudes
+
+            </a>
+
+        </div>
+
+        <div th:if="${rutinasProximasAFinalizar > 0}"
+             class="alert alert-warning d-flex
+                    align-items-center justify-content-between
+                    flex-wrap gap-3 mb-4">
+
+            <div>
+
+                <i class="bi bi-clock-history me-2"></i>
+
+                Tienes
+
+                <strong th:text="${rutinasProximasAFinalizar}"></strong>
+
+                asignaciones que finalizan en siete días o menos.
+
+            </div>
+
+            <a th:href="@{/entrenador/rutinas/asignaciones}"
+               class="btn btn-sm btn-outline-dark">
+
+                Consultar asignaciones
+
+            </a>
+
+        </div>
+
+        <!-- ======================================
+             PRÓXIMA CLASE Y RESUMEN
+        ======================================= -->
+
+        <div class="row g-4 mb-4">
+
+            <!-- PRÓXIMA CLASE -->
+
+            <div class="col-12 col-xl-8">
+
+                <div class="section-card">
+
+                    <h2 class="section-title">
+
+                        <i class="bi bi-calendar-event
+                                  text-primary me-2"></i>
+
+                        Próxima clase programada
+
+                    </h2>
+
+                    <p class="section-description mb-4">
+                        Información de tu siguiente actividad
+                        programada.
+                    </p>
+
+                    <!-- CUANDO EXISTE UNA CLASE -->
+
+                    <div th:if="${proximaClase != null}">
+
+                        <div class="d-flex justify-content-between
+                                    align-items-center flex-wrap
+                                    gap-2 mb-4">
+
+                            <h3 class="class-name mb-0"
+                                th:text="${proximaClase.nombre}">
+                                Nombre de la clase
+                            </h3>
+
+                            <span class="class-status">
+
+                                <i class="bi bi-calendar-check me-1"></i>
+                                Programada
+
+                            </span>
+
+                        </div>
+
+                        <div class="row g-3">
+
+                            <!-- FECHA -->
+
+                            <div class="col-12 col-sm-6">
+
+                                <div class="class-detail">
+
+                                    <div class="class-detail-label">
+                                        <i class="bi bi-calendar3"></i>
+                                        Fecha
+                                    </div>
+
+                                    <p class="class-detail-value"
+                                       th:text="${#temporals.format(
+                                           proximaClase.fecha,
+                                           'dd/MM/yyyy')}">
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <!-- HORA -->
+
+                            <div class="col-12 col-sm-6">
+
+                                <div class="class-detail">
+
+                                    <div class="class-detail-label">
+                                        <i class="bi bi-clock"></i>
+                                        Hora de inicio
+                                    </div>
+
+                                    <p class="class-detail-value"
+                                       th:text="${#temporals.format(
+                                           proximaClase.horaInicio,
+                                           'HH:mm')}">
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <!-- DURACIÓN -->
+
+                            <div class="col-12 col-sm-6">
+
+                                <div class="class-detail">
+
+                                    <div class="class-detail-label">
+                                        <i class="bi bi-stopwatch"></i>
+                                        Duración
+                                    </div>
+
+                                    <p class="class-detail-value">
+
+                                        <span th:text="${proximaClase.duracionMinutos}">
+                                        </span>
+
+                                        minutos
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <!-- CAPACIDAD -->
+
+                            <div class="col-12 col-sm-6">
+
+                                <div class="class-detail">
+
+                                    <div class="class-detail-label">
+                                        <i class="bi bi-people"></i>
+                                        Capacidad máxima
+                                    </div>
+
+                                    <p class="class-detail-value">
+
+                                        <span th:text="${proximaClase.capacidadMaxima}">
+                                        </span>
+
+                                        personas
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ENLACE CORREGIDO A MI AGENDA -->
+
+                        <div class="mt-4">
+
+                            <a th:href="@{/entrenador/clases/agenda}"
+                               class="btn btn-primary">
+
+                                <i class="bi bi-calendar-week me-1"></i>
+                                Consultar mi agenda
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <!-- CUANDO NO EXISTEN CLASES -->
+
+                    <div th:if="${proximaClase == null}"
+                         class="empty-state">
+
+                        <i class="bi bi-calendar-x empty-state-icon"></i>
+
+                        <h5>
+                            No tienes próximas clases programadas
+                        </h5>
+
+                        <p>
+                            Puedes crear una nueva clase
+                            y establecer su horario, duración
+                            y capacidad de participantes.
+                        </p>
+
+                        <a th:href="@{/entrenador/clases/nueva}"
+                           class="btn btn-primary mt-2">
+
+                            <i class="bi bi-plus-circle me-1"></i>
+                            Programar nueva clase
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RESUMEN DE ACTIVIDAD -->
+
+            <div class="col-12 col-xl-4">
+
+                <div class="section-card">
+
+                    <h2 class="section-title">
+
+                        <i class="bi bi-bar-chart
+                                  text-primary me-2"></i>
+
+                        Resumen de actividad
+
+                    </h2>
+
+                    <p class="section-description">
+                        Indicadores complementarios
+                        de tu gestión.
+                    </p>
+
+                    <!-- CLIENTES CON RUTINA VIGENTE -->
+
+                    <div class="summary-item">
+
+                        <span class="summary-item-label">
+                            <i class="bi bi-people"></i>
+                            Clientes con rutina vigente
+                        </span>
+
+                        <span class="summary-item-value"
+                              th:text="${clientesConRutinaVigente}">
+                            0
+                        </span>
+
+                    </div>
+
+                    <!-- ASIGNACIONES CANCELADAS -->
+
+                    <div class="summary-item">
+
+                        <span class="summary-item-label">
+                            <i class="bi bi-clipboard-x"></i>
+                            Asignaciones canceladas
+                        </span>
+
+                        <span class="summary-item-value"
+                              th:text="${rutinasCanceladas}">
+                            0
+                        </span>
+
+                    </div>
+
+                    <!-- PRÓXIMAS A FINALIZAR -->
+
+                    <div class="summary-item">
+
+                        <span class="summary-item-label">
+                            <i class="bi bi-clock-history"></i>
+                            Próximas a finalizar
+                        </span>
+
+                        <span class="summary-item-value"
+                              th:text="${rutinasProximasAFinalizar}">
+                            0
+                        </span>
+
+                    </div>
+
+                    <!-- RUTINAS INACTIVAS -->
+
+                    <div class="summary-item">
+
+                        <span class="summary-item-label">
+                            <i class="bi bi-journal-x"></i>
+                            Rutinas inactivas
+                        </span>
+
+                        <span class="summary-item-value"
+                              th:text="${rutinasInactivas}">
+                            0
+                        </span>
+
+                    </div>
+
+                    <!-- CLASES CANCELADAS -->
+
+                    <div class="summary-item">
+
+                        <span class="summary-item-label">
+                            <i class="bi bi-calendar-x"></i>
+                            Clases canceladas
+                        </span>
+
+                        <span class="summary-item-value"
+                              th:text="${clasesCanceladas}">
+                            0
+                        </span>
+
+                    </div>
+
+                    <!-- CLASES FINALIZADAS -->
+
+                    <div class="summary-item">
+
+                        <span class="summary-item-label">
+                            <i class="bi bi-calendar-check"></i>
+                            Clases finalizadas
+                        </span>
+
+                        <span class="summary-item-value"
+                              th:text="${clasesFinalizadas}">
+                            0
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ======================================
+             ACCESOS RÁPIDOS
+        ======================================= -->
+
+        <section class="section-card">
+
+            <h2 class="section-title">
+
+                <i class="bi bi-grid text-primary me-2"></i>
+                Accesos rápidos
+
+            </h2>
+
+            <p class="section-description mb-4">
+                Accede directamente a los principales
+                módulos de entrenamiento.
+            </p>
+
+            <div class="row g-3">
+
+                <!-- AGENDA: RUTA CORREGIDA -->
+
+                <div class="col-12 col-md-6 col-xl-4">
+
+                    <a th:href="@{/entrenador/clases/agenda}"
+                       class="quick-link">
+
+                        <div class="quick-link-icon">
+                            <i class="bi bi-calendar-week"></i>
+                        </div>
+
+                        <div class="quick-link-content">
+
+                            <div class="quick-link-title">
+                                Mi agenda
+                            </div>
+
+                            <p class="quick-link-description">
+                                Consulta tu calendario semanal
+                                de actividades.
+                            </p>
+
+                        </div>
+
+                        <i class="bi bi-chevron-right quick-link-arrow"></i>
+
+                    </a>
+
+                </div>
+
+                <!-- CLASES -->
+
+                <div class="col-12 col-md-6 col-xl-4">
+
+                    <a th:href="@{/entrenador/clases}"
+                       class="quick-link">
+
+                        <div class="quick-link-icon">
+                            <i class="bi bi-journal-text"></i>
+                        </div>
+
+                        <div class="quick-link-content">
+
+                            <div class="quick-link-title">
+                                Mis clases
+                            </div>
+
+                            <p class="quick-link-description">
+                                Registra, consulta y administra
+                                tus clases grupales.
+                            </p>
+
+                        </div>
+
+                        <i class="bi bi-chevron-right quick-link-arrow"></i>
+
+                    </a>
+
+                </div>
+
+                <!-- SOLICITUDES -->
+
+                <div class="col-12 col-md-6 col-xl-4">
+
+                    <a th:href="@{/entrenador/solicitudes}"
+                       class="quick-link">
+
+                        <div class="quick-link-icon">
+                            <i class="bi bi-clipboard-check"></i>
+                        </div>
+
+                        <div class="quick-link-content">
+
+                            <div class="quick-link-title">
+                                Solicitudes de reserva
+                            </div>
+
+                            <p class="quick-link-description">
+                                Confirma o rechaza las solicitudes
+                                de participación.
+                            </p>
+
+                        </div>
+
+                        <i class="bi bi-chevron-right quick-link-arrow"></i>
+
+                    </a>
+
+                </div>
+
+                <!-- ASISTENTES -->
+
+                <div class="col-12 col-md-6 col-xl-4">
+
+                    <a th:href="@{/entrenador/asistentes}"
+                       class="quick-link">
+
+                        <div class="quick-link-icon">
+                            <i class="bi bi-people"></i>
+                        </div>
+
+                        <div class="quick-link-content">
+
+                            <div class="quick-link-title">
+                                Asistentes
+                            </div>
+
+                            <p class="quick-link-description">
+                                Consulta los participantes
+                                de tus clases.
+                            </p>
+
+                        </div>
+
+                        <i class="bi bi-chevron-right quick-link-arrow"></i>
+
+                    </a>
+
+                </div>
+
+                <!-- GESTIÓN DE EJERCICIOS -->
+
+                <div class="col-12 col-md-6 col-xl-4">
+
+                    <a th:href="@{/entrenador/ejercicios}"
+                       class="quick-link">
+
+                        <div class="quick-link-icon">
+                            <i class="bi bi-activity"></i>
+                        </div>
+
+                        <div class="quick-link-content">
+
+                            <div class="quick-link-title">
+                                Gestión de ejercicios
+                            </div>
+
+                            <p class="quick-link-description">
+                                Consulta y administra el catálogo
+                                general de ejercicios.
+                            </p>
+
+                        </div>
+
+                        <i class="bi bi-chevron-right quick-link-arrow"></i>
+
+                    </a>
+
+                </div>
+
+                <!-- RUTINAS -->
+
+                <div class="col-12 col-md-6 col-xl-4">
+
+                    <a th:href="@{/entrenador/rutinas}"
+                       class="quick-link">
+
+                        <div class="quick-link-icon">
+                            <i class="bi bi-clipboard-data"></i>
+                        </div>
+
+                        <div class="quick-link-content">
+
+                            <div class="quick-link-title">
+                                Mis rutinas
+                            </div>
+
+                            <p class="quick-link-description">
+                                Diseña y administra programas
+                                de entrenamiento personalizados.
+                            </p>
+
+                        </div>
+
+                        <i class="bi bi-chevron-right quick-link-arrow"></i>
+
+                    </a>
+
+                </div>
+
+                <!-- ASIGNACIONES -->
+
+                <div class="col-12 col-md-6 col-xl-4">
+
+                    <a th:href="@{/entrenador/rutinas/asignaciones}"
+                       class="quick-link">
+
+                        <div class="quick-link-icon">
+                            <i class="bi bi-person-check"></i>
+                        </div>
+
+                        <div class="quick-link-content">
+
+                            <div class="quick-link-title">
+                                Asignar rutinas
+                            </div>
+
+                            <p class="quick-link-description">
+                                Asigna programas a tus clientes
+                                y consulta su vigencia.
+                            </p>
+
+                        </div>
+
+                        <i class="bi bi-chevron-right quick-link-arrow"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PIE DE PÁGINA -->
+
+        <footer class="page-footer">
+
+            Fidness Web © 2026 |
+            Sistema integral de gestión de gimnasios |
+            Panel del entrenador
+
+        </footer>
+
+    </main>
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- FECHA ACTUAL -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const fecha = new Date();
+
+                const opciones = {
+                    weekday: "long",
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric"
+                };
+
+                const fechaFormateada =
+                    fecha.toLocaleDateString(
+                        "es-CR",
+                        opciones
+                    );
+
+                document.getElementById(
+                    "fechaActual"
+                ).textContent = fechaFormateada;
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${titulo + ' | Fidness Web'}">
+
+        Formulario de categoría
+
+    </title>
+
+    <!-- Bootstrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        /* ==========================================
+           ESTILOS GENERALES
+        ========================================== */
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            font-family: Arial, sans-serif;
+            color: #14213d;
+        }
+
+        .page-title {
+            font-size: 29px;
+            font-weight: 700;
+            color: #14213d;
+            margin-bottom: 7px;
+        }
+
+        .page-subtitle {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        /* ==========================================
+           TARJETAS
+        ========================================== */
+
+        .form-card,
+        .information-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 26px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #14213d;
+            margin-bottom: 7px;
+        }
+
+        .section-description {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .section-icon {
+            width: 48px;
+            height: 48px;
+            background: #dbeafe;
+            color: #2563eb;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .section-divider {
+            border-top: 1px solid #e2e8f0;
+            margin: 28px 0;
+        }
+
+        /* ==========================================
+           FORMULARIOS
+        ========================================== */
+
+        .form-label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        .required-field {
+            color: #dc2626;
+        }
+
+        .form-control {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            min-height: 44px;
+            padding: 10px 12px;
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+        }
+
+        .form-control.is-invalid {
+            border-color: #dc3545;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .input-group-text {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+            color: #64748b;
+        }
+
+        .field-help {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.5;
+            margin-top: 7px;
+        }
+
+        .character-counter {
+            color: #64748b;
+            font-size: 12px;
+            text-align: right;
+            margin-top: 7px;
+        }
+
+        .character-counter.limit {
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+        .invalid-feedback {
+            font-size: 12px;
+        }
+
+        /* ==========================================
+           VISTA PREVIA DE CATEGORIA
+        ========================================== */
+
+        .category-avatar {
+            width: 78px;
+            height: 78px;
+            background: #dbeafe;
+            color: #2563eb;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            margin: 0 auto 15px;
+        }
+
+        .category-preview-name {
+            font-size: 19px;
+            font-weight: 700;
+            color: #14213d;
+            overflow-wrap: anywhere;
+        }
+
+        .category-preview-description {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        .preview-stat {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 14px 8px;
+            height: 100%;
+        }
+
+        .preview-stat-label {
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .preview-stat-value {
+            color: #2563eb;
+            font-size: 20px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status-inactive {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        /* ==========================================
+           INFORMACION COMPLEMENTARIA
+        ========================================== */
+
+        .information-title {
+            color: #14213d;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .information-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .information-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .information-item > i {
+            color: #2563eb;
+            font-size: 21px;
+            flex-shrink: 0;
+        }
+
+        .information-item strong {
+            color: #334155;
+            font-size: 13px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .information-item p {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .information-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 15px;
+            color: #1e40af;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* ==========================================
+           BOTONES
+        ========================================== */
+
+        .btn {
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            border-color: #1d4ed8;
+        }
+
+        .alert {
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        /* ==========================================
+           PIE DE PAGINA
+        ========================================== */
+
+        .page-footer {
+            color: #94a3b8;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+        }
+
+        /* ==========================================
+           DISENO RESPONSIVO
+        ========================================== */
+
+        @media (max-width: 768px) {
+
+            .page-title {
+                font-size: 25px;
+            }
+
+            .form-card,
+            .information-card {
+                padding: 20px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .form-card,
+            .information-card {
+                padding: 15px;
+            }
+
+            .form-actions {
+                flex-direction: column-reverse;
+            }
+
+            .form-actions .btn {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+    <!-- Menu lateral compartido -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin-sidebar.css}">
+
+</head>
+
+<body>
+
+    <!-- ==========================================
+         MENU LATERAL COMPARTIDO
+    =========================================== -->
+
+    <aside th:replace="~{fragments/admin-sidebar :: sidebar('categorias')}">
+    </aside>
+
+    <main class="main-content">
+
+        <!-- ======================================
+             NAVEGACION
+        ======================================= -->
+
+        <nav aria-label="breadcrumb">
+
+            <ol class="breadcrumb">
+
+                <li class="breadcrumb-item">
+
+                    <a th:href="@{/admin/dashboard}">
+
+                        Dashboard
+
+                    </a>
+
+                </li>
+
+                <li class="breadcrumb-item">
+
+                    <a th:href="@{/admin/categorias}">
+
+                        Gestión de categorías
+
+                    </a>
+
+                </li>
+
+                <li class="breadcrumb-item active"
+                    aria-current="page"
+                    th:text="${titulo}">
+
+                    Nueva categoría
+
+                </li>
+
+            </ol>
+
+        </nav>
+
+        <!-- ======================================
+             ENCABEZADO
+        ======================================= -->
+
+        <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-3 mb-4">
+
+            <div>
+
+                <h1 class="page-title"
+                    th:text="${titulo}">
+
+                    Nueva categoría
+
+                </h1>
+
+                <p class="page-subtitle mb-0"
+                   th:text="${categoria.idCategoria == null
+                   ? 'Registra una nueva categoría para organizar el catálogo de ejercicios.'
+                   : 'Actualiza la información y los parámetros recomendados de la categoría.'}">
+
+                </p>
+
+            </div>
+
+            <a th:href="@{/admin/categorias}"
+               class="btn btn-outline-secondary px-4 py-2">
+
+                <i class="bi bi-arrow-left me-2"></i>
+
+                Volver al listado
+
+            </a>
+
+        </div>
+
+        <!-- ======================================
+             MENSAJES GENERALES
+        ======================================= -->
+
+        <div th:if="${error}"
+             class="alert alert-danger alert-dismissible fade show"
+             role="alert">
+
+            <i class="bi bi-exclamation-circle-fill me-2"></i>
+
+            <span th:text="${error}"></span>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+
+        <!-- ======================================
+             DISTRIBUCION DEL FORMULARIO
+        ======================================= -->
+
+        <div class="row g-4">
+
+            <!-- FORMULARIO PRINCIPAL -->
+
+            <div class="col-12 col-xl-8">
+
+                <div class="form-card">
+
+                    <div class="d-flex align-items-center
+                                justify-content-between
+                                flex-wrap gap-3 mb-4">
+
+                        <div class="d-flex align-items-center gap-3">
+
+                            <div class="section-icon">
+
+                                <i class="bi bi-tags"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h2 class="section-title">
+
+                                    Información de la categoría
+
+                                </h2>
+
+                                <p class="section-description mb-0">
+
+                                    Completa los datos solicitados.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Estado actual durante la edicion -->
+
+                        <div th:if="${categoria.idCategoria != null}">
+
+                            <span th:if="${categoria.estado}"
+                                  class="status-badge status-active">
+
+                                <i class="bi bi-check-circle-fill"></i>
+
+                                Activa
+
+                            </span>
+
+                            <span th:unless="${categoria.estado}"
+                                  class="status-badge status-inactive">
+
+                                <i class="bi bi-slash-circle"></i>
+
+                                Inactiva
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ==================================
+                         FORMULARIO
+                    =================================== -->
+
+                    <form th:action="@{/admin/categorias/guardar}"
+                          th:object="${categoria}"
+                          method="post"
+                          id="categoriaForm"
+                          th:attr="data-editando=${categoria.idCategoria != null}"
+                          novalidate>
+
+                        <!-- Identificador -->
+
+                        <input type="hidden"
+                               th:field="*{idCategoria}">
+
+                        <!-- Estado -->
+
+                        <input type="hidden"
+                               th:field="*{estado}">
+
+                        <!-- ==================================
+                             ERRORES DE VALIDACION
+                        =================================== -->
+
+                        <div th:if="${#fields.hasAnyErrors()}"
+                             class="alert alert-danger"
+                             role="alert">
+
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+                            <strong>
+
+                                No fue posible guardar la categoría.
+
+                            </strong>
+
+                            <p class="mb-0 mt-2">
+
+                                Revisa los campos señalados
+                                y corrige los errores antes
+                                de continuar.
+
+                            </p>
+
+                            <div th:each="errorGlobal : ${#fields.globalErrors()}"
+                                 th:text="${errorGlobal}"
+                                 class="mt-2">
+
+                            </div>
+
+                        </div>
+
+                        <!-- ==================================
+                             INFORMACION GENERAL
+                        =================================== -->
+
+                        <h3 class="section-title">
+
+                            <i class="bi bi-info-circle text-primary me-2"></i>
+
+                            Información general
+
+                        </h3>
+
+                        <p class="section-description mb-4">
+
+                            Define el nombre y la descripción
+                            de la categoría de ejercicios.
+
+                        </p>
+
+                        <!-- Nombre -->
+
+                        <div class="mb-4">
+
+                            <label for="nombre"
+                                   class="form-label">
+
+                                Nombre de la categoría
+
+                                <span class="required-field">*</span>
+
+                            </label>
+
+                            <div class="input-group has-validation">
+
+                                <span class="input-group-text">
+
+                                    <i class="bi bi-tag"></i>
+
+                                </span>
+
+                                <input type="text"
+                                       id="nombre"
+                                       th:field="*{nombre}"
+                                       class="form-control"
+                                       th:classappend="${#fields.hasErrors('nombre')}
+                                       ? 'is-invalid' : ''"
+                                       maxlength="80"
+                                       placeholder="Ejemplo: Movilidad"
+                                       required>
+
+                                <div class="invalid-feedback"
+                                     th:if="${#fields.hasErrors('nombre')}"
+                                     th:errors="*{nombre}">
+
+                                    Error en el nombre.
+
+                                </div>
+
+                            </div>
+
+                            <div class="field-help">
+
+                                Utiliza un nombre claro y único.
+                                Máximo 80 caracteres.
+
+                            </div>
+
+                        </div>
+
+                        <!-- Descripcion -->
+
+                        <div class="mb-4">
+
+                            <label for="descripcion"
+                                   class="form-label">
+
+                                Descripción
+
+                            </label>
+
+                            <textarea id="descripcion"
+                                      th:field="*{descripcion}"
+                                      class="form-control"
+                                      th:classappend="${#fields.hasErrors('descripcion')}
+                                      ? 'is-invalid' : ''"
+                                      rows="4"
+                                      maxlength="255"
+                                      placeholder="Describe el propósito y los ejercicios que pertenecen a esta categoría.">
+                            </textarea>
+
+                            <div class="invalid-feedback"
+                                 th:if="${#fields.hasErrors('descripcion')}"
+                                 th:errors="*{descripcion}">
+
+                                Error en la descripción.
+
+                            </div>
+
+                            <div class="d-flex justify-content-between
+                                        align-items-center flex-wrap gap-2">
+
+                                <div class="field-help">
+
+                                    Describe brevemente el contenido
+                                    de la categoría.
+
+                                </div>
+
+                                <div class="character-counter"
+                                     id="contadorDescripcion">
+
+                                    0 / 255 caracteres
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="section-divider"></div>
+
+                        <!-- ==================================
+                             PARAMETROS DE ENTRENAMIENTO
+                        =================================== -->
+
+                        <h3 class="section-title">
+
+                            <i class="bi bi-clipboard2-pulse text-primary me-2"></i>
+
+                            Parámetros de entrenamiento
+
+                        </h3>
+
+                        <p class="section-description mb-4">
+
+                            Establece valores orientativos
+                            de series y repeticiones para
+                            los ejercicios de esta categoría.
+
+                        </p>
+
+                        <div class="row g-3">
+
+                            <!-- Series recomendadas -->
+
+                            <div class="col-12 col-md-6">
+
+                                <label for="seriesRecomendadas"
+                                       class="form-label">
+
+                                    Series recomendadas
+
+                                </label>
+
+                                <div class="input-group has-validation">
+
+                                    <span class="input-group-text">
+
+                                        <i class="bi bi-repeat"></i>
+
+                                    </span>
+
+                                    <input type="number"
+                                           id="seriesRecomendadas"
+                                           th:field="*{seriesRecomendadas}"
+                                           class="form-control"
+                                           th:classappend="${#fields.hasErrors('seriesRecomendadas')}
+                                           ? 'is-invalid' : ''"
+                                           min="1"
+                                           max="20"
+                                           step="1"
+                                           placeholder="Ejemplo: 3">
+
+                                    <div class="invalid-feedback"
+                                         th:if="${#fields.hasErrors('seriesRecomendadas')}"
+                                         th:errors="*{seriesRecomendadas}">
+
+                                        Error en las series.
+
+                                    </div>
+
+                                </div>
+
+                                <div class="field-help">
+
+                                    Ingresa un valor entero
+                                    entre 1 y 20.
+
+                                </div>
+
+                            </div>
+
+                            <!-- Repeticiones recomendadas -->
+
+                            <div class="col-12 col-md-6">
+
+                                <label for="repeticionesRecomendadas"
+                                       class="form-label">
+
+                                    Repeticiones recomendadas
+
+                                </label>
+
+                                <div class="input-group has-validation">
+
+                                    <span class="input-group-text">
+
+                                        <i class="bi bi-list-ol"></i>
+
+                                    </span>
+
+                                    <input type="text"
+                                           id="repeticionesRecomendadas"
+                                           th:field="*{repeticionesRecomendadas}"
+                                           class="form-control"
+                                           th:classappend="${#fields.hasErrors('repeticionesRecomendadas')}
+                                           ? 'is-invalid' : ''"
+                                           maxlength="30"
+                                           placeholder="Ejemplo: 10-12">
+
+                                    <div class="invalid-feedback"
+                                         th:if="${#fields.hasErrors('repeticionesRecomendadas')}"
+                                         th:errors="*{repeticionesRecomendadas}">
+
+                                        Error en las repeticiones.
+
+                                    </div>
+
+                                </div>
+
+                                <div class="field-help">
+
+                                    Puedes utilizar un número
+                                    o un rango de repeticiones.
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ==================================
+                             INFORMACION COMPLEMENTARIA
+                        =================================== -->
+
+                        <div class="information-box mt-4">
+
+                            <i class="bi bi-info-circle-fill me-2"></i>
+
+                            Los parámetros recomendados son
+                            valores de referencia. Los entrenadores
+                            pueden personalizar las series y
+                            repeticiones según los objetivos,
+                            nivel y necesidades de cada cliente.
+
+                        </div>
+
+                        <div th:if="${categoria.idCategoria != null}"
+                             class="information-box mt-3">
+
+                            <i class="bi bi-shield-check me-2"></i>
+
+                            El estado de la categoría se administra
+                            desde el listado. Editar sus datos no
+                            debe cambiar automáticamente su estado.
+
+                        </div>
+
+                        <div class="section-divider"></div>
+
+                        <p class="field-help mb-4">
+
+                            Los campos identificados con
+
+                            <span class="required-field">*</span>
+
+                            son obligatorios.
+
+                        </p>
+
+                        <!-- ==================================
+                             ACCIONES
+                        =================================== -->
+
+                        <div class="d-flex justify-content-end
+                                    flex-wrap gap-2 form-actions">
+
+                            <a th:href="@{/admin/categorias}"
+                               class="btn btn-outline-secondary px-4 py-2">
+
+                                <i class="bi bi-x-circle me-2"></i>
+
+                                Cancelar
+
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-primary px-4 py-2">
+
+                                <i class="bi bi-check-circle me-2"></i>
+
+                                <span th:text="${categoria.idCategoria != null
+                                      ? 'Guardar cambios'
+                                      : 'Registrar categoría'}">
+
+                                    Registrar categoría
+
+                                </span>
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <!-- ==================================
+                 PANEL LATERAL INFORMATIVO
+            =================================== -->
+
+            <div class="col-12 col-xl-4">
+
+                <!-- ==================================
+                     VISTA PREVIA DINAMICA
+                =================================== -->
+
+                <div class="information-card text-center mb-4">
+
+                    <h3 class="information-title text-start">
+
+                        <i class="bi bi-eye text-primary me-2"></i>
+
+                        Vista previa
+
+                    </h3>
+
+                    <div class="category-avatar">
+
+                        <i class="bi bi-tag-fill"></i>
+
+                    </div>
+
+                    <h3 class="category-preview-name"
+                        id="previewNombre">
+
+                        Nueva categoría
+
+                    </h3>
+
+                    <p class="category-preview-description"
+                       id="previewDescripcion">
+
+                        La descripción aparecerá aquí.
+
+                    </p>
+
+                    <div th:if="${categoria.idCategoria != null}"
+                         class="text-secondary small mb-3">
+
+                        Categoría #
+
+                        <strong th:text="${categoria.idCategoria}">
+
+                            0
+
+                        </strong>
+
+                    </div>
+
+                    <span th:if="${categoria.estado == true}"
+                          class="status-badge status-active">
+
+                        <i class="bi bi-check-circle-fill"></i>
+
+                        Activa
+
+                    </span>
+
+                    <span th:if="${categoria.estado == false}"
+                          class="status-badge status-inactive">
+
+                        <i class="bi bi-slash-circle"></i>
+
+                        Inactiva
+
+                    </span>
+
+                    <hr class="my-4">
+
+                    <div class="row g-2">
+
+                        <div class="col-6">
+
+                            <div class="preview-stat">
+
+                                <div class="preview-stat-label">
+
+                                    Series
+
+                                </div>
+
+                                <div class="preview-stat-value"
+                                     id="previewSeries">
+
+                                    —
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-6">
+
+                            <div class="preview-stat">
+
+                                <div class="preview-stat-label">
+
+                                    Repeticiones
+
+                                </div>
+
+                                <div class="preview-stat-value"
+                                     id="previewRepeticiones">
+
+                                    —
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ==================================
+                     RECOMENDACIONES
+                =================================== -->
+
+                <div class="information-card mb-4">
+
+                    <h3 class="information-title">
+
+                        <i class="bi bi-lightbulb text-primary me-2"></i>
+
+                        Recomendaciones
+
+                    </h3>
+
+                    <div class="information-item">
+
+                        <i class="bi bi-tag"></i>
+
+                        <div>
+
+                            <strong>
+
+                                Nombre representativo
+
+                            </strong>
+
+                            <p>
+
+                                Selecciona un nombre que permita
+                                identificar fácilmente el grupo
+                                de ejercicios.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="information-item">
+
+                        <i class="bi bi-card-text"></i>
+
+                        <div>
+
+                            <strong>
+
+                                Descripción clara
+
+                            </strong>
+
+                            <p>
+
+                                Explica el propósito de la categoría
+                                y el tipo de ejercicios que contiene.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="information-item">
+
+                        <i class="bi bi-repeat"></i>
+
+                        <div>
+
+                            <strong>
+
+                                Series de referencia
+
+                            </strong>
+
+                            <p>
+
+                                Define valores orientativos
+                                apropiados para los ejercicios
+                                de la categoría.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="information-item">
+
+                        <i class="bi bi-list-ol"></i>
+
+                        <div>
+
+                            <strong>
+
+                                Repeticiones recomendadas
+
+                            </strong>
+
+                            <p>
+
+                                Utiliza rangos comprensibles,
+                                como 8-12 o 12-15, cuando sean
+                                adecuados para la actividad.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ==================================
+                     INTEGRACION CON OTROS MODULOS
+                =================================== -->
+
+                <div class="information-card">
+
+                    <h3 class="information-title">
+
+                        <i class="bi bi-diagram-3 text-primary me-2"></i>
+
+                        Integración con otros módulos
+
+                    </h3>
+
+                    <div class="information-item">
+
+                        <i class="bi bi-activity"></i>
+
+                        <div>
+
+                            <strong>
+
+                                Catálogo de ejercicios
+
+                            </strong>
+
+                            <p>
+
+                                Cada ejercicio se encuentra
+                                asociado a una categoría
+                                que facilita su clasificación.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="information-item">
+
+                        <i class="bi bi-clipboard2-pulse"></i>
+
+                        <div>
+
+                            <strong>
+
+                                Rutinas de entrenamiento
+
+                            </strong>
+
+                            <p>
+
+                                Las categorías permiten
+                                organizar la selección
+                                de ejercicios durante
+                                la planificación de rutinas.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="information-item">
+
+                        <i class="bi bi-person-badge"></i>
+
+                        <div>
+
+                            <strong>
+
+                                Entrenadores
+
+                            </strong>
+
+                            <p>
+
+                                Los entrenadores pueden
+                                utilizar la clasificación
+                                del catálogo como apoyo
+                                para diseñar sus programas.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ======================================
+             PIE DE PAGINA
+        ======================================= -->
+
+        <footer class="page-footer">
+
+            Fidness Web © 2026 |
+            Sistema integral de gestión de gimnasios |
+            Panel administrativo
+
+        </footer>
+
+    </main>
+
+    <!-- Bootstrap JavaScript -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- ==========================================
+         FUNCIONALIDADES DEL FORMULARIO
+    =========================================== -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const formulario =
+                    document.getElementById("categoriaForm");
+
+            const nombre =
+                    document.getElementById("nombre");
+
+            const descripcion =
+                    document.getElementById("descripcion");
+
+            const series =
+                    document.getElementById("seriesRecomendadas");
+
+            const repeticiones =
+                    document.getElementById("repeticionesRecomendadas");
+
+            const contadorDescripcion =
+                    document.getElementById("contadorDescripcion");
+
+            const previewNombre =
+                    document.getElementById("previewNombre");
+
+            const previewDescripcion =
+                    document.getElementById("previewDescripcion");
+
+            const previewSeries =
+                    document.getElementById("previewSeries");
+
+            const previewRepeticiones =
+                    document.getElementById("previewRepeticiones");
+
+            /* ======================================
+               CONTADOR DE CARACTERES
+            ======================================= */
+
+            function actualizarContador() {
+
+                const cantidad =
+                        descripcion.value.length;
+
+                contadorDescripcion.textContent =
+                        cantidad + " / 255 caracteres";
+
+                contadorDescripcion.classList.toggle(
+                        "limit",
+                        cantidad >= 255
+                );
+
+            }
+
+            /* ======================================
+               VISTA PREVIA DINAMICA
+            ======================================= */
+
+            function actualizarVistaPrevia() {
+
+                previewNombre.textContent =
+                        nombre.value.trim()
+                        || "Nueva categoría";
+
+                previewDescripcion.textContent =
+                        descripcion.value.trim()
+                        || "La descripción aparecerá aquí.";
+
+                previewSeries.textContent =
+                        series.value
+                        || "—";
+
+                previewRepeticiones.textContent =
+                        repeticiones.value.trim()
+                        || "—";
+
+                actualizarContador();
+
+            }
+
+            [nombre, descripcion, series, repeticiones]
+                    .forEach(function (campo) {
+
+                        campo.addEventListener(
+                                "input",
+                                actualizarVistaPrevia
+                        );
+
+                    });
+
+            actualizarVistaPrevia();
+
+            /* ======================================
+               CONFIRMACION ANTES DE GUARDAR
+            ======================================= */
+
+            formulario.addEventListener(
+                    "submit",
+                    function (event) {
+
+                        nombre.value =
+                                nombre.value.trim();
+
+                        descripcion.value =
+                                descripcion.value.trim();
+
+                        repeticiones.value =
+                                repeticiones.value.trim();
+
+                        /*
+                         * Permitir que Spring Boot procese
+                         * los campos invalidos y devuelva
+                         * los mensajes de BindingResult.
+                         */
+
+                        if (!formulario.checkValidity()) {
+
+                            return;
+
+                        }
+
+                        const editando =
+                                formulario.dataset.editando === "true";
+
+                        const mensaje = editando
+                                ? "¿Deseas guardar los cambios de esta categoría?"
+                                : "¿Deseas registrar esta nueva categoría?";
+
+                        if (!window.confirm(mensaje)) {
+
+                            event.preventDefault();
+
+                        }
+
+                    }
+            );
+
+        });
+
+    </script>
+
+</body>
+
+</html>

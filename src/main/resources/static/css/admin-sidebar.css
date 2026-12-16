@@ -1,0 +1,157 @@
+/* ==========================================
+   FIDNESS WEB
+   MENU LATERAL DEL ADMINISTRADOR
+========================================== */
+
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background: #162846;
+    color: #ffffff;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 25px 14px;
+    overflow-y: auto;
+    box-sizing: border-box;
+    z-index: 1030;
+}
+
+/* ==========================================
+   MARCA
+========================================== */
+
+.sidebar-brand {
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 700;
+    margin: 5px 12px 32px;
+    letter-spacing: 0.5px;
+    text-align: left;
+}
+
+.sidebar-brand span {
+    color: #60a5fa;
+}
+
+/* ==========================================
+   ENLACES DEL MENU
+========================================== */
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #e2e8f0;
+    text-decoration: none;
+    padding: 13px 12px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+    transition: background 0.2s, color 0.2s;
+}
+
+.sidebar a i {
+    font-size: 17px;
+    flex-shrink: 0;
+    margin-right: 0;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.sidebar a.active {
+    font-weight: 600;
+}
+
+/* ==========================================
+   CERRAR SESION
+========================================== */
+
+.logout-form {
+    margin-top: 25px;
+}
+
+.logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #fca5a5;
+    padding: 13px 12px;
+    border-radius: 8px;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.logout-btn i {
+    font-size: 17px;
+}
+
+.logout-btn:hover {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ffffff;
+}
+
+/* ==========================================
+   CONTENIDO PRINCIPAL
+========================================== */
+
+body .main-content {
+    margin-left: 240px;
+    padding: 32px;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   DISENO RESPONSIVO
+========================================== */
+
+@media (max-width: 1200px) {
+
+    body .main-content {
+        padding: 24px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        min-height: auto;
+    }
+
+    body .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .logout-form {
+        margin-top: 15px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    body .main-content {
+        padding: 15px;
+    }
+
+    .sidebar-brand {
+        font-size: 21px;
+    }
+
+}

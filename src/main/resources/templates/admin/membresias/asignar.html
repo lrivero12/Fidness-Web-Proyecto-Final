@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Asignar membresía | Fidness Web</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <link th:href="@{/css/admin-membresias.css}"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<aside th:replace="~{fragments/admin-sidebar :: sidebar('asignaciones')}">
+</aside>
+
+<main class="main-content">
+
+    <div class="mb-4">
+
+        <h2 class="page-title">
+            Asignar membresía
+        </h2>
+
+        <p class="page-subtitle">
+            Selecciona el cliente, el plan y la fecha de inicio.
+        </p>
+
+    </div>
+
+    <!-- MENSAJES -->
+
+    <div th:if="${error}"
+         class="alert alert-danger"
+         role="alert"
+         th:text="${error}">
+    </div>
+
+    <!-- FORMULARIO -->
+
+    <div class="form-card">
+
+        <form th:action="@{/admin/membresias/asignaciones/guardar}"
+              method="post">
+
+            <!-- CLIENTE -->
+
+            <div class="mb-4">
+
+                <label for="idCliente"
+                       class="form-label">
+
+                    Cliente
+
+                    <span class="required-field">*</span>
+
+                </label>
+
+                <select id="idCliente"
+                        name="idCliente"
+                        class="form-select"
+                        required>
+
+                    <option value="">
+                        Selecciona un cliente
+                    </option>
+
+                    <option th:each="c : ${clientes}"
+                            th:value="${c.idCliente}"
+                            th:selected="${idCliente == c.idCliente}"
+                            th:text="${c.usuario.nombre
+                                + ' ' +
+                                c.usuario.apellidos
+                                + ' - ' +
+                                c.usuario.correo}">
+                    </option>
+
+                </select>
+
+                <div class="form-text">
+                    Solo se muestran clientes activos.
+                </div>
+
+            </div>
+
+            <!-- MEMBRESIA -->
+
+            <div class="mb-4">
+
+                <label for="idMembresia"
+                       class="form-label">
+
+                    Plan de membresía
+
+                    <span class="required-field">*</span>
+
+                </label>
+
+                <select id="idMembresia"
+                        name="idMembresia"
+                        class="form-select"
+                        required>
+
+                    <option value="">
+                        Selecciona una membresía
+                    </option>
+
+                    <option th:each="m : ${membresias}"
+                            th:value="${m.idMembresia}"
+                            th:selected="${idMembresia == m.idMembresia}"
+                            th:text="${m.nombre + ' - ₡' +
+                                #numbers.formatDecimal(
+                                m.precio, 1, 'POINT', 2, 'COMMA')}"
+                            th:attr="data-precio=${m.precio},
+                                     data-duracion=${m.duracionDias},
+                                     data-beneficios=${m.beneficios}">
+                    </option>
+
+                </select>
+
+                <div class="form-text">
+                    Solo se muestran planes activos.
+                </div>
+
+            </div>
+
+            <!-- FECHA DE INICIO -->
+
+            <div class="mb-4">
+
+                <label for="fechaInicio"
+                       class="form-label">
+
+                    Fecha de inicio
+
+                    <span class="required-field">*</span>
+
+                </label>
+
+                <input type="date"
+                       id="fechaInicio"
+                       name="fechaInicio"
+                       th:value="${fechaInicio}"
+                       class="form-control"
+                       required>
+
+            </div>
+
+            <!-- RESUMEN DINAMICO -->
+
+            <div class="membership-summary mb-4">
+
+                <h5 class="section-title">
+
+                    <i class="bi bi-card-checklist"></i>
+                    Resumen de la membresía
+
+                </h5>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+
+                        <div class="summary-label">
+                            Precio del plan
+                        </div>
+
+                        <div id="precioResumen"
+                             class="membership-price">
+                            ₡0
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="summary-label">
+                            Duración
+                        </div>
+
+                        <div id="duracionResumen"
+                             class="summary-value">
+                            —
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="summary-label">
+                            Fecha de inicio
+                        </div>
+
+                        <div id="inicioResumen"
+                             class="summary-value">
+                            —
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="summary-label">
+                            Fecha de vencimiento
+                        </div>
+
+                        <div id="vencimientoResumen"
+                             class="summary-value">
+                            —
+                        </div>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <div class="summary-label">
+                            Beneficios incluidos
+                        </div>
+
+                        <div id="beneficiosResumen"
+                             class="text-secondary">
+                            Selecciona un plan de membresía.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- INFORMACION -->
+
+            <div class="alert alert-info">
+
+                <i class="bi bi-info-circle"></i>
+
+                El sistema verificará que el cliente no tenga
+                otra membresía habilitada durante el mismo
+                período.
+
+            </div>
+
+            <!-- BOTONES -->
+
+            <div class="d-flex justify-content-end
+                        flex-wrap gap-3">
+
+                <a th:href="@{/admin/membresias/asignaciones}"
+                   class="btn btn-outline-secondary px-4">
+
+                    Cancelar
+
+                </a>
+
+                <button type="submit"
+                        class="btn btn-primary px-4">
+
+                    <i class="bi bi-check-circle"></i>
+                    Confirmar asignación
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+<!-- CALCULO DINAMICO DEL RESUMEN -->
+
+<script>
+
+    const selectorMembresia =
+        document.getElementById('idMembresia');
+
+    const campoFecha =
+        document.getElementById('fechaInicio');
+
+    const formatoMoneda = new Intl.NumberFormat(
+        'es-CR',
+        {
+            style: 'currency',
+            currency: 'CRC'
+        }
+    );
+
+    const formatoFecha = new Intl.DateTimeFormat(
+        'es-CR',
+        {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+            timeZone: 'UTC'
+        }
+    );
+
+    function actualizarResumen() {
+
+        const opcion = selectorMembresia.options[
+            selectorMembresia.selectedIndex
+        ];
+
+        const precio = Number(
+            opcion.dataset.precio || 0
+        );
+
+        const duracion = Number(
+            opcion.dataset.duracion || 0
+        );
+
+        const beneficios =
+            opcion.dataset.beneficios
+            || 'No se especificaron beneficios.';
+
+        document.getElementById(
+            'precioResumen'
+        ).textContent = formatoMoneda.format(precio);
+
+        document.getElementById(
+            'duracionResumen'
+        ).textContent = duracion > 0
+            ? duracion + ' días'
+            : '—';
+
+        document.getElementById(
+            'beneficiosResumen'
+        ).textContent = opcion.value
+            ? beneficios
+            : 'Selecciona un plan de membresía.';
+
+        document.getElementById(
+            'inicioResumen'
+        ).textContent = '—';
+
+        document.getElementById(
+            'vencimientoResumen'
+        ).textContent = '—';
+
+        if (campoFecha.value) {
+
+            const inicio = new Date(
+                campoFecha.value + 'T00:00:00Z'
+            );
+
+            document.getElementById(
+                'inicioResumen'
+            ).textContent = formatoFecha.format(inicio);
+
+            if (duracion > 0) {
+
+                const vencimiento = new Date(
+                    inicio.getTime()
+                );
+
+                vencimiento.setUTCDate(
+                    vencimiento.getUTCDate()
+                    + duracion - 1
+                );
+
+                document.getElementById(
+                    'vencimientoResumen'
+                ).textContent =
+                    formatoFecha.format(vencimiento);
+
+            }
+
+        }
+
+    }
+
+    selectorMembresia.addEventListener(
+        'change',
+        actualizarResumen
+    );
+
+    campoFecha.addEventListener(
+        'change',
+        actualizarResumen
+    );
+
+    actualizarResumen();
+
+</script>
+
+</body>
+</html>

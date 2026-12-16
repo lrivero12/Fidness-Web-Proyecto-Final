@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Panel de administración | Fidness Web</title>
+
+    <!-- Bootstrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        /* ==========================================
+           ESTILOS GENERALES
+        ========================================== */
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            font-family: Arial, sans-serif;
+            color: #14213d;
+        }
+
+        .page-title {
+            font-size: 29px;
+            font-weight: 700;
+            color: #14213d;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ==========================================
+           BANNER DE BIENVENIDA
+        ========================================== */
+
+        .welcome-banner {
+            background: linear-gradient(
+                120deg,
+                #162846,
+                #1e40af
+            );
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-banner h2 {
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .welcome-banner p {
+            color: #dbeafe;
+            font-size: 14px;
+            line-height: 1.7;
+            max-width: 650px;
+            margin-bottom: 0;
+        }
+
+        .welcome-icon {
+            font-size: 75px;
+            color: rgba(255, 255, 255, 0.20);
+        }
+
+        /* ==========================================
+           ENCABEZADOS DE SECCIONES
+        ========================================== */
+
+        .group-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: #14213d;
+            margin-bottom: 6px;
+        }
+
+        .group-description {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 18px;
+        }
+
+        /* ==========================================
+           TARJETAS ESTADISTICAS
+        ========================================== */
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 13px;
+            padding: 22px;
+            height: 100%;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+            transition: transform 0.2s ease,
+                        box-shadow 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .stat-number {
+            color: #14213d;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .stat-description {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.5;
+            margin-bottom: 0;
+        }
+
+        .stat-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .icon-blue {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .icon-green {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .icon-purple {
+            background: #ede9fe;
+            color: #7c3aed;
+        }
+
+        .icon-orange {
+            background: #ffedd5;
+            color: #ea580c;
+        }
+
+        .icon-red {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .icon-cyan {
+            background: #cffafe;
+            color: #0891b2;
+        }
+
+        .icon-yellow {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        /* ==========================================
+           TARJETAS DE CONTENIDO
+        ========================================== */
+
+        .section-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 25px;
+            height: 100%;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+        }
+
+        .section-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: #14213d;
+            margin-bottom: 8px;
+        }
+
+        .section-description {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* ==========================================
+           PROXIMA CLASE
+        ========================================== */
+
+        .class-name {
+            color: #14213d;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .class-detail {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 15px;
+            height: 100%;
+        }
+
+        .class-detail-label {
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .class-detail-label i {
+            color: #2563eb;
+            margin-right: 6px;
+        }
+
+        .class-detail-value {
+            color: #14213d;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .class-status {
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* ==========================================
+           ESTADO VACIO
+        ========================================== */
+
+        .empty-state {
+            text-align: center;
+            padding: 35px 15px;
+            color: #64748b;
+        }
+
+        .empty-state-icon {
+            display: block;
+            font-size: 45px;
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h5 {
+            color: #334155;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .empty-state p {
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* ==========================================
+           ACCESOS RAPIDOS
+        ========================================== */
+
+        .quick-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 18px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 11px;
+            text-decoration: none;
+            height: 100%;
+            transition: 0.2s ease;
+        }
+
+        .quick-link:hover {
+            background: #eff6ff;
+            border-color: #93c5fd;
+            transform: translateY(-2px);
+        }
+
+        .quick-link-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            background: #dbeafe;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            flex-shrink: 0;
+        }
+
+        .quick-link-content {
+            flex: 1;
+        }
+
+        .quick-link-title {
+            color: #14213d;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .quick-link-description {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.5;
+            margin-bottom: 0;
+        }
+
+        .quick-link-arrow {
+            color: #94a3b8;
+            font-size: 17px;
+        }
+
+        /* ==========================================
+           INFORMACION DEL SISTEMA
+        ========================================== */
+
+        .system-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .system-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .system-item > i {
+            font-size: 20px;
+            color: #2563eb;
+            flex-shrink: 0;
+        }
+
+        .system-item strong {
+            display: block;
+            color: #334155;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .system-item p {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        /* ==========================================
+           PIE DE PAGINA
+        ========================================== */
+
+        .page-footer {
+            color: #94a3b8;
+            text-align: center;
+            font-size: 12px;
+            margin-top: 30px;
+            padding: 15px;
+        }
+
+        /* ==========================================
+           DISENO RESPONSIVO
+        ========================================== */
+
+        @media (max-width: 768px) {
+
+            .page-title {
+                font-size: 25px;
+            }
+
+            .welcome-banner {
+                padding: 23px;
+            }
+
+            .welcome-banner h2 {
+                font-size: 22px;
+            }
+
+            .welcome-icon {
+                display: none;
+            }
+
+            .stat-card,
+            .section-card {
+                padding: 20px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .stat-card,
+            .section-card {
+                padding: 16px;
+            }
+
+            .stat-number {
+                font-size: 27px;
+            }
+
+            .quick-link {
+                padding: 14px;
+            }
+
+        }
+
+    </style>
+
+    <!-- Menu lateral compartido -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin-sidebar.css}">
+
+</head>
+
+<body>
+
+    <!-- ==========================================
+         MENU LATERAL COMPARTIDO
+    =========================================== -->
+
+    <aside th:replace="~{fragments/admin-sidebar :: sidebar('dashboard')}">
+    </aside>
+
+    <!-- ==========================================
+         CONTENIDO PRINCIPAL
+    =========================================== -->
+
+    <main class="main-content">
+
+        <!-- ENCABEZADO -->
+
+        <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-3 mb-4">
+
+            <div>
+
+                <h1 class="page-title">
+
+                    Panel de administración
+
+                </h1>
+
+                <p class="page-subtitle mb-0">
+
+                    Consulta las estadísticas generales
+                    y administra los recursos de Fidness Web.
+
+                </p>
+
+            </div>
+
+            <span class="text-secondary small">
+
+                <i class="bi bi-calendar3 me-2"></i>
+
+                <span id="fechaActual"></span>
+
+            </span>
+
+        </div>
+
+        <!-- ======================================
+             BANNER DE BIENVENIDA
+        ======================================= -->
+
+        <div class="welcome-banner mb-4">
+
+            <div class="d-flex justify-content-between
+                        align-items-center gap-3">
+
+                <div>
+
+                    <h2>
+
+                        Bienvenido al panel administrativo
+
+                    </h2>
+
+                    <p>
+
+                        Gestiona los usuarios, entrenadores,
+                        ejercicios, categorías y membresías
+                        desde una plataforma centralizada.
+
+                        Consulta los principales indicadores
+                        del gimnasio y accede rápidamente
+                        a sus módulos administrativos.
+
+                    </p>
+
+                </div>
+
+                <i class="bi bi-speedometer2 welcome-icon"></i>
+
+            </div>
+
+        </div>
+
+        <!-- ======================================
+             MENSAJES
+        ======================================= -->
+
+        <div th:if="${mensaje}"
+             class="alert alert-success"
+             role="alert">
+
+            <i class="bi bi-check-circle-fill me-2"></i>
+
+            <span th:text="${mensaje}"></span>
+
+        </div>
+
+        <div th:if="${mensajeError}"
+             class="alert alert-danger"
+             role="alert">
+
+            <i class="bi bi-exclamation-circle-fill me-2"></i>
+
+            <span th:text="${mensajeError}"></span>
+
+        </div>
+
+        <!-- ======================================
+             USUARIOS Y RECURSOS
+        ======================================= -->
+
+        <section class="mb-4">
+
+            <h2 class="group-title">
+
+                <i class="bi bi-people text-primary me-2"></i>
+                Usuarios y recursos
+
+            </h2>
+
+            <p class="group-description">
+
+                Resumen de usuarios y recursos registrados
+                en el sistema.
+
+            </p>
+
+            <div class="row g-3">
+
+                <!-- Usuarios -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+
+                                Usuarios registrados
+
+                            </span>
+
+                            <div class="stat-icon icon-blue">
+
+                                <i class="bi bi-person-circle"></i>
+
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${totalUsuarios}">
+
+                            0
+
+                        </div>
+
+                        <p class="stat-description">
+
+                            Total de cuentas del sistema.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Clientes -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+
+                                Clientes registrados
+
+                            </span>
+
+                            <div class="stat-icon icon-green">
+
+                                <i class="bi bi-people"></i>
+
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${totalClientes}">
+
+                            0
+
+                        </div>
+
+                        <p class="stat-description">
+
+                            Clientes registrados en el gimnasio.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Entrenadores -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+
+                                Entrenadores registrados
+
+                            </span>
+
+                            <div class="stat-icon icon-purple">
+
+                                <i class="bi bi-person-badge"></i>
+
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${totalEntrenadores}">
+
+                            0
+
+                        </div>
+
+                        <p class="stat-description">
+
+                            Profesionales registrados.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Categorias -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+
+                                Categorías disponibles
+
+                            </span>
+
+                            <div class="stat-icon icon-orange">
+
+                                <i class="bi bi-tags"></i>
+
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${totalCategorias}">
+
+                            0
+
+                        </div>
+
+                        <p class="stat-description">
+
+                            Clasificaciones de ejercicios.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ======================================
+             ENTRENAMIENTO Y RESERVAS
+        ======================================= -->
+
+        <section class="mb-4">
+
+            <h2 class="group-title">
+
+                <i class="bi bi-activity text-primary me-2"></i>
+                Entrenamiento y reservas
+
+            </h2>
+
+            <p class="group-description">
+
+                Indicadores relacionados con las actividades
+                deportivas del gimnasio.
+
+            </p>
+
+            <div class="row g-3">
+
+                <!-- Ejercicios -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+
+                                Ejercicios registrados
+
+                            </span>
+
+                            <div class="stat-icon icon-blue">
+
+                                <i class="bi bi-activity"></i>
+
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${totalEjercicios}">
+
+                            0
+
+                        </div>
+
+                        <p class="stat-description">
+
+                            Ejercicios del catálogo general.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Clases programadas -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+
+                                Clases programadas
+
+                            </span>
+
+                            <div class="stat-icon icon-green">
+
+                                <i class="bi bi-calendar2-check"></i>
+
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${clasesProgramadas}">
+
+                            0
+
+                        </div>
+
+                        <p class="stat-description">
+
+                            Actividades con estado programado.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Clases canceladas -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+
+                                Clases canceladas
+
+                            </span>
+
+                            <div class="stat-icon icon-red">
+
+                                <i class="bi bi-calendar-x"></i>
+
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${clasesCanceladas}">
+
+                            0
+
+                        </div>
+
+                        <p class="stat-description">
+
+                            Actividades canceladas.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Reservas -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+
+                                Total de reservas
+
+                            </span>
+
+                            <div class="stat-icon icon-cyan">
+
+                                <i class="bi bi-clipboard-check"></i>
+
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${totalReservas}">
+
+                            0
+
+                        </div>
+
+                        <p class="stat-description">
+
+                            Reservas registradas en el sistema.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ======================================
+             MEMBRESIAS
+        ======================================= -->
+
+        <section class="mb-4">
+
+            <h2 class="group-title">
+
+                <i class="bi bi-credit-card text-primary me-2"></i>
+                Gestión de membresías
+
+            </h2>
+
+            <p class="group-description">
+
+                Seguimiento de los planes registrados
+                y su vigencia entre los clientes.
+
+            </p>
+
+            <div class="row g-3">
+
+                <!-- Planes registrados -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+
+                                Planes registrados
+
+                            </span>
+
+                            <div class="stat-icon icon-blue">
+
+                                <i class="bi bi-credit-card"></i>
+
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${totalMembresias != null
+                             ? totalMembresias : '—'}">
+
+                            —
+
+                        </div>
+
+                        <p class="stat-description">
+
+                            Planes del catálogo de membresías.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Membresias vigentes -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+
+                                Membresías vigentes
+
+                            </span>
+
+                            <div class="stat-icon icon-green">
+
+                                <i class="bi bi-person-check"></i>
+
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${membresiasVigentes != null
+                             ? membresiasVigentes : '—'}">
+
+                            —
+
+                        </div>
+
+                        <p class="stat-description">
+
+                            Asignaciones actualmente vigentes.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Proximas a vencer -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+
+                                Próximas a vencer
+
+                            </span>
+
+                            <div class="stat-icon icon-yellow">
+
+                                <i class="bi bi-clock-history"></i>
+
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${membresiasProximasAVencer != null
+                             ? membresiasProximasAVencer : '—'}">
+
+                            —
+
+                        </div>
+
+                        <p class="stat-description">
+
+                            Vencimientos en los próximos siete días.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Membresias vencidas -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+
+                                Membresías vencidas
+
+                            </span>
+
+                            <div class="stat-icon icon-red">
+
+                                <i class="bi bi-calendar-x"></i>
+
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${membresiasVencidas != null
+                             ? membresiasVencidas : '—'}">
+
+                            —
+
+                        </div>
+
+                        <p class="stat-description">
+
+                            Asignaciones cuyo período ha finalizado.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ======================================
+             RUTINAS DE ENTRENAMIENTO
+        ======================================= -->
+
+        <section class="mb-4">
+
+            <h2 class="group-title">
+
+                <i class="bi bi-list-check text-primary me-2"></i>
+                Rutinas de entrenamiento
+
+            </h2>
+
+            <p class="group-description">
+
+                Resumen general de los programas diseñados
+                y asignados por los entrenadores.
+
+            </p>
+
+            <div class="row g-3">
+
+                <!-- Total rutinas -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+
+                                Rutinas registradas
+
+                            </span>
+
+                            <div class="stat-icon icon-purple">
+
+                                <i class="bi bi-journal-text"></i>
+
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${totalRutinas != null
+                             ? totalRutinas : '—'}">
+
+                            —
+
+                        </div>
+
+                        <p class="stat-description">
+
+                            Programas de entrenamiento registrados.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Rutinas activas -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+
+                                Rutinas activas
+
+                            </span>
+
+                            <div class="stat-icon icon-green">
+
+                                <i class="bi bi-check-circle"></i>
+
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${rutinasActivas != null
+                             ? rutinasActivas : '—'}">
+
+                            —
+
+                        </div>
+
+                        <p class="stat-description">
+
+                            Programas con estado activo.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Asignaciones -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+
+                                Rutinas asignadas
+
+                            </span>
+
+                            <div class="stat-icon icon-blue">
+
+                                <i class="bi bi-person-lines-fill"></i>
+
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${totalRutinasAsignadas != null
+                             ? totalRutinasAsignadas : '—'}">
+
+                            —
+
+                        </div>
+
+                        <p class="stat-description">
+
+                            Total histórico de asignaciones.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Rutinas vigentes -->
+
+                <div class="col-12 col-sm-6 col-xl-3">
+
+                    <div class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+
+                                Rutinas vigentes
+
+                            </span>
+
+                            <div class="stat-icon icon-cyan">
+
+                                <i class="bi bi-clipboard2-pulse"></i>
+
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number"
+                             th:text="${rutinasVigentes != null
+                             ? rutinasVigentes : '—'}">
+
+                            —
+
+                        </div>
+
+                        <p class="stat-description">
+
+                            Asignaciones actualmente vigentes.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ======================================
+             PROXIMA CLASE E INFORMACION
+        ======================================= -->
+
+        <div class="row g-4 mb-4">
+
+            <!-- Proxima clase -->
+
+            <div class="col-12 col-xl-8">
+
+                <div class="section-card">
+
+                    <h2 class="section-title">
+
+                        <i class="bi bi-calendar-event
+                                  text-primary me-2"></i>
+
+                        Próxima clase programada
+
+                    </h2>
+
+                    <p class="section-description mb-4">
+
+                        Información de la siguiente actividad
+                        programada en el gimnasio.
+
+                    </p>
+
+                    <!-- Cuando existe una clase -->
+
+                    <div th:if="${proximaClase != null}">
+
+                        <div class="d-flex justify-content-between
+                                    align-items-center
+                                    flex-wrap gap-2 mb-4">
+
+                            <h3 class="class-name mb-0"
+                                th:text="${proximaClase.nombre}">
+
+                                Nombre de la clase
+
+                            </h3>
+
+                            <span class="class-status">
+
+                                <i class="bi bi-calendar-check me-1"></i>
+                                Programada
+
+                            </span>
+
+                        </div>
+
+                        <div class="row g-3">
+
+                            <!-- Fecha -->
+
+                            <div class="col-12 col-sm-6">
+
+                                <div class="class-detail">
+
+                                    <div class="class-detail-label">
+
+                                        <i class="bi bi-calendar3"></i>
+                                        Fecha
+
+                                    </div>
+
+                                    <p class="class-detail-value"
+                                       th:text="${#temporals.format(
+                                       proximaClase.fecha,
+                                       'dd/MM/yyyy')}">
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Hora -->
+
+                            <div class="col-12 col-sm-6">
+
+                                <div class="class-detail">
+
+                                    <div class="class-detail-label">
+
+                                        <i class="bi bi-clock"></i>
+                                        Hora de inicio
+
+                                    </div>
+
+                                    <p class="class-detail-value"
+                                       th:text="${#temporals.format(
+                                       proximaClase.horaInicio,
+                                       'HH:mm')}">
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Entrenador -->
+
+                            <div class="col-12 col-sm-6">
+
+                                <div class="class-detail">
+
+                                    <div class="class-detail-label">
+
+                                        <i class="bi bi-person-badge"></i>
+                                        Entrenador responsable
+
+                                    </div>
+
+                                    <p class="class-detail-value"
+                                       th:text="${proximaClase.entrenador.usuario.nombre
+                                       + ' ' +
+                                       proximaClase.entrenador.usuario.apellidos}">
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Capacidad -->
+
+                            <div class="col-12 col-sm-6">
+
+                                <div class="class-detail">
+
+                                    <div class="class-detail-label">
+
+                                        <i class="bi bi-people"></i>
+                                        Capacidad máxima
+
+                                    </div>
+
+                                    <p class="class-detail-value">
+
+                                        <span th:text="${proximaClase.capacidadMaxima}">
+                                        </span>
+
+                                        personas
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Cuando no existen clases -->
+
+                    <div th:if="${proximaClase == null}"
+                         class="empty-state">
+
+                        <i class="bi bi-calendar-x empty-state-icon">
+                        </i>
+
+                        <h5>
+
+                            No hay próximas clases programadas
+
+                        </h5>
+
+                        <p class="mb-0">
+
+                            Actualmente no existen clases futuras
+                            disponibles en el sistema.
+
+                            Los entrenadores pueden programar
+                            nuevas actividades desde sus
+                            respectivos paneles.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Informacion administrativa -->
+
+            <div class="col-12 col-xl-4">
+
+                <div class="section-card">
+
+                    <h2 class="section-title">
+
+                        <i class="bi bi-info-circle
+                                  text-primary me-2"></i>
+
+                        Información del panel
+
+                    </h2>
+
+                    <p class="section-description mb-2">
+
+                        Funciones del perfil administrativo.
+
+                    </p>
+
+                    <div class="system-item">
+
+                        <i class="bi bi-shield-lock"></i>
+
+                        <div>
+
+                            <strong>
+
+                                Acceso administrativo
+
+                            </strong>
+
+                            <p>
+
+                                Panel destinado a la gestión
+                                de los recursos administrativos.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="system-item">
+
+                        <i class="bi bi-database"></i>
+
+                        <div>
+
+                            <strong>
+
+                                Información centralizada
+
+                            </strong>
+
+                            <p>
+
+                                Consulta los registros e
+                                indicadores generales del gimnasio.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="system-item">
+
+                        <i class="bi bi-clock-history"></i>
+
+                        <div>
+
+                            <strong>
+
+                                Seguimiento de membresías
+
+                            </strong>
+
+                            <p>
+
+                                Supervisa la vigencia de los planes
+                                y sus próximos vencimientos.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ======================================
+             ACCESOS RAPIDOS
+        ======================================= -->
+
+        <section class="section-card">
+
+            <h2 class="section-title">
+
+                <i class="bi bi-grid text-primary me-2"></i>
+                Accesos rápidos
+
+            </h2>
+
+            <p class="section-description mb-4">
+
+                Accede directamente a los principales
+                módulos administrativos de Fidness Web.
+
+            </p>
+
+            <div class="row g-3">
+
+                <!-- Clientes -->
+
+                <div class="col-12 col-md-6 col-xl-4">
+
+                    <a th:href="@{/admin/clientes}"
+                       class="quick-link">
+
+                        <div class="quick-link-icon">
+
+                            <i class="bi bi-people"></i>
+
+                        </div>
+
+                        <div class="quick-link-content">
+
+                            <div class="quick-link-title">
+
+                                Gestión de clientes
+
+                            </div>
+
+                            <p class="quick-link-description">
+
+                                Registra, consulta y administra
+                                los clientes del gimnasio.
+
+                            </p>
+
+                        </div>
+
+                        <i class="bi bi-chevron-right quick-link-arrow">
+                        </i>
+
+                    </a>
+
+                </div>
+
+                <!-- Entrenadores -->
+
+                <div class="col-12 col-md-6 col-xl-4">
+
+                    <a th:href="@{/admin/entrenadores}"
+                       class="quick-link">
+
+                        <div class="quick-link-icon">
+
+                            <i class="bi bi-person-badge"></i>
+
+                        </div>
+
+                        <div class="quick-link-content">
+
+                            <div class="quick-link-title">
+
+                                Gestión de entrenadores
+
+                            </div>
+
+                            <p class="quick-link-description">
+
+                                Administra los profesionales
+                                registrados en el sistema.
+
+                            </p>
+
+                        </div>
+
+                        <i class="bi bi-chevron-right quick-link-arrow">
+                        </i>
+
+                    </a>
+
+                </div>
+
+                <!-- Ejercicios -->
+
+                <div class="col-12 col-md-6 col-xl-4">
+
+                    <a th:href="@{/admin/ejercicios}"
+                       class="quick-link">
+
+                        <div class="quick-link-icon">
+
+                            <i class="bi bi-activity"></i>
+
+                        </div>
+
+                        <div class="quick-link-content">
+
+                            <div class="quick-link-title">
+
+                                Gestión de ejercicios
+
+                            </div>
+
+                            <p class="quick-link-description">
+
+                                Consulta y administra el
+                                catálogo general de ejercicios.
+
+                            </p>
+
+                        </div>
+
+                        <i class="bi bi-chevron-right quick-link-arrow">
+                        </i>
+
+                    </a>
+
+                </div>
+
+                <!-- Categorias -->
+
+                <div class="col-12 col-md-6 col-xl-4">
+
+                    <a th:href="@{/admin/categorias}"
+                       class="quick-link">
+
+                        <div class="quick-link-icon">
+
+                            <i class="bi bi-tags"></i>
+
+                        </div>
+
+                        <div class="quick-link-content">
+
+                            <div class="quick-link-title">
+
+                                Gestión de categorías
+
+                            </div>
+
+                            <p class="quick-link-description">
+
+                                Organiza los ejercicios según
+                                su clasificación.
+
+                            </p>
+
+                        </div>
+
+                        <i class="bi bi-chevron-right quick-link-arrow">
+                        </i>
+
+                    </a>
+
+                </div>
+
+                <!-- Membresias -->
+
+                <div class="col-12 col-md-6 col-xl-4">
+
+                    <a th:href="@{/admin/membresias}"
+                       class="quick-link">
+
+                        <div class="quick-link-icon">
+
+                            <i class="bi bi-credit-card"></i>
+
+                        </div>
+
+                        <div class="quick-link-content">
+
+                            <div class="quick-link-title">
+
+                                Gestión de membresías
+
+                            </div>
+
+                            <p class="quick-link-description">
+
+                                Administra los planes, precios,
+                                beneficios y períodos de vigencia.
+
+                            </p>
+
+                        </div>
+
+                        <i class="bi bi-chevron-right quick-link-arrow">
+                        </i>
+
+                    </a>
+
+                </div>
+
+                <!-- Asignaciones -->
+
+                <div class="col-12 col-md-6 col-xl-4">
+
+                    <a th:href="@{/admin/membresias/asignaciones}"
+                       class="quick-link">
+
+                        <div class="quick-link-icon">
+
+                            <i class="bi bi-person-check"></i>
+
+                        </div>
+
+                        <div class="quick-link-content">
+
+                            <div class="quick-link-title">
+
+                                Asignar membresías
+
+                            </div>
+
+                            <p class="quick-link-description">
+
+                                Asigna planes, consulta historiales
+                                y supervisa vencimientos.
+
+                            </p>
+
+                        </div>
+
+                        <i class="bi bi-chevron-right quick-link-arrow">
+                        </i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ======================================
+             PIE DE PAGINA
+        ======================================= -->
+
+        <footer class="page-footer">
+
+            Fidness Web © 2026 |
+            Sistema integral de gestión de gimnasios |
+            Panel administrativo
+
+        </footer>
+
+    </main>
+
+    <!-- Bootstrap JavaScript -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- Fecha actual -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const fecha = new Date();
+
+                const opciones = {
+
+                    weekday: "long",
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric"
+
+                };
+
+                const fechaFormateada =
+                    fecha.toLocaleDateString(
+                        "es-CR",
+                        opciones
+                    );
+
+                document.getElementById(
+                    "fechaActual"
+                ).textContent = fechaFormateada;
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${titulo} + ' | Fidness Web'">
+        Formulario de clase | Fidness Web
+    </title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        /* =====================================
+           1. ESTILOS GENERALES
+        ===================================== */
+
+        body {
+            background-color: #f1f5f9;
+            font-family: Arial, sans-serif;
+            color: #14213d;
+            margin: 0;
+        }
+
+        .page-title {
+            color: #14213d;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            color: #64748b;
+        }
+
+        /* =====================================
+           2. TARJETA PRINCIPAL
+        ===================================== */
+
+        .content-card {
+            background: white;
+            border-radius: 14px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            max-width: 1000px;
+        }
+
+        .section-title {
+            color: #14213d;
+            font-weight: bold;
+        }
+
+        .section-icon {
+            color: #2563eb;
+            font-size: 22px;
+            margin-right: 6px;
+        }
+
+        /* =====================================
+           3. CAMPOS DEL FORMULARIO
+        ===================================== */
+
+        .form-label {
+            color: #14213d;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .required {
+            color: #dc3545;
+        }
+
+        .form-control {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 11px 13px;
+            font-size: 14px;
+            color: #334155;
+        }
+
+        .form-control:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 0.2rem rgba(37,99,235,0.12);
+        }
+
+        .form-control::placeholder {
+            color: #94a3b8;
+        }
+
+        .form-text {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        /* =====================================
+           4. INFORMACIÓN DEL FORMULARIO
+        ===================================== */
+
+        .info-box {
+            background-color: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-left: 4px solid #2563eb;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 25px;
+            color: #1e40af;
+            font-size: 14px;
+        }
+
+        .info-box i {
+            margin-right: 6px;
+        }
+
+        /* =====================================
+           5. BOTONES
+        ===================================== */
+
+        .btn {
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background-color: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+            border-color: #1d4ed8;
+        }
+
+        .btn-outline-primary {
+            color: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: #2563eb;
+            border-color: #2563eb;
+            color: white;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* =====================================
+           6. MENSAJES DEL SISTEMA
+        ===================================== */
+
+        .alert {
+            border-radius: 10px;
+            font-size: 14px;
+            max-width: 1000px;
+        }
+
+        /* =====================================
+           7. PIE DE PÁGINA
+        ===================================== */
+
+        .footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 35px;
+            padding: 15px 0;
+        }
+
+        /* =====================================
+           8. DISEÑO RESPONSIVO
+        ===================================== */
+
+        @media (max-width: 768px) {
+
+            .page-title {
+                font-size: 26px;
+            }
+
+            .content-card {
+                padding: 20px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .content-card {
+                padding: 15px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .form-actions .btn {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+    <!-- ========================================= -->
+    <!-- ESTILOS DEL MENÚ LATERAL REUTILIZABLE -->
+    <!-- ========================================= -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/entrenador-sidebar.css}">
+
+</head>
+
+<body>
+
+    <!-- ========================================= -->
+    <!-- MENÚ LATERAL REUTILIZABLE DEL ENTRENADOR -->
+    <!-- ========================================= -->
+
+    <aside th:replace="~{fragments/entrenador-sidebar :: menu('clases')}">
+    </aside>
+
+    <!-- ========================================= -->
+    <!-- CONTENIDO PRINCIPAL -->
+    <!-- ========================================= -->
+
+    <main class="main-content">
+
+        <!-- ========================================= -->
+        <!-- ENCABEZADO DE LA PÁGINA -->
+        <!-- ========================================= -->
+
+        <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-3 mb-4">
+
+            <div>
+
+                <h1 class="page-title"
+                    th:text="${titulo}">
+
+                    Programar nueva clase
+
+                </h1>
+
+                <p class="subtitle mb-0">
+
+                    Completa la información de la clase
+                    de entrenamiento.
+
+                </p>
+
+            </div>
+
+            <!-- VOLVER AL LISTADO -->
+
+            <a th:href="@{/entrenador/clases}"
+               class="btn btn-outline-primary">
+
+                <i class="bi bi-arrow-left"></i>
+
+                Volver a mis clases
+
+            </a>
+
+        </div>
+
+        <!-- ========================================= -->
+        <!-- MENSAJES DEL SISTEMA -->
+        <!-- ========================================= -->
+
+        <!-- MENSAJE DE ÉXITO -->
+
+        <div th:if="${mensaje}"
+             class="alert alert-success alert-dismissible fade show"
+             role="alert">
+
+            <i class="bi bi-check-circle me-1"></i>
+
+            <span th:text="${mensaje}"></span>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+
+        <!-- MENSAJE DE ERROR -->
+
+        <div th:if="${mensajeError}"
+             class="alert alert-danger alert-dismissible fade show"
+             role="alert">
+
+            <i class="bi bi-exclamation-triangle me-1"></i>
+
+            <span th:text="${mensajeError}"></span>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+
+        <!-- ========================================= -->
+        <!-- TARJETA PRINCIPAL DEL FORMULARIO -->
+        <!-- ========================================= -->
+
+        <div class="content-card">
+
+            <!-- ENCABEZADO DEL FORMULARIO -->
+
+            <div class="mb-4">
+
+                <h5 class="section-title">
+
+                    <i class="bi bi-calendar-plus section-icon"></i>
+
+                    Información de la clase
+
+                </h5>
+
+                <p class="subtitle mb-0">
+
+                    Define los datos generales, el horario
+                    y la capacidad de participantes.
+
+                </p>
+
+            </div>
+
+            <!-- ===================================== -->
+            <!-- INFORMACIÓN PARA EL ENTRENADOR -->
+            <!-- ===================================== -->
+
+            <div class="info-box"
+                 th:if="${clase.idClase == null}">
+
+                <i class="bi bi-info-circle"></i>
+
+                Completa todos los campos obligatorios
+                para programar una nueva clase de
+                entrenamiento.
+
+            </div>
+
+            <div class="info-box"
+                 th:if="${clase.idClase != null}">
+
+                <i class="bi bi-pencil-square"></i>
+
+                Estás modificando una clase existente.
+                Revisa la información antes de guardar
+                los cambios.
+
+            </div>
+
+            <!-- ===================================== -->
+            <!-- FORMULARIO DE CREACIÓN Y EDICIÓN -->
+            <!-- ===================================== -->
+
+            <form method="post"
+                  th:action="${clase.idClase == null}
+                      ? @{/entrenador/clases/guardar}
+                      : @{/entrenador/clases/actualizar/{id}(id=${clase.idClase})}">
+
+                <div class="row g-4">
+
+                    <!-- ============================= -->
+                    <!-- 1. NOMBRE DE LA CLASE -->
+                    <!-- ============================= -->
+
+                    <div class="col-md-12">
+
+                        <label for="nombre"
+                               class="form-label">
+
+                            <i class="bi bi-journal-text text-primary me-1"></i>
+
+                            Nombre de la clase
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input type="text"
+                               id="nombre"
+                               name="nombre"
+                               class="form-control"
+                               maxlength="100"
+                               th:value="${clase.nombre}"
+                               placeholder="Ejemplo: Entrenamiento funcional"
+                               required>
+
+                        <div class="form-text">
+
+                            Ingresa un nombre descriptivo
+                            de máximo 100 caracteres.
+
+                        </div>
+
+                    </div>
+
+                    <!-- ============================= -->
+                    <!-- 2. DESCRIPCIÓN -->
+                    <!-- ============================= -->
+
+                    <div class="col-md-12">
+
+                        <label for="descripcion"
+                               class="form-label">
+
+                            <i class="bi bi-card-text text-primary me-1"></i>
+
+                            Descripción
+
+                        </label>
+
+                        <textarea id="descripcion"
+                                  name="descripcion"
+                                  class="form-control"
+                                  rows="4"
+                                  placeholder="Describe los objetivos y actividades de la clase"
+                                  th:text="${clase.descripcion}"></textarea>
+
+                        <div class="form-text">
+
+                            Describe las actividades,
+                            objetivos o recomendaciones
+                            para los participantes.
+
+                        </div>
+
+                    </div>
+
+                    <!-- ============================= -->
+                    <!-- 3. FECHA -->
+                    <!-- ============================= -->
+
+                    <div class="col-md-6">
+
+                        <label for="fecha"
+                               class="form-label">
+
+                            <i class="bi bi-calendar-event text-primary me-1"></i>
+
+                            Fecha
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input type="date"
+                               id="fecha"
+                               name="fecha"
+                               class="form-control"
+                               th:value="${clase.fecha}"
+                               required>
+
+                        <div class="form-text">
+
+                            Selecciona la fecha en la que
+                            se realizará la clase.
+
+                        </div>
+
+                    </div>
+
+                    <!-- ============================= -->
+                    <!-- 4. HORA DE INICIO -->
+                    <!-- ============================= -->
+
+                    <div class="col-md-6">
+
+                        <label for="horaInicio"
+                               class="form-label">
+
+                            <i class="bi bi-clock text-primary me-1"></i>
+
+                            Hora de inicio
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input type="time"
+                               id="horaInicio"
+                               name="horaInicio"
+                               class="form-control"
+                               th:value="${clase.horaInicio}"
+                               required>
+
+                        <div class="form-text">
+
+                            Indica la hora programada
+                            para iniciar la actividad.
+
+                        </div>
+
+                    </div>
+
+                    <!-- ============================= -->
+                    <!-- 5. DURACIÓN -->
+                    <!-- ============================= -->
+
+                    <div class="col-md-6">
+
+                        <label for="duracionMinutos"
+                               class="form-label">
+
+                            <i class="bi bi-hourglass-split text-primary me-1"></i>
+
+                            Duración (minutos)
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <div class="input-group">
+
+                            <input type="number"
+                                   id="duracionMinutos"
+                                   name="duracionMinutos"
+                                   class="form-control"
+                                   min="1"
+                                   step="1"
+                                   th:value="${clase.duracionMinutos}"
+                                   placeholder="Ejemplo: 60"
+                                   required>
+
+                            <span class="input-group-text">
+
+                                min
+
+                            </span>
+
+                        </div>
+
+                        <div class="form-text">
+
+                            Indica la duración total
+                            de la clase en minutos.
+
+                        </div>
+
+                    </div>
+
+                    <!-- ============================= -->
+                    <!-- 6. CAPACIDAD MÁXIMA -->
+                    <!-- ============================= -->
+
+                    <div class="col-md-6">
+
+                        <label for="capacidadMaxima"
+                               class="form-label">
+
+                            <i class="bi bi-people text-primary me-1"></i>
+
+                            Capacidad máxima
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <div class="input-group">
+
+                            <input type="number"
+                                   id="capacidadMaxima"
+                                   name="capacidadMaxima"
+                                   class="form-control"
+                                   min="1"
+                                   step="1"
+                                   th:value="${clase.capacidadMaxima}"
+                                   placeholder="Ejemplo: 15"
+                                   required>
+
+                            <span class="input-group-text">
+
+                                Personas
+
+                            </span>
+
+                        </div>
+
+                        <div class="form-text">
+
+                            Define la cantidad máxima
+                            de participantes permitidos.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ================================= -->
+                <!-- CAMPOS OBLIGATORIOS -->
+                <!-- ================================= -->
+
+                <div class="mt-4">
+
+                    <small class="text-muted">
+
+                        Los campos marcados con
+
+                        <span class="required">*</span>
+
+                        son obligatorios.
+
+                    </small>
+
+                </div>
+
+                <hr class="my-4">
+
+                <!-- ================================= -->
+                <!-- BOTONES DEL FORMULARIO -->
+                <!-- ================================= -->
+
+                <div class="form-actions">
+
+                    <!-- CANCELAR -->
+
+                    <a th:href="@{/entrenador/clases}"
+                       class="btn btn-outline-secondary">
+
+                        <i class="bi bi-x-circle"></i>
+
+                        Cancelar
+
+                    </a>
+
+                    <!-- GUARDAR -->
+
+                    <button type="submit"
+                            class="btn btn-primary">
+
+                        <i class="bi bi-floppy"></i>
+
+                        <span th:text="${clase.idClase == null}
+                            ? 'Programar clase'
+                            : 'Guardar cambios'">
+
+                            Programar clase
+
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- ========================================= -->
+        <!-- PIE DE PÁGINA -->
+        <!-- ========================================= -->
+
+        <footer class="footer">
+
+            © 2026 Fidness Web |
+            Sistema de gestión integral de gimnasio
+
+        </footer>
+
+    </main>
+
+    <!-- ========================================= -->
+    <!-- BOOTSTRAP JAVASCRIPT -->
+    <!-- ========================================= -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+</body>
+
+</html>

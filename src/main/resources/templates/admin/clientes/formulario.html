@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${titulo + ' | Fidness Web'}">
+
+        Formulario de clientes
+
+    </title>
+
+    <!-- Bootstrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        /* ==========================================
+           ESTILOS GENERALES
+        ========================================== */
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            font-family: Arial, sans-serif;
+            color: #14213d;
+        }
+
+        .page-title {
+            font-size: 29px;
+            font-weight: 700;
+            color: #14213d;
+            margin-bottom: 7px;
+        }
+
+        .page-subtitle {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        /* ==========================================
+           TARJETAS
+        ========================================== */
+
+        .form-card,
+        .information-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 26px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #14213d;
+            margin-bottom: 7px;
+        }
+
+        .section-description {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .section-icon {
+            width: 48px;
+            height: 48px;
+            background: #dbeafe;
+            color: #2563eb;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .section-divider {
+            border-top: 1px solid #e2e8f0;
+            margin: 28px 0;
+        }
+
+        /* ==========================================
+           FORMULARIOS
+        ========================================== */
+
+        .form-label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        .required-field {
+            color: #dc2626;
+        }
+
+        .form-control {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            min-height: 44px;
+            padding: 10px 12px;
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+        }
+
+        .input-group-text {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+            color: #64748b;
+        }
+
+        .field-help {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.5;
+            margin-top: 7px;
+        }
+
+        /* ==========================================
+           PERFIL DEL CLIENTE
+        ========================================== */
+
+        .profile-avatar {
+            width: 78px;
+            height: 78px;
+            background: #dbeafe;
+            color: #2563eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            margin: 0 auto 15px;
+        }
+
+        .profile-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #14213d;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-email {
+            color: #64748b;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-role {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status-inactive {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        /* ==========================================
+           CONTRASENA
+        ========================================== */
+
+        .password-toggle {
+            background: white;
+            color: #64748b;
+            border-color: #cbd5e1;
+        }
+
+        .password-toggle:hover {
+            background: #f1f5f9;
+            color: #2563eb;
+        }
+
+        .password-requirement {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 9px;
+        }
+
+        .password-requirement.valid {
+            color: #15803d;
+        }
+
+        /* ==========================================
+           INFORMACION COMPLEMENTARIA
+        ========================================== */
+
+        .information-title {
+            color: #14213d;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .information-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .information-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .information-item > i {
+            color: #2563eb;
+            font-size: 21px;
+            flex-shrink: 0;
+        }
+
+        .information-item strong {
+            color: #334155;
+            font-size: 13px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .information-item p {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .information-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 15px;
+            color: #1e40af;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* ==========================================
+           BOTONES
+        ========================================== */
+
+        .btn {
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            border-color: #1d4ed8;
+        }
+
+        .alert {
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        /* ==========================================
+           PIE DE PAGINA
+        ========================================== */
+
+        .page-footer {
+            color: #94a3b8;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+        }
+
+        /* ==========================================
+           DISENO RESPONSIVO
+        ========================================== */
+
+        @media (max-width: 768px) {
+
+            .page-title {
+                font-size: 25px;
+            }
+
+            .form-card,
+            .information-card {
+                padding: 20px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .form-card,
+            .information-card {
+                padding: 15px;
+            }
+
+            .form-actions {
+                flex-direction: column-reverse;
+            }
+
+            .form-actions .btn {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+    <!-- Menu lateral compartido -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin-sidebar.css}">
+
+</head>
+
+<body>
+
+    <!-- ==========================================
+         MENU LATERAL COMPARTIDO
+    =========================================== -->
+
+    <aside th:replace="~{fragments/admin-sidebar :: sidebar('clientes')}">
+    </aside>
+
+    <main class="main-content">
+
+        <!-- ======================================
+             NAVEGACION
+        ======================================= -->
+
+        <nav aria-label="breadcrumb">
+
+            <ol class="breadcrumb">
+
+                <li class="breadcrumb-item">
+
+                    <a th:href="@{/admin/dashboard}">
+
+                        Dashboard
+
+                    </a>
+
+                </li>
+
+                <li class="breadcrumb-item">
+
+                    <a th:href="@{/admin/clientes}">
+
+                        Gestión de clientes
+
+                    </a>
+
+                </li>
+
+                <li class="breadcrumb-item active"
+                    aria-current="page"
+                    th:text="${titulo}">
+
+                    Registrar cliente
+
+                </li>
+
+            </ol>
+
+        </nav>
+
+        <!-- ======================================
+             ENCABEZADO
+        ======================================= -->
+
+        <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-3 mb-4">
+
+            <div>
+
+                <h1 class="page-title"
+                    th:text="${titulo}">
+
+                    Registrar cliente
+
+                </h1>
+
+                <p class="page-subtitle mb-0"
+                   th:text="${idCliente == null
+                   ? 'Registra un nuevo cliente y crea su cuenta de acceso a Fidness Web.'
+                   : 'Actualiza la información personal y de contacto del cliente.'}">
+
+                </p>
+
+            </div>
+
+            <a th:href="@{/admin/clientes}"
+               class="btn btn-outline-secondary px-4 py-2">
+
+                <i class="bi bi-arrow-left me-2"></i>
+
+                Volver al listado
+
+            </a>
+
+        </div>
+
+        <!-- ======================================
+             MENSAJES
+        ======================================= -->
+
+        <div th:if="${mensaje}"
+             class="alert alert-success alert-dismissible fade show"
+             role="alert">
+
+            <i class="bi bi-check-circle-fill me-2"></i>
+
+            <span th:text="${mensaje}"></span>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+
+        <div th:if="${mensajeError}"
+             class="alert alert-danger alert-dismissible fade show"
+             role="alert">
+
+            <i class="bi bi-exclamation-circle-fill me-2"></i>
+
+            <span th:text="${mensajeError}"></span>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+
+        <!-- ======================================
+             DISTRIBUCION DEL FORMULARIO
+        ======================================= -->
+
+        <div class="row g-4">
+
+            <!-- FORMULARIO PRINCIPAL -->
+
+            <div class="col-12 col-xl-8">
+
+                <div class="form-card">
+
+                    <!-- Encabezado -->
+
+                    <div class="d-flex align-items-center
+                                justify-content-between
+                                flex-wrap gap-3 mb-4">
+
+                        <div class="d-flex align-items-center gap-3">
+
+                            <div class="section-icon">
+
+                                <i class="bi bi-person-vcard"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h2 class="section-title">
+
+                                    Información del cliente
+
+                                </h2>
+
+                                <p class="section-description mb-0">
+
+                                    Completa los datos solicitados.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Estado durante la edicion -->
+
+                        <div th:if="${idCliente != null}">
+
+                            <span th:if="${usuario.estado}"
+                                  class="status-badge status-active">
+
+                                <i class="bi bi-check-circle-fill"></i>
+
+                                Activo
+
+                            </span>
+
+                            <span th:unless="${usuario.estado}"
+                                  class="status-badge status-inactive">
+
+                                <i class="bi bi-slash-circle"></i>
+
+                                Inactivo
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ==================================
+                         FORMULARIO DINAMICO
+                    =================================== -->
+
+                    <form method="post"
+                          id="clienteForm"
+                          th:action="${idCliente != null}
+                          ? @{/admin/clientes/actualizar/{id}(id=${idCliente})}
+                          : @{/admin/clientes/guardar}">
+
+                        <!-- ==================================
+                             DATOS PERSONALES
+                        =================================== -->
+
+                        <h3 class="section-title">
+
+                            <i class="bi bi-person text-primary me-2"></i>
+
+                            Datos personales
+
+                        </h3>
+
+                        <p class="section-description mb-4">
+
+                            Información básica de identificación
+                            del cliente.
+
+                        </p>
+
+                        <div class="row g-3">
+
+                            <!-- Nombre -->
+
+                            <div class="col-12 col-md-6">
+
+                                <label for="nombre"
+                                       class="form-label">
+
+                                    Nombre
+
+                                    <span class="required-field">*</span>
+
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+
+                                        <i class="bi bi-person"></i>
+
+                                    </span>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           id="nombre"
+                                           name="nombre"
+                                           th:value="${usuario.nombre}"
+                                           placeholder="Ejemplo: Carlos Alberto"
+                                           maxlength="80"
+                                           autocomplete="given-name"
+                                           required>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Apellidos -->
+
+                            <div class="col-12 col-md-6">
+
+                                <label for="apellidos"
+                                       class="form-label">
+
+                                    Apellidos
+
+                                    <span class="required-field">*</span>
+
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+
+                                        <i class="bi bi-person"></i>
+
+                                    </span>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           id="apellidos"
+                                           name="apellidos"
+                                           th:value="${usuario.apellidos}"
+                                           placeholder="Ejemplo: Rodríguez López"
+                                           maxlength="100"
+                                           autocomplete="family-name"
+                                           required>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Fecha de nacimiento -->
+
+                            <div class="col-12 col-md-6">
+
+                                <label for="fechaNacimiento"
+                                       class="form-label">
+
+                                    Fecha de nacimiento
+
+                                </label>
+
+                                <input type="date"
+                                       class="form-control"
+                                       id="fechaNacimiento"
+                                       name="fechaNacimiento"
+                                       th:value="${usuario.fechaNacimiento}"
+                                       th:attr="max=${#temporals.format(#temporals.createNow(), 'yyyy-MM-dd')}">
+
+                                <div class="field-help">
+
+                                    Campo opcional. No puede ser
+                                    una fecha futura.
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="section-divider"></div>
+
+                        <!-- ==================================
+                             INFORMACION DE CONTACTO
+                        =================================== -->
+
+                        <h3 class="section-title">
+
+                            <i class="bi bi-envelope text-primary me-2"></i>
+
+                            Información de contacto
+
+                        </h3>
+
+                        <p class="section-description mb-4">
+
+                            Datos utilizados para identificar
+                            la cuenta y contactar al cliente.
+
+                        </p>
+
+                        <div class="row g-3">
+
+                            <!-- Correo -->
+
+                            <div class="col-12 col-md-6">
+
+                                <label for="correo"
+                                       class="form-label">
+
+                                    Correo electrónico
+
+                                    <span class="required-field">*</span>
+
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+
+                                        <i class="bi bi-envelope"></i>
+
+                                    </span>
+
+                                    <input type="email"
+                                           class="form-control"
+                                           id="correo"
+                                           name="correo"
+                                           th:value="${usuario.correo}"
+                                           placeholder="cliente@correo.com"
+                                           maxlength="150"
+                                           autocomplete="email"
+                                           required>
+
+                                </div>
+
+                                <div class="field-help">
+
+                                    Se utilizará como identificador
+                                    para iniciar sesión.
+
+                                </div>
+
+                            </div>
+
+                            <!-- Telefono -->
+
+                            <div class="col-12 col-md-6">
+
+                                <label for="telefono"
+                                       class="form-label">
+
+                                    Teléfono
+
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+
+                                        <i class="bi bi-telephone"></i>
+
+                                    </span>
+
+                                    <input type="tel"
+                                           class="form-control"
+                                           id="telefono"
+                                           name="telefono"
+                                           th:value="${usuario.telefono}"
+                                           placeholder="Ejemplo: 8888-8888"
+                                           maxlength="20"
+                                           autocomplete="tel">
+
+                                </div>
+
+                                <div class="field-help">
+
+                                    Número de contacto opcional.
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ==================================
+                             SEGURIDAD DE LA CUENTA
+                        =================================== -->
+
+                        <div th:if="${idCliente == null}">
+
+                            <div class="section-divider"></div>
+
+                            <h3 class="section-title">
+
+                                <i class="bi bi-shield-lock text-primary me-2"></i>
+
+                                Seguridad de la cuenta
+
+                            </h3>
+
+                            <p class="section-description mb-4">
+
+                                Define la contraseña inicial
+                                del nuevo cliente.
+
+                            </p>
+
+                            <div class="row g-3">
+
+                                <div class="col-12 col-md-8">
+
+                                    <label for="contrasena"
+                                           class="form-label">
+
+                                        Contraseña
+
+                                        <span class="required-field">*</span>
+
+                                    </label>
+
+                                    <div class="input-group">
+
+                                        <span class="input-group-text">
+
+                                            <i class="bi bi-lock"></i>
+
+                                        </span>
+
+                                        <input type="password"
+                                               class="form-control"
+                                               id="contrasena"
+                                               name="contrasena"
+                                               minlength="8"
+                                               maxlength="72"
+                                               autocomplete="new-password"
+                                               placeholder="Ingresa una contraseña"
+                                               required>
+
+                                        <button type="button"
+                                                class="btn password-toggle"
+                                                id="mostrarContrasena"
+                                                aria-label="Mostrar contraseña"
+                                                aria-pressed="false">
+
+                                            <i class="bi bi-eye"
+                                               id="iconoContrasena">
+                                            </i>
+
+                                        </button>
+
+                                    </div>
+
+                                    <div class="password-requirement"
+                                         id="requisitoLongitud">
+
+                                        <i class="bi bi-circle me-1"
+                                           id="iconoRequisito">
+                                        </i>
+
+                                        Mínimo 8 caracteres.
+
+                                    </div>
+
+                                    <div class="field-help">
+
+                                        Se recomienda utilizar
+                                        una contraseña larga,
+                                        única y difícil de adivinar.
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ==================================
+                             INFORMACION DURANTE LA EDICION
+                        =================================== -->
+
+                        <div th:if="${idCliente != null}"
+                             class="information-box mt-4">
+
+                            <i class="bi bi-shield-lock-fill me-2"></i>
+
+                            La contraseña no se modifica desde
+                            este formulario. Únicamente se
+                            actualizarán los datos personales
+                            y de contacto enviados.
+
+                        </div>
+
+                        <!-- ==================================
+                             INFORMACION DURANTE EL REGISTRO
+                        =================================== -->
+
+                        <div th:if="${idCliente == null}"
+                             class="information-box mt-4">
+
+                            <i class="bi bi-info-circle-fill me-2"></i>
+
+                            La cuenta se creará con el rol de
+                            cliente. Posteriormente podrás
+                            asignarle una membresía desde el
+                            listado de clientes.
+
+                        </div>
+
+                        <div class="section-divider"></div>
+
+                        <p class="field-help mb-4">
+
+                            Los campos identificados con
+
+                            <span class="required-field">*</span>
+
+                            son obligatorios.
+
+                        </p>
+
+                        <!-- ==================================
+                             ACCIONES
+                        =================================== -->
+
+                        <div class="d-flex justify-content-end
+                                    flex-wrap gap-2 form-actions">
+
+                            <a th:href="@{/admin/clientes}"
+                               class="btn btn-outline-secondary px-4 py-2">
+
+                                <i class="bi bi-x-circle me-2"></i>
+
+                                Cancelar
+
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-primary px-4 py-2">
+
+                                <i class="bi bi-check-circle me-2"></i>
+
+                                <span th:text="${idCliente != null
+                                      ? 'Guardar cambios'
+                                      : 'Registrar cliente'}">
+
+                                    Registrar cliente
+
+                                </span>
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <!-- ==================================
+                 PANEL LATERAL INFORMATIVO
+            =================================== -->
+
+            <div class="col-12 col-xl-4">
+
+                <!-- Resumen del cliente existente -->
+
+                <div th:if="${idCliente != null}"
+                     class="information-card text-center mb-4">
+
+                    <div class="profile-avatar">
+
+                        <i class="bi bi-person-fill"></i>
+
+                    </div>
+
+                    <h3 class="profile-name"
+                        th:text="${usuario.nombre + ' ' + usuario.apellidos}">
+
+                        Nombre del cliente
+
+                    </h3>
+
+                    <p class="profile-email"
+                       th:text="${usuario.correo}">
+
+                    </p>
+
+                    <span class="profile-role">
+
+                        <i class="bi bi-person me-1"></i>
+
+                        Cliente
+
+                    </span>
+
+                    <hr class="my-4">
+
+                    <div class="text-secondary small mb-3">
+
+                        Identificador del cliente:
+
+                        <strong th:text="${idCliente}">
+
+                            0
+
+                        </strong>
+
+                    </div>
+
+                    <a th:href="@{/admin/membresias/asignaciones/cliente/{id}(id=${idCliente})}"
+                       class="btn btn-outline-primary w-100 mb-2">
+
+                        <i class="bi bi-clock-history me-2"></i>
+
+                        Historial de membresías
+
+                    </a>
+
+                    <a th:if="${usuario.estado}"
+                       th:href="@{/admin/membresias/asignaciones/nueva(idCliente=${idCliente})}"
+                       class="btn btn-primary w-100">
+
+                        <i class="bi bi-credit-card me-2"></i>
+
+                        Asignar membresía
+
+                    </a>
+
+                </div>
+
+                <!-- Resumen de nuevo cliente -->
+
+                <div th:if="${idCliente == null}"
+                     class="information-card text-center mb-4">
+
+                    <div class="profile-avatar">
+
+                        <i class="bi bi-person-plus-fill"></i>
+
+                    </div>
+
+                    <h3 class="profile-name">
+
+                        Nuevo cliente
+
+                    </h3>
+
+                    <p class="profile-email">
+
+                        Registro de una nueva cuenta
+
+                    </p>
+
+                    <span class="profile-role">
+
+                        <i class="bi bi-person me-1"></i>
+
+                        Rol: Cliente
+
+                    </span>
+
+                </div>
+
+                <!-- Recomendaciones -->
+
+                <div class="information-card mb-4">
+
+                    <h3 class="information-title">
+
+                        <i class="bi bi-lightbulb text-primary me-2"></i>
+
+                        Recomendaciones
+
+                    </h3>
+
+                    <div class="information-item">
+
+                        <i class="bi bi-person-vcard"></i>
+
+                        <div>
+
+                            <strong>
+
+                                Información correcta
+
+                            </strong>
+
+                            <p>
+
+                                Verifica que los nombres
+                                y apellidos correspondan
+                                con los datos del cliente.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="information-item">
+
+                        <i class="bi bi-envelope-check"></i>
+
+                        <div>
+
+                            <strong>
+
+                                Correo electrónico único
+
+                            </strong>
+
+                            <p>
+
+                                Cada cuenta debe disponer
+                                de un correo electrónico
+                                diferente dentro del sistema.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="information-item">
+
+                        <i class="bi bi-telephone"></i>
+
+                        <div>
+
+                            <strong>
+
+                                Información de contacto
+
+                            </strong>
+
+                            <p>
+
+                                Registra un número telefónico
+                                actualizado cuando esté disponible.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="information-item"
+                         th:if="${idCliente == null}">
+
+                        <i class="bi bi-shield-lock"></i>
+
+                        <div>
+
+                            <strong>
+
+                                Contraseña segura
+
+                            </strong>
+
+                            <p>
+
+                                Utiliza una contraseña única
+                                y evita compartirla por medios
+                                de comunicación inseguros.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Funcionalidades del cliente -->
+
+                <div class="information-card">
+
+                    <h3 class="information-title">
+
+                        <i class="bi bi-grid text-primary me-2"></i>
+
+                        Funcionalidades del cliente
+
+                    </h3>
+
+                    <div class="information-item">
+
+                        <i class="bi bi-person-circle"></i>
+
+                        <div>
+
+                            <strong>
+
+                                Perfil personal
+
+                            </strong>
+
+                            <p>
+
+                                Consultar y actualizar
+                                su información personal.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="information-item">
+
+                        <i class="bi bi-credit-card"></i>
+
+                        <div>
+
+                            <strong>
+
+                                Membresías
+
+                            </strong>
+
+                            <p>
+
+                                Consultar los planes asignados
+                                y su período de vigencia.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="information-item">
+
+                        <i class="bi bi-clipboard2-pulse"></i>
+
+                        <div>
+
+                            <strong>
+
+                                Rutinas de entrenamiento
+
+                            </strong>
+
+                            <p>
+
+                                Consultar los programas
+                                asignados por los entrenadores.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="information-item">
+
+                        <i class="bi bi-calendar-check"></i>
+
+                        <div>
+
+                            <strong>
+
+                                Reservas de clases
+
+                            </strong>
+
+                            <p>
+
+                                Solicitar reservas y consultar
+                                el historial de actividades.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ======================================
+             PIE DE PAGINA
+        ======================================= -->
+
+        <footer class="page-footer">
+
+            Fidness Web © 2026 |
+            Sistema integral de gestión de gimnasios |
+            Panel administrativo
+
+        </footer>
+
+    </main>
+
+    <!-- Bootstrap JavaScript -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- ==========================================
+         FUNCIONALIDADES DEL FORMULARIO
+    =========================================== -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const formulario =
+                    document.getElementById("clienteForm");
+
+            const nombre =
+                    document.getElementById("nombre");
+
+            const apellidos =
+                    document.getElementById("apellidos");
+
+            const correo =
+                    document.getElementById("correo");
+
+            const telefono =
+                    document.getElementById("telefono");
+
+            const fechaNacimiento =
+                    document.getElementById("fechaNacimiento");
+
+            const contrasena =
+                    document.getElementById("contrasena");
+
+            const mostrarContrasena =
+                    document.getElementById("mostrarContrasena");
+
+            const iconoContrasena =
+                    document.getElementById("iconoContrasena");
+
+            const requisitoLongitud =
+                    document.getElementById("requisitoLongitud");
+
+            const iconoRequisito =
+                    document.getElementById("iconoRequisito");
+
+            /* ======================================
+               MOSTRAR U OCULTAR CONTRASENA
+            ======================================= */
+
+            if (contrasena && mostrarContrasena) {
+
+                mostrarContrasena.addEventListener(
+                        "click",
+                        function () {
+
+                            const mostrar =
+                                    contrasena.type === "password";
+
+                            contrasena.type =
+                                    mostrar ? "text" : "password";
+
+                            iconoContrasena.className =
+                                    mostrar
+                                    ? "bi bi-eye-slash"
+                                    : "bi bi-eye";
+
+                            mostrarContrasena.setAttribute(
+                                    "aria-label",
+                                    mostrar
+                                    ? "Ocultar contraseña"
+                                    : "Mostrar contraseña"
+                            );
+
+                            mostrarContrasena.setAttribute(
+                                    "aria-pressed",
+                                    String(mostrar)
+                            );
+
+                        }
+                );
+
+                /* ======================================
+                   VALIDACION DE LONGITUD
+                ======================================= */
+
+                function actualizarRequisitos() {
+
+                    const longitudValida =
+                            contrasena.value.length >= 8;
+
+                    requisitoLongitud.classList.toggle(
+                            "valid",
+                            longitudValida
+                    );
+
+                    iconoRequisito.className =
+                            longitudValida
+                            ? "bi bi-check-circle-fill me-1"
+                            : "bi bi-circle me-1";
+
+                    contrasena.setCustomValidity("");
+
+                }
+
+                contrasena.addEventListener(
+                        "input",
+                        actualizarRequisitos
+                );
+
+                actualizarRequisitos();
+
+            }
+
+            /* ======================================
+               LIMPIAR VALIDACIONES PERSONALIZADAS
+            ======================================= */
+
+            [nombre, apellidos, correo, fechaNacimiento]
+                    .forEach(function (campo) {
+
+                        campo.addEventListener(
+                                "input",
+                                function () {
+
+                                    campo.setCustomValidity("");
+
+                                }
+                        );
+
+                    });
+
+            /* ======================================
+               VALIDACION ANTES DE GUARDAR
+            ======================================= */
+
+            formulario.addEventListener("submit", function (event) {
+
+                nombre.value = nombre.value.trim();
+
+                apellidos.value = apellidos.value.trim();
+
+                correo.value = correo.value.trim();
+
+                telefono.value = telefono.value.trim();
+
+                if (nombre.value === "") {
+
+                    event.preventDefault();
+
+                    nombre.setCustomValidity(
+                            "Debes ingresar el nombre del cliente."
+                    );
+
+                    nombre.reportValidity();
+
+                    return;
+
+                }
+
+                if (apellidos.value === "") {
+
+                    event.preventDefault();
+
+                    apellidos.setCustomValidity(
+                            "Debes ingresar los apellidos del cliente."
+                    );
+
+                    apellidos.reportValidity();
+
+                    return;
+
+                }
+
+                if (correo.value === "") {
+
+                    event.preventDefault();
+
+                    correo.setCustomValidity(
+                            "Debes ingresar un correo electrónico."
+                    );
+
+                    correo.reportValidity();
+
+                    return;
+
+                }
+
+                /* Validar fecha de nacimiento */
+
+                if (fechaNacimiento.value !== ""
+                        && fechaNacimiento.max !== ""
+                        && fechaNacimiento.value > fechaNacimiento.max) {
+
+                    event.preventDefault();
+
+                    fechaNacimiento.setCustomValidity(
+                            "La fecha de nacimiento no puede ser futura."
+                    );
+
+                    fechaNacimiento.reportValidity();
+
+                    return;
+
+                }
+
+                /* Validar longitud de la contrasena */
+
+                if (contrasena) {
+
+                    if (contrasena.value.length < 8) {
+
+                        event.preventDefault();
+
+                        contrasena.setCustomValidity(
+                                "La contraseña debe tener al menos 8 caracteres."
+                        );
+
+                        contrasena.reportValidity();
+
+                        return;
+
+                    }
+
+                    /*
+                     * BCrypt admite hasta 72 bytes.
+                     * Se comprueba también el tamaño UTF-8.
+                     */
+
+                    const bytes =
+                            new TextEncoder()
+                            .encode(contrasena.value)
+                            .length;
+
+                    if (bytes > 72) {
+
+                        event.preventDefault();
+
+                        contrasena.setCustomValidity(
+                                "La contraseña no puede superar los 72 bytes."
+                        );
+
+                        contrasena.reportValidity();
+
+                        return;
+
+                    }
+
+                }
+
+                /* Confirmacion */
+
+                const mensaje = contrasena
+                        ? "¿Deseas registrar este nuevo cliente?"
+                        : "¿Deseas guardar los cambios del cliente?";
+
+                if (!window.confirm(mensaje)) {
+
+                    event.preventDefault();
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

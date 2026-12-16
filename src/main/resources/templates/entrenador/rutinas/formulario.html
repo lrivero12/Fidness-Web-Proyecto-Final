@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${titulo + ' | Fidness Web'}">
+        Rutina | Fidness Web
+    </title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        /* =====================================
+           1. ESTILOS GENERALES
+        ===================================== */
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            font-family: Arial, sans-serif;
+            color: #14213d;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #14213d;
+        }
+
+        .subtitle {
+            color: #64748b;
+        }
+
+        /* =====================================
+           2. TARJETAS DE CONTENIDO
+        ===================================== */
+
+        .content-card {
+            background: white;
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            margin-bottom: 24px;
+        }
+
+        /* =====================================
+           3. FORMULARIO
+        ===================================== */
+
+        .form-label {
+            font-weight: 600;
+            color: #14213d;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 8px;
+            padding: 11px 12px;
+            border-color: #dbe2ea;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+
+        .form-text {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .required {
+            color: #dc2626;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* =====================================
+           4. BOTONES
+        ===================================== */
+
+        .btn {
+            border-radius: 8px;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            border-color: #1d4ed8;
+        }
+
+        /* =====================================
+           5. RESUMEN DEL PROGRAMA
+        ===================================== */
+
+        .summary-box {
+            background: linear-gradient(
+                135deg,
+                #1e40af,
+                #2563eb
+            );
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(37,99,235,0.15);
+        }
+
+        .summary-label {
+            color: #dbeafe;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .summary-value {
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .summary-box small {
+            color: #dbeafe;
+            font-size: 12px;
+        }
+
+        /* =====================================
+           6. INSTRUCCIONES DE CONFIGURACIÓN
+        ===================================== */
+
+        .instruction {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            border-radius: 50%;
+            background: #eff6ff;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .instruction strong {
+            color: #14213d;
+        }
+
+        /* =====================================
+           7. MENSAJES DEL SISTEMA
+        ===================================== */
+
+        .alert {
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .history-info {
+            background: #eff6ff;
+            color: #1e40af;
+            border: 1px solid #dbeafe;
+            border-left: 4px solid #2563eb;
+            border-radius: 10px;
+            padding: 16px;
+            font-size: 14px;
+        }
+
+        /* =====================================
+           8. PIE DE PÁGINA
+        ===================================== */
+
+        .footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 30px;
+            padding: 15px 0;
+        }
+
+        /* =====================================
+           9. DISEÑO RESPONSIVO
+        ===================================== */
+
+        @media (max-width: 768px) {
+
+            .page-title {
+                font-size: 26px;
+            }
+
+            .content-card {
+                padding: 20px;
+            }
+
+            .summary-box {
+                padding: 20px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .content-card {
+                padding: 15px;
+            }
+
+            .summary-box {
+                padding: 18px;
+            }
+
+            .summary-value {
+                font-size: 24px;
+            }
+
+            .form-control,
+            .form-select {
+                font-size: 14px;
+            }
+
+        }
+
+    </style>
+
+    <!-- ========================================= -->
+    <!-- ESTILOS DEL MENÚ LATERAL REUTILIZABLE -->
+    <!-- ========================================= -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/entrenador-sidebar.css}">
+
+</head>
+
+<body>
+
+    <!-- ========================================= -->
+    <!-- MENÚ LATERAL REUTILIZABLE DEL ENTRENADOR -->
+    <!-- ========================================= -->
+
+    <aside th:replace="~{fragments/entrenador-sidebar :: menu('rutinas')}">
+    </aside>
+
+    <!-- ========================================= -->
+    <!-- CONTENIDO PRINCIPAL -->
+    <!-- ========================================= -->
+
+    <main class="main-content">
+
+        <!-- ===================================== -->
+        <!-- ENCABEZADO -->
+        <!-- ===================================== -->
+
+        <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-3 mb-4">
+
+            <div>
+
+                <h1 class="page-title"
+                    th:text="${titulo}">
+
+                    Nueva rutina
+
+                </h1>
+
+                <p class="subtitle mb-0"
+                   th:text="${editando
+                       ? 'Actualiza la configuración del programa de entrenamiento.'
+                       : 'Configura un nuevo programa de entrenamiento para tus clientes.'}">
+                </p>
+
+            </div>
+
+            <a th:href="@{/entrenador/rutinas}"
+               class="btn btn-outline-secondary">
+
+                <i class="bi bi-arrow-left"></i>
+
+                Volver a rutinas
+
+            </a>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- MENSAJES DEL SISTEMA -->
+        <!-- ===================================== -->
+
+        <div th:if="${error != null}"
+             class="alert alert-danger alert-dismissible fade show"
+             role="alert">
+
+            <i class="bi bi-exclamation-triangle me-2"></i>
+
+            <span th:text="${error}"></span>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- DISTRIBUCIÓN DEL CONTENIDO -->
+        <!-- ===================================== -->
+
+        <div class="row g-4">
+
+            <!-- ================================= -->
+            <!-- FORMULARIO PRINCIPAL -->
+            <!-- ================================= -->
+
+            <div class="col-xl-8">
+
+                <section class="content-card">
+
+                    <h5 class="fw-bold mb-4">
+
+                        <i class="bi bi-clipboard-data text-primary"></i>
+
+                        Información de la rutina
+
+                    </h5>
+
+                    <form th:action="@{/entrenador/rutinas/guardar}"
+                          th:object="${rutina}"
+                          method="post">
+
+                        <!-- IDENTIFICADOR -->
+
+                        <input type="hidden"
+                               th:field="*{idRutina}">
+
+                        <!-- ===================== -->
+                        <!-- NOMBRE DE LA RUTINA -->
+                        <!-- ===================== -->
+
+                        <div class="mb-4">
+
+                            <label for="nombre"
+                                   class="form-label">
+
+                                Nombre de la rutina
+
+                                <span class="required">*</span>
+
+                            </label>
+
+                            <input type="text"
+                                   id="nombre"
+                                   th:field="*{nombre}"
+                                   class="form-control"
+                                   maxlength="100"
+                                   required
+                                   placeholder="Ejemplo: Hipertrofia Upper / Lower">
+
+                            <div class="form-text">
+
+                                Utiliza un nombre descriptivo
+                                para identificar el programa.
+
+                            </div>
+
+                        </div>
+
+                        <!-- ===================== -->
+                        <!-- DESCRIPCIÓN -->
+                        <!-- ===================== -->
+
+                        <div class="mb-4">
+
+                            <label for="descripcion"
+                                   class="form-label">
+
+                                Descripción
+
+                            </label>
+
+                            <textarea id="descripcion"
+                                      th:field="*{descripcion}"
+                                      class="form-control"
+                                      rows="5"
+                                      placeholder="Describe las características generales de la rutina...">
+                            </textarea>
+
+                            <div class="form-text">
+
+                                Incluye el enfoque del entrenamiento
+                                y las recomendaciones generales.
+
+                            </div>
+
+                        </div>
+
+                        <!-- ===================== -->
+                        <!-- CONFIGURACIÓN GENERAL -->
+                        <!-- ===================== -->
+
+                        <div class="row g-4 mb-4">
+
+                            <!-- ================= -->
+                            <!-- OBJETIVO -->
+                            <!-- ================= -->
+
+                            <div class="col-md-6">
+
+                                <label for="objetivo"
+                                       class="form-label">
+
+                                    Objetivo
+
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <select id="objetivo"
+                                        th:field="*{objetivo}"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">
+
+                                        Selecciona un objetivo
+
+                                    </option>
+
+                                    <option th:each="opcion : ${objetivos}"
+                                            th:value="${opcion}"
+                                            th:text="${opcion}">
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- ================= -->
+                            <!-- NIVEL -->
+                            <!-- ================= -->
+
+                            <div class="col-md-6">
+
+                                <label for="nivel"
+                                       class="form-label">
+
+                                    Nivel
+
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <select id="nivel"
+                                        th:field="*{nivel}"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">
+
+                                        Selecciona un nivel
+
+                                    </option>
+
+                                    <option th:each="opcion : ${niveles}"
+                                            th:value="${opcion}"
+                                            th:text="${opcion}">
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- ================= -->
+                            <!-- DÍAS POR SEMANA -->
+                            <!-- ================= -->
+
+                            <div class="col-md-6">
+
+                                <label for="diasSemana"
+                                       class="form-label">
+
+                                    Días por semana
+
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <input type="number"
+                                       id="diasSemana"
+                                       th:field="*{diasSemana}"
+                                       class="form-control"
+                                       min="1"
+                                       max="7"
+                                       step="1"
+                                       required>
+
+                                <div class="form-text">
+
+                                    Entre 1 y 7 días de entrenamiento.
+
+                                </div>
+
+                            </div>
+
+                            <!-- ================= -->
+                            <!-- DURACIÓN -->
+                            <!-- ================= -->
+
+                            <div class="col-md-6">
+
+                                <label for="duracionSemanas"
+                                       class="form-label">
+
+                                    Duración en semanas
+
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <input type="number"
+                                       id="duracionSemanas"
+                                       th:field="*{duracionSemanas}"
+                                       class="form-control"
+                                       min="1"
+                                       max="52"
+                                       step="1"
+                                       required>
+
+                                <div class="form-text">
+
+                                    Entre 1 y 52 semanas.
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ===================== -->
+                        <!-- INFORMACIÓN DEL ESTADO -->
+                        <!-- ===================== -->
+
+                        <div th:unless="${editando}"
+                             class="alert alert-light border">
+
+                            <i class="bi bi-info-circle text-primary"></i>
+
+                            Las rutinas nuevas se registran como activas.
+                            Podrás cambiar su estado desde el listado.
+
+                        </div>
+
+                        <div th:if="${editando}"
+                             class="alert alert-light border">
+
+                            <i class="bi bi-info-circle text-primary"></i>
+
+                            Estás modificando una rutina existente.
+                            Su estado puede administrarse desde el listado.
+
+                        </div>
+
+                        <p class="small text-muted mb-0">
+
+                            <span class="required">*</span>
+
+                            Campos obligatorios.
+
+                        </p>
+
+                        <hr class="my-4">
+
+                        <!-- ===================== -->
+                        <!-- BOTONES DEL FORMULARIO -->
+                        <!-- ===================== -->
+
+                        <div class="d-flex justify-content-end
+                                    flex-wrap gap-2">
+
+                            <a th:href="@{/entrenador/rutinas}"
+                               class="btn btn-outline-secondary">
+
+                                <i class="bi bi-x-circle"></i>
+
+                                Cancelar
+
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+
+                                <i class="bi bi-floppy"></i>
+
+                                <span th:text="${editando
+                                    ? 'Guardar cambios'
+                                    : 'Crear rutina'}">
+
+                                    Crear rutina
+
+                                </span>
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+            <!-- ================================= -->
+            <!-- PANEL DERECHO -->
+            <!-- ================================= -->
+
+            <div class="col-xl-4">
+
+                <!-- ============================= -->
+                <!-- RESUMEN DINÁMICO DEL PROGRAMA -->
+                <!-- ============================= -->
+
+                <div class="summary-box mb-4">
+
+                    <h5 class="fw-bold mb-4">
+
+                        <i class="bi bi-calendar-range"></i>
+
+                        Resumen del programa
+
+                    </h5>
+
+                    <div class="row g-4"
+                         aria-live="polite">
+
+                        <!-- DÍAS POR SEMANA -->
+
+                        <div class="col-6">
+
+                            <div class="summary-label">
+
+                                Días por semana
+
+                            </div>
+
+                            <div class="summary-value"
+                                 id="resumenDias">
+
+                                —
+
+                            </div>
+
+                        </div>
+
+                        <!-- SEMANAS -->
+
+                        <div class="col-6">
+
+                            <div class="summary-label">
+
+                                Semanas
+
+                            </div>
+
+                            <div class="summary-value"
+                                 id="resumenSemanas">
+
+                                —
+
+                            </div>
+
+                        </div>
+
+                        <!-- DURACIÓN TOTAL -->
+
+                        <div class="col-6">
+
+                            <div class="summary-label">
+
+                                Duración total
+
+                            </div>
+
+                            <div class="summary-value"
+                                 id="resumenDuracion">
+
+                                —
+
+                            </div>
+
+                            <small>
+
+                                Días calendario
+
+                            </small>
+
+                        </div>
+
+                        <!-- SESIONES PREVISTAS -->
+
+                        <div class="col-6">
+
+                            <div class="summary-label">
+
+                                Sesiones previstas
+
+                            </div>
+
+                            <div class="summary-value"
+                                 id="resumenSesiones">
+
+                                —
+
+                            </div>
+
+                            <small>
+
+                                Entrenamientos
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ============================= -->
+                <!-- INSTRUCCIONES -->
+                <!-- ============================= -->
+
+                <section class="content-card">
+
+                    <h5 class="fw-bold mb-4">
+
+                        <i class="bi bi-info-circle text-primary"></i>
+
+                        Proceso de configuración
+
+                    </h5>
+
+                    <!-- PASO 1 -->
+
+                    <div class="instruction">
+
+                        <div class="step-number">
+
+                            1
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+
+                                Información general
+
+                            </strong>
+
+                            <p class="small text-muted mb-0">
+
+                                Define el objetivo, nivel,
+                                frecuencia y duración.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- PASO 2 -->
+
+                    <div class="instruction">
+
+                        <div class="step-number">
+
+                            2
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+
+                                Agregar ejercicios
+
+                            </strong>
+
+                            <p class="small text-muted mb-0">
+
+                                Selecciona los ejercicios para
+                                cada día de entrenamiento.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- PASO 3 -->
+
+                    <div class="instruction">
+
+                        <div class="step-number">
+
+                            3
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+
+                                Configurar entrenamiento
+
+                            </strong>
+
+                            <p class="small text-muted mb-0">
+
+                                Define series, repeticiones,
+                                descansos y observaciones.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- PASO 4 -->
+
+                    <div class="instruction mb-0">
+
+                        <div class="step-number">
+
+                            4
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+
+                                Asignar al cliente
+
+                            </strong>
+
+                            <p class="small text-muted mb-0">
+
+                                Cuando la rutina esté completa,
+                                podrás asignarla a un cliente.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- ============================= -->
+                <!-- PROTECCIÓN DEL HISTORIAL -->
+                <!-- ============================= -->
+
+                <div class="history-info">
+
+                    <div class="d-flex align-items-start gap-2">
+
+                        <i class="bi bi-shield-lock fs-5"></i>
+
+                        <div>
+
+                            <strong>
+
+                                Protección del historial
+
+                            </strong>
+
+                            <p class="mb-0 mt-2">
+
+                                Una vez asignada, la configuración
+                                de la rutina estará protegida para
+                                conservar el historial de entrenamiento.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- PIE DE PÁGINA -->
+        <!-- ===================================== -->
+
+        <footer class="footer">
+
+            © 2026 Fidness Web |
+            Sistema de gestión integral de gimnasio
+
+        </footer>
+
+    </main>
+
+    <!-- ========================================= -->
+    <!-- BOOTSTRAP JAVASCRIPT -->
+    <!-- ========================================= -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- ========================================= -->
+    <!-- RESUMEN DINÁMICO DEL PROGRAMA -->
+    <!-- ========================================= -->
+
+    <script>
+
+        const diasInput =
+                document.getElementById("diasSemana");
+
+        const semanasInput =
+                document.getElementById("duracionSemanas");
+
+        function actualizarResumen() {
+
+            const dias = Number(diasInput.value);
+
+            const semanas = Number(semanasInput.value);
+
+            const valido =
+                    Number.isInteger(dias)
+                    && Number.isInteger(semanas)
+                    && dias >= 1
+                    && dias <= 7
+                    && semanas >= 1
+                    && semanas <= 52;
+
+            document.getElementById("resumenDias")
+                    .textContent = valido ? dias : "—";
+
+            document.getElementById("resumenSemanas")
+                    .textContent = valido ? semanas : "—";
+
+            document.getElementById("resumenDuracion")
+                    .textContent = valido ? semanas * 7 : "—";
+
+            document.getElementById("resumenSesiones")
+                    .textContent = valido ? dias * semanas : "—";
+
+        }
+
+        diasInput.addEventListener(
+                "input",
+                actualizarResumen
+        );
+
+        semanasInput.addEventListener(
+                "input",
+                actualizarResumen
+        );
+
+        actualizarResumen();
+
+    </script>
+
+</body>
+
+</html>
