@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Panel del cliente | Fidness Web</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --background: #f1f5f9;
+            --text: #14213d;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            background-color: var(--background);
+            font-family: Arial, sans-serif;
+            color: var(--text);
+            margin: 0;
+        }
+
+        /* ==========================================
+           1. TITULOS
+           ========================================== */
+
+        .page-title {
+            color: var(--text);
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .feature-title {
+            color: var(--text);
+            font-weight: bold;
+        }
+
+        /* ==========================================
+           2. TARJETAS GENERALES
+           ========================================== */
+
+        .welcome-card,
+        .content-card,
+        .stat-card,
+        .next-class-card,
+        .membership-card,
+        .routine-card {
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .welcome-card {
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        .content-card {
+            padding: 25px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .content-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,.08);
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .feature-action {
+            margin-top: auto;
+            padding-top: 15px;
+        }
+
+        /* ==========================================
+           3. INDICADORES DE RESERVAS
+           ========================================== */
+
+        .stat-card {
+            padding: 24px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 30px;
+            font-weight: bold;
+            color: var(--text);
+            margin-bottom: 0;
+        }
+
+        .stat-icon {
+            font-size: 30px;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        /* ==========================================
+           4. MEMBRESIA VIGENTE
+           ========================================== */
+
+        .membership-card {
+            padding: 25px;
+            margin-top: 25px;
+            margin-bottom: 25px;
+        }
+
+        .membership-banner {
+            background: linear-gradient(
+                120deg,
+                #1e40af,
+                #2563eb
+            );
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .membership-label {
+            color: #dbeafe;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .membership-value {
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 0;
+        }
+
+        .membership-name {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .membership-description {
+            color: #eff6ff;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .membership-days {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        /* ==========================================
+           5. RUTINA VIGENTE
+           ========================================== */
+
+        .routine-card {
+            padding: 25px;
+            margin-top: 25px;
+            margin-bottom: 25px;
+        }
+
+        .routine-banner {
+            background: linear-gradient(
+                135deg,
+                #162846,
+                #1e40af
+            );
+            color: white;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .routine-name {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .routine-description {
+            color: #eff6ff;
+            font-size: 14px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .routine-label {
+            color: #dbeafe;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .routine-value {
+            font-size: 17px;
+            font-weight: 700;
+            color: white;
+            overflow-wrap: anywhere;
+        }
+
+        .routine-days {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .routine-detail {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            height: 100%;
+        }
+
+        .routine-detail-label {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .routine-detail-value {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        /* ==========================================
+           6. PROGRESO TEMPORAL
+           ========================================== */
+
+        .progress {
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+
+        .progress-bar {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .progress-number {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .info-box {
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            padding: 15px;
+            color: #1e40af;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* ==========================================
+           7. ESTADOS VACIOS
+           ========================================== */
+
+        .membership-empty,
+        .routine-empty {
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        .empty-state-icon {
+            display: block;
+            font-size: 42px;
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+
+        /* ==========================================
+           8. PROXIMA CLASE
+           ========================================== */
+
+        .next-class-card {
+            padding: 25px;
+            margin-top: 25px;
+            margin-bottom: 30px;
+        }
+
+        .class-detail {
+            color: #475569;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .class-detail i {
+            color: var(--primary);
+            margin-right: 7px;
+        }
+
+        /* ==========================================
+           9. BOTONES
+           ========================================== */
+
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+
+        /* ==========================================
+           10. PIE DE PAGINA
+           ========================================== */
+
+        .footer-text {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+            padding: 30px 0 10px;
+        }
+
+        /* ==========================================
+           11. DISEÑO RESPONSIVO
+           ========================================== */
+
+        @media (max-width: 768px) {
+
+            .page-title {
+                font-size: 26px;
+            }
+
+            .welcome-card,
+            .content-card,
+            .stat-card,
+            .next-class-card,
+            .membership-card,
+            .routine-card {
+                padding: 20px;
+            }
+
+            .membership-banner,
+            .routine-banner {
+                padding: 20px;
+            }
+
+            .membership-name,
+            .routine-name {
+                font-size: 22px;
+            }
+
+            .stat-value {
+                font-size: 25px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .routine-detail-value {
+                font-size: 16px;
+            }
+
+            .routine-value,
+            .membership-value {
+                font-size: 15px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .content-card {
+                transition: none;
+            }
+
+            .content-card:hover {
+                transform: none;
+            }
+
+        }
+
+    </style>
+
+    <!-- MENU LATERAL COMPARTIDO -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/cliente-sidebar.css}">
+
+</head>
+
+<body>
+
+<!-- ==========================================
+     1. MENU LATERAL REUTILIZABLE
+     ========================================== -->
+
+<aside th:replace="~{fragments/cliente-sidebar :: menu('dashboard')}">
+</aside>
+
+<main class="main-content">
+
+    <!-- ==========================================
+         2. ENCABEZADO
+         ========================================== -->
+
+    <div class="mb-4">
+
+        <h1 class="page-title">
+            Panel del cliente
+        </h1>
+
+        <p class="text-muted">
+            Bienvenido a tu espacio de entrenamiento.
+        </p>
+
+    </div>
+
+    <!-- ==========================================
+         3. BIENVENIDA PERSONALIZADA
+         ========================================== -->
+
+    <div class="welcome-card">
+
+        <h4 class="feature-title">
+
+            <i class="bi bi-person-check text-primary"></i>
+
+            ¡Bienvenido,
+
+            <span th:text="${cliente.usuario.nombre}">
+                Cliente
+            </span>!
+
+        </h4>
+
+        <p class="text-muted mt-3 mb-3">
+
+            Has iniciado sesión correctamente
+            como cliente de Fidness Web.
+
+        </p>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+
+                <p class="text-muted small mb-1">
+                    Nombre completo
+                </p>
+
+                <strong th:text="${nombreCompleto}">
+                    Nombre del cliente
+                </strong>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <p class="text-muted small mb-1">
+                    Correo electrónico
+                </p>
+
+                <strong th:text="${correo}">
+                    cliente@fidness.com
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ==========================================
+         4. ESTADISTICAS DE RESERVAS
+         ========================================== -->
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <div>
+
+                    <p class="stat-label">
+                        Total de reservas
+                    </p>
+
+                    <h3 class="stat-value"
+                        th:text="${totalReservas}">
+                        0
+                    </h3>
+
+                </div>
+
+                <i class="bi bi-calendar2-check stat-icon"></i>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <div>
+
+                    <p class="stat-label">
+                        Reservas pendientes
+                    </p>
+
+                    <h3 class="stat-value"
+                        th:text="${reservasPendientes}">
+                        0
+                    </h3>
+
+                </div>
+
+                <i class="bi bi-hourglass-split stat-icon"></i>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <div>
+
+                    <p class="stat-label">
+                        Reservas confirmadas
+                    </p>
+
+                    <h3 class="stat-value"
+                        th:text="${reservasConfirmadas}">
+                        0
+                    </h3>
+
+                </div>
+
+                <i class="bi bi-check-circle stat-icon"></i>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ==========================================
+         5. RESUMEN DE MEMBRESIA
+         ========================================== -->
+
+    <div class="membership-card">
+
+        <h5 class="feature-title mb-4">
+
+            <i class="bi bi-credit-card text-primary"></i>
+
+            Mi membresía vigente
+
+        </h5>
+
+        <!-- CLIENTE CON MEMBRESIA VIGENTE -->
+
+        <div th:if="${tieneMembresia}">
+
+            <!-- ALERTA DE VENCIMIENTO -->
+
+            <div th:if="${membresiaProximaAVencer}"
+                 class="alert alert-warning"
+                 role="alert">
+
+                <i class="bi bi-exclamation-triangle"></i>
+
+                <strong>
+                    Tu membresía está próxima a vencer.
+                </strong>
+
+                Contacta con la administración del gimnasio
+                si necesitas gestionar su renovación.
+
+            </div>
+
+            <div class="membership-banner">
+
+                <div class="d-flex justify-content-between
+                            align-items-start flex-wrap gap-3">
+
+                    <div>
+
+                        <span th:unless="${membresiaProximaAVencer}"
+                              class="badge bg-success mb-3">
+
+                            <i class="bi bi-check-circle"></i>
+                            Activa
+
+                        </span>
+
+                        <span th:if="${membresiaProximaAVencer}"
+                              class="badge bg-warning text-dark mb-3">
+
+                            <i class="bi bi-exclamation-triangle"></i>
+                            Próxima a vencer
+
+                        </span>
+
+                        <h3 class="membership-name"
+                            th:text="${membresiaVigente.membresia.nombre}">
+
+                            Nombre de la membresía
+
+                        </h3>
+
+                        <p class="membership-description mb-0"
+                           th:text="${membresiaVigente.membresia.descripcion}">
+
+                            Descripción del plan.
+
+                        </p>
+
+                    </div>
+
+                    <div class="text-md-end">
+
+                        <p class="membership-label">
+                            Días hasta el vencimiento
+                        </p>
+
+                        <div class="membership-days">
+
+                            <span th:text="${diasRestantesMembresia}">
+                                0
+                            </span>
+
+                            días
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <hr class="border-light opacity-50 my-4">
+
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+
+                        <p class="membership-label">
+                            Fecha de inicio
+                        </p>
+
+                        <p class="membership-value"
+                           th:text="${#temporals.format(
+                               membresiaVigente.fechaInicio,
+                               'dd/MM/yyyy')}">
+                        </p>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <p class="membership-label">
+                            Fecha de vencimiento
+                        </p>
+
+                        <p class="membership-value"
+                           th:text="${#temporals.format(
+                               membresiaVigente.fechaVencimiento,
+                               'dd/MM/yyyy')}">
+                        </p>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <p class="membership-label">
+                            Precio actual del plan
+                        </p>
+
+                        <p class="membership-value">
+
+                            ₡<span th:text="${#numbers.formatDecimal(
+                                membresiaVigente.membresia.precio,
+                                1, 'POINT', 2, 'COMMA')}">
+                            </span>
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="d-flex justify-content-end mt-3">
+
+                <a th:href="@{/cliente/membresia}"
+                   class="btn btn-primary">
+
+                    <i class="bi bi-credit-card"></i>
+                    Consultar mi membresía
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- CLIENTE SIN MEMBRESIA VIGENTE -->
+
+        <div th:unless="${tieneMembresia}"
+             class="membership-empty">
+
+            <i class="bi bi-credit-card empty-state-icon"></i>
+
+            <h5 class="feature-title">
+                No tienes una membresía vigente
+            </h5>
+
+            <p class="text-muted">
+
+                Contacta con la administración del gimnasio
+                para adquirir o renovar tu membresía.
+
+            </p>
+
+            <a th:href="@{/cliente/membresia}"
+               class="btn btn-outline-primary mt-2">
+
+                <i class="bi bi-clock-history"></i>
+                Consultar mis membresías
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- ==========================================
+         6. RESUMEN DE RUTINA DE ENTRENAMIENTO
+         ========================================== -->
+
+    <div class="routine-card">
+
+        <h5 class="feature-title mb-4">
+
+            <i class="bi bi-clipboard-data text-primary"></i>
+
+            Mi rutina de entrenamiento
+
+        </h5>
+
+        <!-- RESUMEN TODAVIA NO INTEGRADO AL CONTROLADOR -->
+
+        <div th:if="${tieneRutina == null}"
+             class="routine-empty">
+
+            <i class="bi bi-clipboard-data empty-state-icon"></i>
+
+            <h5 class="feature-title">
+                Consulta tu programa de entrenamiento
+            </h5>
+
+            <p class="text-muted">
+
+                Accede a tus rutinas, ejercicios,
+                indicaciones del entrenador e historial.
+
+            </p>
+
+            <a th:href="@{/cliente/rutina}"
+               class="btn btn-primary">
+
+                <i class="bi bi-clipboard-check"></i>
+                Consultar mi rutina
+
+            </a>
+
+        </div>
+
+        <!-- CLIENTE CON RUTINA VIGENTE -->
+
+        <div th:if="${tieneRutina == true
+                      and rutinaVigente != null}"
+             th:with="rutina=${rutinaVigente.rutina}">
+
+            <!-- ALERTA DE FINALIZACION -->
+
+            <div th:if="${rutinaVigente.diasRestantes <= 7}"
+                 class="alert alert-warning"
+                 role="alert">
+
+                <i class="bi bi-exclamation-triangle"></i>
+
+                <strong>
+                    Tu rutina está próxima a finalizar.
+                </strong>
+
+                Consulta con tu entrenador sobre tu
+                siguiente programa de entrenamiento.
+
+            </div>
+
+            <!-- TARJETA PRINCIPAL -->
+
+            <div class="routine-banner">
+
+                <div class="d-flex justify-content-between
+                            align-items-start flex-wrap gap-3">
+
+                    <div>
+
+                        <span th:if="${rutinaVigente.diasRestantes > 7}"
+                              class="badge bg-success mb-3">
+
+                            <i class="bi bi-check-circle"></i>
+                            Rutina activa
+
+                        </span>
+
+                        <span th:if="${rutinaVigente.diasRestantes <= 7}"
+                              class="badge bg-warning text-dark mb-3">
+
+                            <i class="bi bi-calendar-event"></i>
+                            Próxima a finalizar
+
+                        </span>
+
+                        <h3 class="routine-name"
+                            th:text="${rutina.nombre}">
+
+                            Nombre de la rutina
+
+                        </h3>
+
+                        <p class="routine-description mb-0"
+                           th:text="${rutina.descripcion != null
+                                     and !#strings.isEmpty(rutina.descripcion)
+                                     ? rutina.descripcion
+                                     : 'No se ha registrado una descripción.'}">
+                        </p>
+
+                    </div>
+
+                    <div class="text-md-end">
+
+                        <p class="routine-label">
+                            Días restantes
+                        </p>
+
+                        <div class="routine-days">
+
+                            <span th:text="${rutinaVigente.diasRestantes}">
+                                0
+                            </span>
+
+                            días
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <hr class="border-light opacity-50 my-4">
+
+                <div class="row g-4">
+
+                    <!-- OBJETIVO -->
+
+                    <div class="col-6 col-lg-3">
+
+                        <div class="routine-label">
+
+                            <i class="bi bi-bullseye"></i>
+                            Objetivo
+
+                        </div>
+
+                        <div class="routine-value"
+                             th:text="${rutina.objetivo}">
+                        </div>
+
+                    </div>
+
+                    <!-- NIVEL -->
+
+                    <div class="col-6 col-lg-3">
+
+                        <div class="routine-label">
+
+                            <i class="bi bi-bar-chart"></i>
+                            Nivel
+
+                        </div>
+
+                        <div class="routine-value"
+                             th:text="${rutina.nivel}">
+                        </div>
+
+                    </div>
+
+                    <!-- FRECUENCIA -->
+
+                    <div class="col-6 col-lg-3">
+
+                        <div class="routine-label">
+
+                            <i class="bi bi-calendar-week"></i>
+                            Frecuencia
+
+                        </div>
+
+                        <div class="routine-value"
+                             th:text="${rutina.diasSemana
+                                       + ' días/semana'}">
+                        </div>
+
+                    </div>
+
+                    <!-- DURACION -->
+
+                    <div class="col-6 col-lg-3">
+
+                        <div class="routine-label">
+
+                            <i class="bi bi-clock"></i>
+                            Duración
+
+                        </div>
+
+                        <div class="routine-value"
+                             th:text="${rutina.duracionSemanas
+                                       + ' semanas'}">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <hr class="border-light opacity-50 my-4">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <div class="routine-label">
+
+                            <i class="bi bi-person-badge"></i>
+                            Entrenador responsable
+
+                        </div>
+
+                        <div class="routine-value"
+                             th:text="${rutina.entrenador.usuario.nombre
+                                       + ' '
+                                       + rutina.entrenador.usuario.apellidos}">
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <div class="routine-label">
+                            Fecha de inicio
+                        </div>
+
+                        <div class="routine-value"
+                             th:text="${#temporals.format(
+                                       rutinaVigente.fechaInicio,
+                                       'dd/MM/yyyy')}">
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <div class="routine-label">
+                            Fecha de finalización
+                        </div>
+
+                        <div class="routine-value"
+                             th:text="${#temporals.format(
+                                       rutinaVigente.fechaFin,
+                                       'dd/MM/yyyy')}">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- INDICADORES DE ENTRENAMIENTO -->
+
+            <div class="row g-3 mt-2">
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="routine-detail">
+
+                        <div class="routine-detail-label">
+
+                            <i class="bi bi-list-check text-primary"></i>
+
+                            Ejercicios asignados
+
+                        </div>
+
+                        <div class="routine-detail-value"
+                             th:text="${totalEjerciciosRutina != null
+                                       ? totalEjerciciosRutina
+                                       : '—'}">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="routine-detail">
+
+                        <div class="routine-detail-label">
+
+                            <i class="bi bi-layers text-primary"></i>
+
+                            Series semanales
+
+                        </div>
+
+                        <div class="routine-detail-value"
+                             th:text="${totalSeriesRutina != null
+                                       ? totalSeriesRutina
+                                       : '—'}">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="routine-detail">
+
+                        <div class="routine-detail-label">
+
+                            <i class="bi bi-calendar-week text-primary"></i>
+
+                            Semana actual
+
+                        </div>
+
+                        <div class="routine-detail-value"
+                             th:text="${rutinaVigente.semanaActual
+                                       + ' / '
+                                       + rutina.duracionSemanas}">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="routine-detail">
+
+                        <div class="routine-detail-label">
+
+                            <i class="bi bi-activity text-primary"></i>
+
+                            Sesiones previstas
+
+                        </div>
+
+                        <div class="routine-detail-value"
+                             th:text="${rutina.diasSemana
+                                       * rutina.duracionSemanas}">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PROGRESO TEMPORAL -->
+
+            <div class="mt-4">
+
+                <div class="d-flex justify-content-between
+                            align-items-center mb-2">
+
+                    <h6 class="feature-title mb-0">
+
+                        <i class="bi bi-bar-chart-line text-primary"></i>
+
+                        Progreso temporal del programa
+
+                    </h6>
+
+                    <span class="progress-number"
+                          th:text="${rutinaVigente.porcentajeProgreso
+                                    + '%'}">
+
+                        0%
+
+                    </span>
+
+                </div>
+
+                <div class="progress"
+                     role="progressbar"
+                     aria-label="Progreso temporal del programa"
+                     aria-valuemin="0"
+                     aria-valuemax="100"
+                     th:attr="aria-valuenow=${rutinaVigente.porcentajeProgreso}">
+
+                    <div class="progress-bar"
+                         th:style="|width: ${rutinaVigente.porcentajeProgreso}%;|">
+
+                    </div>
+
+                </div>
+
+                <div class="info-box mt-3">
+
+                    <i class="bi bi-info-circle me-1"></i>
+
+                    El progreso representa el tiempo transcurrido
+                    del programa de entrenamiento, no la cantidad
+                    de sesiones efectivamente completadas.
+
+                </div>
+
+            </div>
+
+            <!-- BOTONES DE CONSULTA -->
+
+            <div class="d-flex justify-content-end
+                        flex-wrap gap-2 mt-4">
+
+                <a th:href="@{/cliente/rutina/detalle/{id}
+                            (id=${rutinaVigente.idClienteRutina})}"
+                   class="btn btn-outline-primary">
+
+                    <i class="bi bi-eye"></i>
+
+                    Ver detalle
+
+                </a>
+
+                <a th:href="@{/cliente/rutina}"
+                   class="btn btn-primary">
+
+                    <i class="bi bi-clipboard-data"></i>
+
+                    Consultar mi rutina
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- CLIENTE SIN RUTINA VIGENTE -->
+
+        <div th:if="${tieneRutina == false}"
+             class="routine-empty">
+
+            <i class="bi bi-clipboard-x empty-state-icon"></i>
+
+            <h5 class="feature-title">
+                No tienes una rutina vigente
+            </h5>
+
+            <p class="text-muted">
+
+                Cuando tu entrenador te asigne un programa
+                de entrenamiento y este entre en vigencia,
+                podrás consultar su información desde aquí.
+
+            </p>
+
+            <a th:href="@{/cliente/rutina}"
+               class="btn btn-outline-primary mt-2">
+
+                <i class="bi bi-clock-history"></i>
+
+                Consultar mis rutinas
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- ==========================================
+         7. PROXIMA CLASE CONFIRMADA
+         ========================================== -->
+
+    <div class="next-class-card">
+
+        <h5 class="feature-title mb-4">
+
+            <i class="bi bi-calendar-event text-primary"></i>
+
+            Mi próxima clase
+
+        </h5>
+
+        <div th:if="${proximaReserva != null}">
+
+            <div class="d-flex justify-content-between
+                        align-items-start flex-wrap gap-2 mb-3">
+
+                <h5 th:text="${proximaReserva.clase.nombre}">
+                    Nombre de la clase
+                </h5>
+
+                <span class="badge bg-success">
+                    Confirmada
+                </span>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <p class="class-detail">
+
+                        <i class="bi bi-calendar3"></i>
+
+                        <strong>Fecha:</strong>
+
+                        <span th:text="${#temporals.format(
+                            proximaReserva.clase.fecha,
+                            'dd/MM/yyyy')}">
+                        </span>
+
+                    </p>
+
+                    <p class="class-detail">
+
+                        <i class="bi bi-clock"></i>
+
+                        <strong>Hora:</strong>
+
+                        <span th:text="${#temporals.format(
+                            proximaReserva.clase.horaInicio,
+                            'HH:mm')}">
+                        </span>
+
+                    </p>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <p class="class-detail">
+
+                        <i class="bi bi-person-badge"></i>
+
+                        <strong>Entrenador:</strong>
+
+                        <span th:text="${
+                            proximaReserva.clase.entrenador.usuario.nombre
+                            + ' ' +
+                            proximaReserva.clase.entrenador.usuario.apellidos
+                        }">
+                        </span>
+
+                    </p>
+
+                    <p class="class-detail">
+
+                        <i class="bi bi-hourglass"></i>
+
+                        <strong>Duración:</strong>
+
+                        <span th:text="${
+                            proximaReserva.clase.duracionMinutos
+                        }">
+                        </span>
+
+                        minutos
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <a th:href="@{/cliente/reservas/mis-reservas}"
+               class="btn btn-outline-primary mt-3">
+
+                <i class="bi bi-clock-history"></i>
+
+                Ver mis reservas
+
+            </a>
+
+        </div>
+
+        <!-- SIN PROXIMAS CLASES -->
+
+        <div th:if="${proximaReserva == null}"
+             class="text-center py-4">
+
+            <i class="bi bi-calendar-x empty-state-icon"></i>
+
+            <h6>
+                No tienes próximas clases confirmadas
+            </h6>
+
+            <p class="text-muted">
+
+                Explora las clases disponibles y solicita
+                tu participación en una actividad.
+
+            </p>
+
+            <a th:href="@{/cliente/reservas/disponibles}"
+               class="btn btn-primary mt-2">
+
+                <i class="bi bi-calendar-plus"></i>
+
+                Reservar una clase
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- ==========================================
+         8. ACCESOS RAPIDOS
+         ========================================== -->
+
+    <div class="mb-4">
+
+        <h5 class="feature-title">
+
+            <i class="bi bi-grid text-primary"></i>
+
+            Accesos rápidos
+
+        </h5>
+
+        <p class="text-muted small mb-0">
+
+            Accede directamente a las funcionalidades
+            disponibles en tu cuenta.
+
+        </p>
+
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2
+                row-cols-xl-3 g-4">
+
+        <!-- MI RUTINA -->
+
+        <div class="col">
+
+            <div class="content-card">
+
+                <i class="bi bi-clipboard-data feature-icon"></i>
+
+                <h5 class="feature-title">
+                    Mi rutina
+                </h5>
+
+                <p class="text-muted">
+
+                    Consulta tu programa de entrenamiento,
+                    los ejercicios asignados, series,
+                    repeticiones e indicaciones de tu entrenador.
+
+                </p>
+
+                <div class="feature-action">
+
+                    <a th:href="@{/cliente/rutina}"
+                       class="btn btn-primary">
+
+                        <i class="bi bi-clipboard-check"></i>
+
+                        Ver mi rutina
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- MI MEMBRESIA -->
+
+        <div class="col">
+
+            <div class="content-card">
+
+                <i class="bi bi-credit-card feature-icon"></i>
+
+                <h5 class="feature-title">
+                    Mi membresía
+                </h5>
+
+                <p class="text-muted">
+
+                    Consulta tu plan contratado, beneficios,
+                    fecha de vencimiento, renovaciones
+                    e historial de membresías.
+
+                </p>
+
+                <div class="feature-action">
+
+                    <a th:href="@{/cliente/membresia}"
+                       class="btn btn-primary">
+
+                        <i class="bi bi-credit-card"></i>
+
+                        Ver mi membresía
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RESERVAR CLASES -->
+
+        <div class="col">
+
+            <div class="content-card">
+
+                <i class="bi bi-calendar-plus feature-icon"></i>
+
+                <h5 class="feature-title">
+                    Reservar clases
+                </h5>
+
+                <p class="text-muted">
+
+                    Consulta las clases disponibles,
+                    revisa sus horarios y solicita
+                    tu participación en las actividades
+                    de entrenamiento.
+
+                </p>
+
+                <div class="feature-action">
+
+                    <a th:href="@{/cliente/reservas/disponibles}"
+                       class="btn btn-primary">
+
+                        <i class="bi bi-calendar-plus"></i>
+
+                        Ver clases disponibles
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- MIS RESERVAS -->
+
+        <div class="col">
+
+            <div class="content-card">
+
+                <i class="bi bi-clock-history feature-icon"></i>
+
+                <h5 class="feature-title">
+                    Mis reservas
+                </h5>
+
+                <p class="text-muted">
+
+                    Consulta tus reservas, revisa el estado
+                    de las solicitudes y administra
+                    tu historial de actividades.
+
+                </p>
+
+                <div class="feature-action">
+
+                    <a th:href="@{/cliente/reservas/mis-reservas}"
+                       class="btn btn-primary">
+
+                        <i class="bi bi-clock-history"></i>
+
+                        Ver mis reservas
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- MI PERFIL -->
+
+        <div class="col">
+
+            <div class="content-card">
+
+                <i class="bi bi-person-gear feature-icon"></i>
+
+                <h5 class="feature-title">
+                    Mi perfil
+                </h5>
+
+                <p class="text-muted">
+
+                    Consulta tu información personal,
+                    actualiza tus datos de contacto
+                    y administra la información de tu cuenta.
+
+                </p>
+
+                <div class="feature-action">
+
+                    <a th:href="@{/cliente/perfil}"
+                       class="btn btn-primary">
+
+                        <i class="bi bi-person-circle"></i>
+
+                        Ver mi perfil
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ==========================================
+         9. PIE DE PAGINA
+         ========================================== -->
+
+    <footer class="footer-text">
+
+        © 2026 Fidness Web |
+        Sistema de gestión integral de gimnasio
+
+    </footer>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+
+</html>

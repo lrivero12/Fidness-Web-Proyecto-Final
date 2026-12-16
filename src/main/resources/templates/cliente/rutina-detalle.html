@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detalle de mi rutina | Fidness Web</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        /* ==========================================
+           1. VARIABLES GENERALES
+           ========================================== */
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --background: #f1f5f9;
+            --text: #14213d;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            font-family: Arial, sans-serif;
+            color: var(--text);
+        }
+
+        /* ==========================================
+           2. CONTENIDO PRINCIPAL
+           ========================================== */
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 15px;
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, .04);
+        }
+
+        /* ==========================================
+           3. RESUMEN PRINCIPAL
+           ========================================== */
+
+        .hero-card {
+            background: linear-gradient(135deg, #162846, #1e40af);
+            color: white;
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .hero-label {
+            color: #dbeafe;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .hero-title {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        .hero-description {
+            color: #eff6ff;
+            font-size: 14px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .hero-value {
+            font-size: 17px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .hero-divider {
+            border-color: rgba(255, 255, 255, .3);
+            margin: 22px 0;
+        }
+
+        /* ==========================================
+           4. INDICADORES ESTADISTICOS
+           ========================================== */
+
+        .stat-card {
+            background: white;
+            border-radius: 14px;
+            padding: 22px;
+            height: 100%;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, .04);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            flex-shrink: 0;
+        }
+
+        .icon-blue {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .icon-green {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .icon-orange {
+            background: #fff7ed;
+            color: #ea580c;
+        }
+
+        .icon-purple {
+            background: #f3e8ff;
+            color: #9333ea;
+        }
+
+        /* ==========================================
+           5. INFORMACION DEL PROGRAMA
+           ========================================== */
+
+        .detail-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            height: 100%;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .detail-value {
+            font-size: 16px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .trainer-avatar {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: #eff6ff;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            flex-shrink: 0;
+        }
+
+        .trainer-name {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        /* ==========================================
+           6. PROGRESO TEMPORAL
+           ========================================== */
+
+        .progress {
+            height: 13px;
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+
+        .progress-bar {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .progress-number {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .info-box {
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-left: 4px solid var(--primary);
+            border-radius: 9px;
+            padding: 18px;
+            color: #1e40af;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .observations-box {
+            background: #f8fafc;
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            padding: 20px;
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        /* ==========================================
+           7. DISTRIBUCION DE EJERCICIOS
+           ========================================== */
+
+        .day-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, .04);
+        }
+
+        .day-header {
+            background: #eff6ff;
+            border-bottom: 1px solid #dbeafe;
+            padding: 20px 24px;
+        }
+
+        .day-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .day-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .day-subtitle {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .day-body {
+            padding: 24px;
+        }
+
+        .day-summary {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .summary-item {
+            background: white;
+            border: 1px solid #dbeafe;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 12px;
+            color: #1e40af;
+        }
+
+        /* ==========================================
+           8. TABLAS DE EJERCICIOS
+           ========================================== */
+
+        .table {
+            margin-bottom: 0;
+            font-size: 14px;
+        }
+
+        .table thead th {
+            background: #f8fafc;
+            color: #334155;
+            font-size: 12px;
+            padding: 15px;
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            padding: 18px 15px;
+            vertical-align: middle;
+            color: var(--text);
+        }
+
+        .table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .order-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 32px;
+            height: 32px;
+            padding: 0 6px;
+            background: #eff6ff;
+            color: var(--primary);
+            font-weight: 700;
+            border-radius: 8px;
+        }
+
+        .exercise-name {
+            font-weight: 700;
+            min-width: 140px;
+        }
+
+        .exercise-observation {
+            color: var(--muted);
+            font-size: 12px;
+            min-width: 200px;
+            overflow-wrap: anywhere;
+        }
+
+        .exercise-details {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 10px;
+            font-size: 13px;
+            line-height: 1.7;
+            color: #475569;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        /* ==========================================
+           9. ESTADOS VACIOS
+           ========================================== */
+
+        .empty-state {
+            text-align: center;
+            padding: 35px 20px;
+            color: var(--muted);
+        }
+
+        .empty-state-icon {
+            font-size: 40px;
+            color: #94a3b8;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        /* ==========================================
+           10. MODALES
+           ========================================== */
+
+        .modal-content {
+            border: none;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: #f8fafc;
+            border-bottom: 1px solid var(--border);
+            padding: 20px;
+        }
+
+        .modal-title {
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .modal-footer {
+            background: #f8fafc;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ==========================================
+           11. BOTONES Y PIE DE PAGINA
+           ========================================== */
+
+        .btn-primary {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+
+        .alert {
+            border-radius: 10px;
+        }
+
+        .footer-text {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+            padding: 15px 0;
+        }
+
+        /* ==========================================
+           12. DISEÑO RESPONSIVO
+           ========================================== */
+
+        @media (max-width: 768px) {
+
+            .page-title {
+                font-size: 26px;
+            }
+
+            .hero-title {
+                font-size: 24px;
+            }
+
+            .hero-card,
+            .content-card,
+            .day-body {
+                padding: 20px;
+            }
+
+            .stat-card {
+                padding: 16px;
+            }
+
+            .stat-value {
+                font-size: 23px;
+            }
+
+            .day-header {
+                padding: 16px;
+            }
+
+            .modal-body {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .hero-card,
+            .content-card,
+            .day-body {
+                padding: 16px;
+            }
+
+            .stat-card {
+                padding: 12px;
+            }
+
+            .stat-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 17px;
+            }
+
+            .stat-label {
+                font-size: 11px;
+            }
+
+            .stat-value {
+                font-size: 20px;
+            }
+
+            .hero-value {
+                font-size: 15px;
+            }
+
+            .detail-box {
+                padding: 12px;
+            }
+
+            .detail-value {
+                font-size: 14px;
+            }
+
+            .trainer-avatar {
+                width: 50px;
+                height: 50px;
+                font-size: 23px;
+            }
+
+            .trainer-name {
+                font-size: 16px;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start !important;
+            }
+
+            .page-header .btn {
+                width: 100%;
+            }
+
+            .day-summary {
+                gap: 8px;
+            }
+
+            .modal-body {
+                padding: 16px;
+            }
+
+            .modal-title {
+                font-size: 17px;
+            }
+        }
+
+    </style>
+
+    <!-- MENU LATERAL COMPARTIDO -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/cliente-sidebar.css}">
+
+</head>
+
+<body>
+
+    <!-- ==========================================
+         1. MENU LATERAL REUTILIZABLE
+         ========================================== -->
+
+    <aside th:replace="~{fragments/cliente-sidebar :: menu('rutina')}">
+    </aside>
+
+    <main class="main-content">
+
+        <!-- ==========================================
+             2. ENCABEZADO
+             ========================================== -->
+
+        <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-3
+                    mb-4 page-header">
+
+            <div>
+
+                <h1 class="page-title">
+                    Detalle de mi rutina
+                </h1>
+
+                <p class="subtitle">
+
+                    Consulta la información completa de tu
+                    programa de entrenamiento y los ejercicios
+                    asignados por tu entrenador.
+
+                </p>
+
+            </div>
+
+            <a th:href="@{/cliente/rutina}"
+               class="btn btn-outline-secondary">
+
+                <i class="bi bi-arrow-left"></i>
+                Volver a mi rutina
+
+            </a>
+
+        </div>
+
+        <!-- ==========================================
+             3. MENSAJES DEL SISTEMA
+             ========================================== -->
+
+        <div th:if="${mensaje != null}"
+             class="alert alert-success alert-dismissible fade show"
+             role="alert">
+
+            <i class="bi bi-check-circle me-2"></i>
+
+            <span th:text="${mensaje}"></span>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+
+        <div th:if="${error != null}"
+             class="alert alert-danger alert-dismissible fade show"
+             role="alert">
+
+            <i class="bi bi-exclamation-triangle me-2"></i>
+
+            <span th:text="${error}"></span>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+
+        <!-- ==========================================
+             4. RESUMEN DEL PROGRAMA
+             ========================================== -->
+
+        <div class="hero-card">
+
+            <div class="d-flex justify-content-between
+                        align-items-start flex-wrap gap-3">
+
+                <div>
+
+                    <div class="hero-label">
+
+                        <i class="bi bi-clipboard-check"></i>
+                        Mi programa de entrenamiento
+
+                    </div>
+
+                    <h2 class="hero-title"
+                        th:text="${rutina.nombre}">
+
+                        Nombre de la rutina
+
+                    </h2>
+
+                </div>
+
+                <!-- Estado de la asignacion -->
+
+                <div th:switch="${asignacion.estadoActual}">
+
+                    <span th:case="'ACTIVA'"
+                          class="badge text-bg-success p-2">
+
+                        <i class="bi bi-check-circle"></i>
+                        Rutina activa
+
+                    </span>
+
+                    <span th:case="'PENDIENTE'"
+                          class="badge text-bg-info p-2">
+
+                        <i class="bi bi-clock"></i>
+                        Pendiente
+
+                    </span>
+
+                    <span th:case="'PROXIMA A FINALIZAR'"
+                          class="badge text-bg-warning p-2">
+
+                        <i class="bi bi-calendar-event"></i>
+                        Próxima a finalizar
+
+                    </span>
+
+                    <span th:case="'FINALIZADA'"
+                          class="badge text-bg-secondary p-2">
+
+                        <i class="bi bi-check2-all"></i>
+                        Finalizada
+
+                    </span>
+
+                    <span th:case="'CANCELADA'"
+                          class="badge text-bg-danger p-2">
+
+                        <i class="bi bi-x-circle"></i>
+                        Cancelada
+
+                    </span>
+
+                    <span th:case="*"
+                          class="badge text-bg-secondary p-2">
+
+                        Sin vigencia
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <p class="hero-description mb-0"
+               th:text="${rutina.descripcion != null
+                         and !#strings.isEmpty(rutina.descripcion)
+                         ? rutina.descripcion
+                         : 'No se ha registrado una descripción.'}">
+            </p>
+
+            <hr class="hero-divider">
+
+            <div class="row g-4">
+
+                <!-- Objetivo -->
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="hero-label">
+
+                        <i class="bi bi-bullseye"></i>
+                        Objetivo
+
+                    </div>
+
+                    <div class="hero-value"
+                         th:text="${rutina.objetivo}">
+                    </div>
+
+                </div>
+
+                <!-- Nivel -->
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="hero-label">
+
+                        <i class="bi bi-bar-chart"></i>
+                        Nivel
+
+                    </div>
+
+                    <div class="hero-value"
+                         th:text="${rutina.nivel}">
+                    </div>
+
+                </div>
+
+                <!-- Frecuencia -->
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="hero-label">
+
+                        <i class="bi bi-calendar-week"></i>
+                        Frecuencia
+
+                    </div>
+
+                    <div class="hero-value"
+                         th:text="${rutina.diasSemana
+                                   + ' días/semana'}">
+                    </div>
+
+                </div>
+
+                <!-- Duracion -->
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="hero-label">
+
+                        <i class="bi bi-clock"></i>
+                        Duración
+
+                    </div>
+
+                    <div class="hero-value"
+                         th:text="${rutina.duracionSemanas
+                                   + ' semanas'}">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr class="hero-divider">
+
+            <div class="d-flex flex-wrap gap-4">
+
+                <div>
+
+                    <i class="bi bi-hash"></i>
+
+                    Asignación:
+
+                    <strong th:text="${asignacion.idClienteRutina}">
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <i class="bi bi-calendar3"></i>
+
+                    <strong th:text="${asignacion.duracionDias
+                                      + ' días calendario'}">
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <i class="bi bi-activity"></i>
+
+                    <strong th:text="${(rutina.diasSemana
+                                      * rutina.duracionSemanas)
+                                      + ' sesiones previstas'}">
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ==========================================
+             5. ESTADISTICAS DEL ENTRENAMIENTO
+             ========================================== -->
+
+        <div class="row g-3 mb-4">
+
+            <!-- Total de ejercicios -->
+
+            <div class="col-6 col-xl-3">
+
+                <div class="stat-card">
+
+                    <div class="d-flex justify-content-between
+                                align-items-center gap-2">
+
+                        <div>
+
+                            <div class="stat-label">
+                                Total de ejercicios
+                            </div>
+
+                            <div class="stat-value"
+                                 th:text="${totalEjercicios}">
+                                0
+                            </div>
+
+                        </div>
+
+                        <div class="stat-icon icon-blue">
+
+                            <i class="bi bi-list-check"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Series semanales -->
+
+            <div class="col-6 col-xl-3">
+
+                <div class="stat-card">
+
+                    <div class="d-flex justify-content-between
+                                align-items-center gap-2">
+
+                        <div>
+
+                            <div class="stat-label">
+                                Series semanales
+                            </div>
+
+                            <div class="stat-value"
+                                 th:text="${totalSeries}">
+                                0
+                            </div>
+
+                        </div>
+
+                        <div class="stat-icon icon-green">
+
+                            <i class="bi bi-layers"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Semana actual -->
+
+            <div class="col-6 col-xl-3">
+
+                <div class="stat-card">
+
+                    <div class="d-flex justify-content-between
+                                align-items-center gap-2">
+
+                        <div>
+
+                            <div class="stat-label">
+                                Semana actual
+                            </div>
+
+                            <div class="stat-value"
+                                 th:text="${asignacion.semanaActual
+                                           + ' / '
+                                           + rutina.duracionSemanas}">
+                                0 / 0
+                            </div>
+
+                        </div>
+
+                        <div class="stat-icon icon-purple">
+
+                            <i class="bi bi-calendar-week"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Dias restantes -->
+
+            <div class="col-6 col-xl-3">
+
+                <div class="stat-card">
+
+                    <div class="d-flex justify-content-between
+                                align-items-center gap-2">
+
+                        <div>
+
+                            <div class="stat-label">
+                                Días restantes
+                            </div>
+
+                            <div class="stat-value"
+                                 th:text="${asignacion.diasRestantes}">
+                                0
+                            </div>
+
+                        </div>
+
+                        <div class="stat-icon icon-orange">
+
+                            <i class="bi bi-hourglass-split"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ==========================================
+             6. INFORMACION DEL ENTRENADOR
+             ========================================== -->
+
+        <div class="row g-4">
+
+            <div class="col-12 col-xl-6">
+
+                <div class="content-card">
+
+                    <h2 class="section-title">
+
+                        <i class="bi bi-person-badge"></i>
+                        Mi entrenador
+
+                    </h2>
+
+                    <div class="d-flex align-items-center gap-3 mb-4">
+
+                        <div class="trainer-avatar">
+
+                            <i class="bi bi-person"></i>
+
+                        </div>
+
+                        <div>
+
+                            <div class="trainer-name"
+                                 th:text="${rutina.entrenador.usuario.nombre
+                                           + ' '
+                                           + rutina.entrenador.usuario.apellidos}">
+                            </div>
+
+                            <div class="text-secondary small">
+
+                                Entrenador responsable del programa
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="row g-3">
+
+                        <!-- Correo electronico -->
+
+                        <div class="col-12">
+
+                            <div class="detail-box">
+
+                                <div class="detail-label">
+
+                                    <i class="bi bi-envelope"></i>
+                                    Correo electrónico
+
+                                </div>
+
+                                <div class="detail-value"
+                                     th:text="${rutina.entrenador.usuario.correo}">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Telefono -->
+
+                        <div class="col-12">
+
+                            <div class="detail-box">
+
+                                <div class="detail-label">
+
+                                    <i class="bi bi-telephone"></i>
+                                    Teléfono
+
+                                </div>
+
+                                <div class="detail-value"
+                                     th:text="${rutina.entrenador.usuario.telefono != null
+                                               and !#strings.isEmpty(
+                                               rutina.entrenador.usuario.telefono)
+                                               ? rutina.entrenador.usuario.telefono
+                                               : 'No registrado'}">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ==========================================
+                 7. INFORMACION DEL PERIODO
+                 ========================================== -->
+
+            <div class="col-12 col-xl-6">
+
+                <div class="content-card">
+
+                    <h2 class="section-title">
+
+                        <i class="bi bi-calendar-range"></i>
+                        Período de entrenamiento
+
+                    </h2>
+
+                    <div class="row g-3">
+
+                        <!-- Fecha de inicio -->
+
+                        <div class="col-6">
+
+                            <div class="detail-box">
+
+                                <div class="detail-label">
+                                    Fecha de inicio
+                                </div>
+
+                                <div class="detail-value"
+                                     th:text="${#temporals.format(
+                                               asignacion.fechaInicio,
+                                               'dd/MM/yyyy')}">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Fecha de finalizacion -->
+
+                        <div class="col-6">
+
+                            <div class="detail-box">
+
+                                <div class="detail-label">
+                                    Fecha de finalización
+                                </div>
+
+                                <div class="detail-value"
+                                     th:text="${#temporals.format(
+                                               asignacion.fechaFin,
+                                               'dd/MM/yyyy')}">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Duracion total -->
+
+                        <div class="col-6">
+
+                            <div class="detail-box">
+
+                                <div class="detail-label">
+                                    Duración total
+                                </div>
+
+                                <div class="detail-value"
+                                     th:text="${asignacion.duracionDias
+                                               + ' días'}">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Dias transcurridos -->
+
+                        <div class="col-6">
+
+                            <div class="detail-box">
+
+                                <div class="detail-label">
+                                    Días transcurridos
+                                </div>
+
+                                <div class="detail-value"
+                                     th:text="${asignacion.diasTranscurridos
+                                               + ' días'}">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Fecha de asignacion -->
+
+                        <div class="col-12">
+
+                            <div class="detail-box">
+
+                                <div class="detail-label">
+
+                                    <i class="bi bi-clock-history"></i>
+                                    Fecha de asignación
+
+                                </div>
+
+                                <div class="detail-value"
+                                     th:text="${#temporals.format(
+                                               asignacion.fechaAsignacion,
+                                               'dd/MM/yyyy HH:mm')}">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ==========================================
+             8. PROGRESO TEMPORAL
+             ========================================== -->
+
+        <div class="content-card">
+
+            <div class="d-flex justify-content-between
+                        align-items-center flex-wrap gap-2 mb-3">
+
+                <h2 class="section-title mb-0">
+
+                    <i class="bi bi-bar-chart-line"></i>
+                    Progreso temporal de mi programa
+
+                </h2>
+
+                <div class="progress-number"
+                     th:text="${asignacion.porcentajeProgreso + '%'}">
+
+                    0%
+
+                </div>
+
+            </div>
+
+            <div class="progress mb-3"
+                 role="progressbar"
+                 aria-label="Progreso temporal del entrenamiento"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 th:attr="aria-valuenow=${asignacion.porcentajeProgreso}">
+
+                <div class="progress-bar"
+                     th:style="|width: ${asignacion.porcentajeProgreso}%;|"
+                     th:classappend="${asignacion.estadoActual == 'FINALIZADA'
+                                     ? 'bg-success'
+                                     : ''}">
+                </div>
+
+            </div>
+
+            <div class="d-flex justify-content-between
+                        flex-wrap gap-2 small text-secondary">
+
+                <span th:text="${'Inicio: '
+                               + #temporals.format(
+                               asignacion.fechaInicio,
+                               'dd/MM/yyyy')}">
+                </span>
+
+                <span th:text="${'Finalización: '
+                               + #temporals.format(
+                               asignacion.fechaFin,
+                               'dd/MM/yyyy')}">
+                </span>
+
+            </div>
+
+            <div class="info-box mt-4">
+
+                <i class="bi bi-info-circle me-1"></i>
+
+                Este porcentaje representa el tiempo
+                transcurrido desde el inicio del programa.
+
+                No corresponde a una medición del rendimiento
+                físico ni a un registro de sesiones completadas.
+
+            </div>
+
+            <!-- Rutina pendiente -->
+
+            <div th:if="${asignacion.estadoActual == 'PENDIENTE'}"
+                 class="alert alert-info mt-3 mb-0">
+
+                <i class="bi bi-calendar-event me-2"></i>
+
+                Este programa todavía no ha iniciado.
+                Puedes consultar anticipadamente los ejercicios
+                que te fueron asignados.
+
+            </div>
+
+            <!-- Rutina proxima a finalizar -->
+
+            <div th:if="${asignacion.estadoActual == 'PROXIMA A FINALIZAR'}"
+                 class="alert alert-warning mt-3 mb-0">
+
+                <i class="bi bi-exclamation-triangle me-2"></i>
+
+                Tu programa está próximo a finalizar.
+                Consulta con tu entrenador sobre tu siguiente
+                rutina de entrenamiento.
+
+            </div>
+
+            <!-- Rutina finalizada -->
+
+            <div th:if="${asignacion.estadoActual == 'FINALIZADA'}"
+                 class="alert alert-success mt-3 mb-0">
+
+                <i class="bi bi-check2-all me-2"></i>
+
+                El período de este programa de entrenamiento
+                ha finalizado. Su información permanece
+                disponible en tu historial.
+
+            </div>
+
+            <!-- Rutina cancelada -->
+
+            <div th:if="${asignacion.estadoActual == 'CANCELADA'}"
+                 class="alert alert-danger mt-3 mb-0">
+
+                <i class="bi bi-x-circle me-2"></i>
+
+                Esta asignación fue cancelada y ya no constituye
+                tu programa de entrenamiento vigente.
+
+                Puedes consultar su información como parte
+                de tu historial.
+
+            </div>
+
+        </div>
+
+        <!-- ==========================================
+             9. INDICACIONES DEL ENTRENADOR
+             ========================================== -->
+
+        <div class="content-card">
+
+            <h2 class="section-title">
+
+                <i class="bi bi-chat-left-text"></i>
+                Indicaciones de mi entrenador
+
+            </h2>
+
+            <div class="observations-box"
+                 th:text="${asignacion.observaciones != null
+                           and !#strings.isEmpty(
+                           asignacion.observaciones)
+                           ? asignacion.observaciones
+                           : 'No se han registrado indicaciones adicionales.'}">
+            </div>
+
+        </div>
+
+        <!-- ==========================================
+             10. DISTRIBUCION DEL ENTRENAMIENTO
+             ========================================== -->
+
+        <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-3 mb-4">
+
+            <div>
+
+                <h2 class="section-title mb-1">
+
+                    <i class="bi bi-calendar-week"></i>
+                    Distribución del entrenamiento
+
+                </h2>
+
+                <p class="subtitle">
+
+                    Consulta los ejercicios, series, repeticiones,
+                    descansos e instrucciones de cada día.
+
+                </p>
+
+            </div>
+
+            <span class="badge text-bg-primary p-2"
+                  th:text="${rutina.diasSemana
+                            + ' días de entrenamiento'}">
+            </span>
+
+        </div>
+
+        <!-- ==========================================
+             11. RECORRER LOS DIAS
+             ========================================== -->
+
+        <div class="day-card"
+             th:each="dia : ${#numbers.sequence(
+                      1, rutina.diasSemana)}"
+             th:with="listaDia=${ejerciciosPorDia.get(dia)}">
+
+            <!-- Encabezado del dia -->
+
+            <div class="day-header">
+
+                <div class="d-flex justify-content-between
+                            align-items-center flex-wrap gap-3">
+
+                    <div class="d-flex align-items-center gap-3">
+
+                        <div class="day-icon">
+
+                            <i class="bi bi-calendar-event"></i>
+
+                        </div>
+
+                        <div>
+
+                            <div class="day-title"
+                                 th:text="${'Día ' + dia}">
+                            </div>
+
+                            <div class="day-subtitle"
+                                 th:text="${listaDia != null
+                                           ? #lists.size(listaDia)
+                                           + ' ejercicios asignados'
+                                           : '0 ejercicios asignados'}">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Resumen del dia -->
+
+                    <div class="day-summary">
+
+                        <div th:if="${listaDia != null
+                                     and !#lists.isEmpty(listaDia)}"
+                             class="summary-item">
+
+                            <i class="bi bi-layers"></i>
+
+                            <strong th:text="${#aggregates.sum(
+                                              listaDia.![series])}">
+                            </strong>
+
+                            series
+
+                        </div>
+
+                        <span th:if="${listaDia != null
+                                      and !#lists.isEmpty(listaDia)}"
+                              class="badge text-bg-success">
+
+                            <i class="bi bi-check-circle"></i>
+                            Configurado
+
+                        </span>
+
+                        <span th:if="${listaDia == null
+                                      or #lists.isEmpty(listaDia)}"
+                              class="badge text-bg-warning">
+
+                            Sin ejercicios
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Contenido del dia -->
+
+            <div class="day-body">
+
+                <div th:if="${listaDia != null
+                              and !#lists.isEmpty(listaDia)}"
+                     class="table-responsive">
+
+                    <table class="table align-middle">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Orden</th>
+                                <th>Ejercicio</th>
+                                <th>Series</th>
+                                <th>Repeticiones</th>
+                                <th>Descanso</th>
+                                <th>Observaciones</th>
+                                <th>Instrucciones</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:each="registro : ${listaDia}">
+
+                                <!-- Orden -->
+
+                                <td>
+
+                                    <span class="order-number"
+                                          th:text="${registro.orden}">
+                                    </span>
+
+                                </td>
+
+                                <!-- Nombre del ejercicio -->
+
+                                <td>
+
+                                    <div class="exercise-name"
+                                         th:text="${registro.ejercicio.nombre}">
+                                    </div>
+
+                                    <div th:if="${registro.ejercicio.categoria != null}"
+                                         class="small text-secondary mt-1"
+                                         th:text="${registro.ejercicio.categoria.nombre}">
+                                    </div>
+
+                                </td>
+
+                                <!-- Series -->
+
+                                <td>
+
+                                    <strong th:text="${registro.series}">
+                                    </strong>
+
+                                </td>
+
+                                <!-- Repeticiones -->
+
+                                <td th:text="${registro.repeticiones}">
+                                </td>
+
+                                <!-- Descanso -->
+
+                                <td class="text-nowrap">
+
+                                    <i class="bi bi-stopwatch text-primary">
+                                    </i>
+
+                                    <span th:text="${registro.descansoSegundos
+                                                    + ' s'}">
+                                    </span>
+
+                                </td>
+
+                                <!-- Observaciones -->
+
+                                <td>
+
+                                    <div class="exercise-observation"
+                                         th:text="${registro.observaciones != null
+                                                   and !#strings.isEmpty(
+                                                   registro.observaciones)
+                                                   ? registro.observaciones
+                                                   : 'Sin observaciones'}">
+                                    </div>
+
+                                </td>
+
+                                <!-- Instrucciones -->
+
+                                <td>
+
+                                    <button type="button"
+                                            class="btn btn-sm btn-outline-primary
+                                                   text-nowrap"
+                                            data-bs-toggle="modal"
+                                            th:attr="data-bs-target=|#ejercicioModal${registro.idRutinaEjercicio}|">
+
+                                        <i class="bi bi-info-circle"></i>
+                                        Ver ejercicio
+
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- Estado vacio -->
+
+                <div th:if="${listaDia == null
+                              or #lists.isEmpty(listaDia)}"
+                     class="empty-state">
+
+                    <i class="bi bi-clipboard empty-state-icon">
+                    </i>
+
+                    <h6>
+                        No hay ejercicios asignados
+                    </h6>
+
+                    <p class="small mb-0">
+
+                        No existen ejercicios registrados
+                        para este día de entrenamiento.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ==========================================
+             12. MODALES DE INFORMACION DE EJERCICIOS
+             ========================================== -->
+
+        <th:block th:each="dia : ${#numbers.sequence(
+                             1, rutina.diasSemana)}"
+                  th:with="listaDia=${ejerciciosPorDia.get(dia)}">
+
+            <th:block th:if="${listaDia != null}">
+
+                <div class="modal fade"
+                     th:each="registro : ${listaDia}"
+                     th:id="|ejercicioModal${registro.idRutinaEjercicio}|"
+                     th:attr="aria-labelledby=|ejercicioTitulo${registro.idRutinaEjercicio}|"
+                     tabindex="-1"
+                     aria-hidden="true">
+
+                    <div class="modal-dialog modal-lg
+                                modal-dialog-centered
+                                modal-dialog-scrollable">
+
+                        <div class="modal-content">
+
+                            <!-- Encabezado del modal -->
+
+                            <div class="modal-header">
+
+                                <h5 class="modal-title"
+                                    th:id="|ejercicioTitulo${registro.idRutinaEjercicio}|">
+
+                                    <i class="bi bi-activity text-primary">
+                                    </i>
+
+                                    <span th:text="${registro.ejercicio.nombre}">
+                                    </span>
+
+                                </h5>
+
+                                <button type="button"
+                                        class="btn-close"
+                                        data-bs-dismiss="modal"
+                                        aria-label="Cerrar">
+                                </button>
+
+                            </div>
+
+                            <!-- Contenido del modal -->
+
+                            <div class="modal-body">
+
+                                <div class="row g-3 mb-4">
+
+                                    <!-- Categoria -->
+
+                                    <div class="col-6">
+
+                                        <div class="detail-box">
+
+                                            <div class="detail-label">
+                                                Categoría
+                                            </div>
+
+                                            <div class="detail-value"
+                                                 th:text="${registro.ejercicio.categoria != null
+                                                           ? registro.ejercicio.categoria.nombre
+                                                           : 'Sin categoría'}">
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- Nivel -->
+
+                                    <div class="col-6">
+
+                                        <div class="detail-box">
+
+                                            <div class="detail-label">
+                                                Nivel
+                                            </div>
+
+                                            <div class="detail-value"
+                                                 th:text="${registro.ejercicio.nivel}">
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- Descripcion -->
+
+                                <h6 class="fw-bold">
+
+                                    <i class="bi bi-card-text text-primary">
+                                    </i>
+
+                                    Descripción del ejercicio
+
+                                </h6>
+
+                                <div class="exercise-details mb-4"
+                                     th:text="${registro.ejercicio.descripcion != null
+                                               and !#strings.isEmpty(
+                                               registro.ejercicio.descripcion)
+                                               ? registro.ejercicio.descripcion
+                                               : 'No se ha registrado una descripción.'}">
+                                </div>
+
+                                <!-- Instrucciones -->
+
+                                <h6 class="fw-bold">
+
+                                    <i class="bi bi-list-check text-primary">
+                                    </i>
+
+                                    Instrucciones de ejecución
+
+                                </h6>
+
+                                <div class="exercise-details mb-4"
+                                     th:text="${registro.ejercicio.instrucciones != null
+                                               and !#strings.isEmpty(
+                                               registro.ejercicio.instrucciones)
+                                               ? registro.ejercicio.instrucciones
+                                               : 'Consulta con tu entrenador sobre la técnica de ejecución.'}">
+                                </div>
+
+                                <!-- Configuracion personalizada -->
+
+                                <h6 class="fw-bold mb-3">
+
+                                    <i class="bi bi-clipboard-check text-primary">
+                                    </i>
+
+                                    Configuración asignada por mi entrenador
+
+                                </h6>
+
+                                <div class="row g-3 mb-4">
+
+                                    <!-- Series -->
+
+                                    <div class="col-4">
+
+                                        <div class="detail-box">
+
+                                            <div class="detail-label">
+                                                Series
+                                            </div>
+
+                                            <div class="detail-value"
+                                                 th:text="${registro.series}">
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- Repeticiones -->
+
+                                    <div class="col-4">
+
+                                        <div class="detail-box">
+
+                                            <div class="detail-label">
+                                                Repeticiones
+                                            </div>
+
+                                            <div class="detail-value"
+                                                 th:text="${registro.repeticiones}">
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- Descanso -->
+
+                                    <div class="col-4">
+
+                                        <div class="detail-box">
+
+                                            <div class="detail-label">
+                                                Descanso
+                                            </div>
+
+                                            <div class="detail-value"
+                                                 th:text="${registro.descansoSegundos
+                                                           + ' s'}">
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- Observaciones -->
+
+                                <h6 class="fw-bold">
+
+                                    <i class="bi bi-chat-left-text text-primary">
+                                    </i>
+
+                                    Observaciones del entrenador
+
+                                </h6>
+
+                                <div class="observations-box"
+                                     th:text="${registro.observaciones != null
+                                               and !#strings.isEmpty(
+                                               registro.observaciones)
+                                               ? registro.observaciones
+                                               : 'No existen observaciones adicionales.'}">
+                                </div>
+
+                            </div>
+
+                            <!-- Pie del modal -->
+
+                            <div class="modal-footer">
+
+                                <button type="button"
+                                        class="btn btn-secondary"
+                                        data-bs-dismiss="modal">
+
+                                    <i class="bi bi-x-lg"></i>
+                                    Cerrar
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </th:block>
+
+        </th:block>
+
+        <!-- ==========================================
+             13. INFORMACION GENERAL
+             ========================================== -->
+
+        <div class="content-card">
+
+            <h2 class="section-title">
+
+                <i class="bi bi-info-circle"></i>
+                Información importante
+
+            </h2>
+
+            <div class="info-box">
+
+                <i class="bi bi-shield-check me-1"></i>
+
+                Este programa fue configurado por tu entrenador.
+
+                Los ejercicios, las series, las repeticiones
+                y los tiempos de descanso deben interpretarse
+                de acuerdo con las indicaciones recibidas.
+
+                Si necesitas realizar modificaciones o tienes
+                dudas sobre la ejecución de un ejercicio,
+                consulta con tu entrenador responsable.
+
+            </div>
+
+        </div>
+
+        <!-- ==========================================
+             14. BOTONES INFERIORES
+             ========================================== -->
+
+        <div class="d-flex justify-content-end
+                    flex-wrap gap-2 mb-4">
+
+            <a th:href="@{/cliente/dashboard}"
+               class="btn btn-outline-secondary">
+
+                <i class="bi bi-house-door"></i>
+                Ir al dashboard
+
+            </a>
+
+            <a th:href="@{/cliente/rutina}"
+               class="btn btn-primary">
+
+                <i class="bi bi-arrow-left"></i>
+                Volver a mis rutinas
+
+            </a>
+
+        </div>
+
+        <!-- ==========================================
+             15. PIE DE PAGINA
+             ========================================== -->
+
+        <footer class="footer-text">
+
+            © 2026 Fidness Web |
+            Sistema de gestión integral de gimnasio
+
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mis reservas | Fidness Web</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        /* ==========================================
+           1. VARIABLES GENERALES
+           ========================================== */
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --background: #f1f5f9;
+            --text: #14213d;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            font-family: Arial, sans-serif;
+            color: var(--text);
+        }
+
+        /* ==========================================
+           2. ENCABEZADO
+           ========================================== */
+
+        .page-title {
+            color: var(--text);
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 15px;
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            color: var(--text);
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        /* ==========================================
+           3. TARJETAS ESTADISTICAS
+           ========================================== */
+
+        .stat-card {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            height: 100%;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, .04);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            color: var(--text);
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            flex-shrink: 0;
+        }
+
+        .icon-blue {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .icon-orange {
+            background: #fff7ed;
+            color: #ea580c;
+        }
+
+        .icon-green {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .icon-red {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .icon-gray {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        /* ==========================================
+           4. TARJETA DEL HISTORIAL
+           ========================================== */
+
+        .content-card {
+            background: white;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, .04);
+        }
+
+        /* ==========================================
+           5. TABLA DE RESERVAS
+           ========================================== */
+
+        .table {
+            margin-bottom: 0;
+            font-size: 14px;
+        }
+
+        .table thead th {
+            color: #334155;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 15px;
+            background: #f8fafc;
+            white-space: nowrap;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table tbody td {
+            vertical-align: middle;
+            padding: 18px 15px;
+            color: var(--text);
+        }
+
+        .table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-hover tbody tr:hover {
+            --bs-table-bg-state: #f8fafc;
+        }
+
+        .table-responsive {
+            border-radius: 8px;
+        }
+
+        .reservation-id {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            height: 34px;
+            padding: 0 8px;
+            background: #eff6ff;
+            color: var(--primary);
+            font-weight: 700;
+            border-radius: 8px;
+        }
+
+        .class-name {
+            color: var(--text);
+            font-weight: 700;
+            min-width: 130px;
+        }
+
+        .trainer-name {
+            color: #475569;
+            min-width: 150px;
+        }
+
+        /* ==========================================
+           6. ESTADOS DE LAS RESERVAS
+           ========================================== */
+
+        .reservation-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-confirmed {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .status-cancelled {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        /* ==========================================
+           7. INFORMACION GENERAL
+           ========================================== */
+
+        .info-box {
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-left: 4px solid var(--primary);
+            border-radius: 9px;
+            padding: 18px;
+            color: #1e40af;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .status-description {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .status-description:last-child {
+            margin-bottom: 0;
+        }
+
+        .status-description-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .status-description-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .status-description-text {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* ==========================================
+           8. BOTONES Y ALERTAS
+           ========================================== */
+
+        .btn-primary {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+
+        .btn-outline-danger {
+            border-radius: 7px;
+        }
+
+        .alert {
+            border-radius: 10px;
+        }
+
+        /* ==========================================
+           9. ESTADO SIN RESERVAS
+           ========================================== */
+
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--muted);
+        }
+
+        .empty-state-icon {
+            display: block;
+            font-size: 48px;
+            color: #94a3b8;
+            margin-bottom: 18px;
+        }
+
+        .empty-state h5 {
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        /* ==========================================
+           10. PIE DE PAGINA
+           ========================================== */
+
+        .footer-text {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+            padding: 20px 0 10px;
+        }
+
+        /* ==========================================
+           11. DISEÑO RESPONSIVO
+           ========================================== */
+
+        @media (max-width: 768px) {
+
+            .page-title {
+                font-size: 26px;
+            }
+
+            .content-card {
+                padding: 20px;
+            }
+
+            .stat-card {
+                padding: 16px;
+            }
+
+            .stat-value {
+                font-size: 23px;
+            }
+
+            .table thead th,
+            .table tbody td {
+                padding: 12px;
+            }
+
+            .empty-state {
+                padding: 35px 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start !important;
+            }
+
+            .page-header .btn {
+                width: 100%;
+            }
+
+            .content-card {
+                padding: 16px;
+            }
+
+            .stat-card {
+                padding: 12px;
+            }
+
+            .stat-icon {
+                width: 34px;
+                height: 34px;
+                font-size: 17px;
+            }
+
+            .stat-label {
+                font-size: 11px;
+            }
+
+            .stat-value {
+                font-size: 21px;
+            }
+
+            .info-box {
+                padding: 15px;
+            }
+        }
+
+    </style>
+
+    <!-- MENU LATERAL COMPARTIDO -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/cliente-sidebar.css}">
+
+</head>
+
+<body>
+
+    <!-- ==========================================
+         1. MENU LATERAL REUTILIZABLE
+         ========================================== -->
+
+    <aside th:replace="~{fragments/cliente-sidebar :: menu('reservas')}">
+    </aside>
+
+    <main class="main-content">
+
+        <!-- ==========================================
+             2. ENCABEZADO
+             ========================================== -->
+
+        <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-3
+                    mb-4 page-header">
+
+            <div>
+
+                <h1 class="page-title">
+                    Mis reservas
+                </h1>
+
+                <p class="subtitle">
+
+                    Consulta y administra tus reservas
+                    de entrenamiento.
+
+                </p>
+
+            </div>
+
+            <a th:href="@{/cliente/reservas/disponibles}"
+               class="btn btn-primary">
+
+                <i class="bi bi-calendar-plus me-1"></i>
+                Reservar clase
+
+            </a>
+
+        </div>
+
+        <!-- ==========================================
+             3. MENSAJES DEL SISTEMA
+             ========================================== -->
+
+        <!-- Mensaje de exito -->
+
+        <div th:if="${mensaje}"
+             class="alert alert-success alert-dismissible fade show"
+             role="alert">
+
+            <i class="bi bi-check-circle me-2"></i>
+
+            <span th:text="${mensaje}"></span>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+
+        <!-- Mensaje de error -->
+
+        <div th:if="${mensajeError}"
+             class="alert alert-danger alert-dismissible fade show"
+             role="alert">
+
+            <i class="bi bi-exclamation-triangle me-2"></i>
+
+            <span th:text="${mensajeError}"></span>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+
+        <!-- ==========================================
+             4. ESTADISTICAS DE RESERVAS
+             ========================================== -->
+
+        <div class="row row-cols-2 row-cols-md-3
+                    row-cols-xl-5 g-3 mb-4">
+
+            <!-- Total de reservas -->
+
+            <div class="col">
+
+                <div class="stat-card">
+
+                    <div class="d-flex justify-content-between
+                                align-items-center gap-2">
+
+                        <div>
+
+                            <div class="stat-label">
+                                Total de reservas
+                            </div>
+
+                            <div class="stat-value"
+                                 th:text="${#lists.size(reservas)}">
+                                0
+                            </div>
+
+                        </div>
+
+                        <div class="stat-icon icon-blue">
+
+                            <i class="bi bi-calendar-week"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Reservas pendientes -->
+
+            <div class="col">
+
+                <div class="stat-card">
+
+                    <div class="d-flex justify-content-between
+                                align-items-center gap-2">
+
+                        <div>
+
+                            <div class="stat-label">
+                                Pendientes
+                            </div>
+
+                            <div class="stat-value"
+                                 th:text="${#lists.size(
+                                           reservas.?[estado == 'PENDIENTE'])}">
+                                0
+                            </div>
+
+                        </div>
+
+                        <div class="stat-icon icon-orange">
+
+                            <i class="bi bi-hourglass-split"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Reservas confirmadas -->
+
+            <div class="col">
+
+                <div class="stat-card">
+
+                    <div class="d-flex justify-content-between
+                                align-items-center gap-2">
+
+                        <div>
+
+                            <div class="stat-label">
+                                Confirmadas
+                            </div>
+
+                            <div class="stat-value"
+                                 th:text="${#lists.size(
+                                           reservas.?[estado == 'CONFIRMADA'])}">
+                                0
+                            </div>
+
+                        </div>
+
+                        <div class="stat-icon icon-green">
+
+                            <i class="bi bi-check-circle"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Reservas rechazadas -->
+
+            <div class="col">
+
+                <div class="stat-card">
+
+                    <div class="d-flex justify-content-between
+                                align-items-center gap-2">
+
+                        <div>
+
+                            <div class="stat-label">
+                                Rechazadas
+                            </div>
+
+                            <div class="stat-value"
+                                 th:text="${#lists.size(
+                                           reservas.?[estado == 'RECHAZADA'])}">
+                                0
+                            </div>
+
+                        </div>
+
+                        <div class="stat-icon icon-red">
+
+                            <i class="bi bi-x-circle"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Reservas canceladas -->
+
+            <div class="col">
+
+                <div class="stat-card">
+
+                    <div class="d-flex justify-content-between
+                                align-items-center gap-2">
+
+                        <div>
+
+                            <div class="stat-label">
+                                Canceladas
+                            </div>
+
+                            <div class="stat-value"
+                                 th:text="${#lists.size(
+                                           reservas.?[estado == 'CANCELADA'])}">
+                                0
+                            </div>
+
+                        </div>
+
+                        <div class="stat-icon icon-gray">
+
+                            <i class="bi bi-slash-circle"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ==========================================
+             5. HISTORIAL DE RESERVAS
+             ========================================== -->
+
+        <div class="content-card">
+
+            <div class="d-flex justify-content-between
+                        align-items-center flex-wrap gap-2 mb-4">
+
+                <h2 class="section-title mb-0">
+
+                    <i class="bi bi-clock-history me-1"></i>
+                    Historial de reservas
+
+                </h2>
+
+                <span class="badge text-bg-secondary"
+                      th:text="${#lists.size(reservas)
+                                + ' registros'}">
+
+                    0 registros
+
+                </span>
+
+            </div>
+
+            <!-- Tabla de reservas -->
+
+            <div class="table-responsive"
+                 th:if="${!#lists.isEmpty(reservas)}">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Clase</th>
+                            <th>Fecha</th>
+                            <th>Hora</th>
+                            <th>Entrenador</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="reserva : ${reservas}">
+
+                            <!-- ID de la reserva -->
+
+                            <td>
+
+                                <span class="reservation-id"
+                                      th:text="${reserva.idReserva}">
+
+                                    1
+
+                                </span>
+
+                            </td>
+
+                            <!-- Nombre de la clase -->
+
+                            <td>
+
+                                <div class="class-name"
+                                     th:text="${reserva.clase.nombre}">
+
+                                    Nombre de la clase
+
+                                </div>
+
+                            </td>
+
+                            <!-- Fecha -->
+
+                            <td class="text-nowrap">
+
+                                <i class="bi bi-calendar-event
+                                          text-primary me-1">
+                                </i>
+
+                                <span th:text="${#temporals.format(
+                                                reserva.clase.fecha,
+                                                'dd/MM/yyyy')}">
+
+                                    20/11/2026
+
+                                </span>
+
+                            </td>
+
+                            <!-- Hora -->
+
+                            <td class="text-nowrap">
+
+                                <i class="bi bi-clock
+                                          text-primary me-1">
+                                </i>
+
+                                <span th:text="${#temporals.format(
+                                                reserva.clase.horaInicio,
+                                                'HH:mm')}">
+
+                                    09:00
+
+                                </span>
+
+                            </td>
+
+                            <!-- Entrenador -->
+
+                            <td>
+
+                                <div class="trainer-name"
+                                     th:text="${reserva.clase.entrenador.usuario.nombre
+                                               + ' '
+                                               + reserva.clase.entrenador.usuario.apellidos}">
+
+                                    Nombre del entrenador
+
+                                </div>
+
+                            </td>
+
+                            <!-- ==================================
+                                 ESTADO DE LA RESERVA
+                                 ================================== -->
+
+                            <td>
+
+                                <!-- Pendiente -->
+
+                                <span th:if="${reserva.estado == 'PENDIENTE'}"
+                                      class="reservation-status status-pending">
+
+                                    <i class="bi bi-hourglass-split"></i>
+                                    Pendiente
+
+                                </span>
+
+                                <!-- Confirmada -->
+
+                                <span th:if="${reserva.estado == 'CONFIRMADA'}"
+                                      class="reservation-status status-confirmed">
+
+                                    <i class="bi bi-check-circle"></i>
+                                    Confirmada
+
+                                </span>
+
+                                <!-- Rechazada -->
+
+                                <span th:if="${reserva.estado == 'RECHAZADA'}"
+                                      class="reservation-status status-rejected">
+
+                                    <i class="bi bi-x-circle"></i>
+                                    Rechazada
+
+                                </span>
+
+                                <!-- Cancelada -->
+
+                                <span th:if="${reserva.estado == 'CANCELADA'}"
+                                      class="reservation-status status-cancelled">
+
+                                    <i class="bi bi-slash-circle"></i>
+                                    Cancelada
+
+                                </span>
+
+                            </td>
+
+                            <!-- ==================================
+                                 ACCIONES
+                                 ================================== -->
+
+                            <td>
+
+                                <!-- Cancelar reserva -->
+
+                                <form th:if="${reserva.estado == 'PENDIENTE'
+                                             or reserva.estado == 'CONFIRMADA'}"
+
+                                      th:action="@{/cliente/reservas/cancelar/{idReserva}(idReserva=${reserva.idReserva})}"
+
+                                      method="post"
+
+                                      onsubmit="return confirm('¿Deseas cancelar esta reserva?');">
+
+                                    <button type="submit"
+                                            class="btn btn-outline-danger
+                                                   btn-sm text-nowrap">
+
+                                        <i class="bi bi-x-circle me-1"></i>
+                                        Cancelar
+
+                                    </button>
+
+                                </form>
+
+                                <!-- Sin acciones disponibles -->
+
+                                <span th:unless="${reserva.estado == 'PENDIENTE'
+                                                 or reserva.estado == 'CONFIRMADA'}"
+
+                                      class="text-secondary small text-nowrap">
+
+                                    Sin acciones
+
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- ==========================================
+                 6. SIN RESERVAS REGISTRADAS
+                 ========================================== -->
+
+            <div th:if="${#lists.isEmpty(reservas)}"
+                 class="empty-state">
+
+                <i class="bi bi-calendar-x empty-state-icon">
+                </i>
+
+                <h5>
+                    Todavía no tienes reservas
+                </h5>
+
+                <p class="mb-4">
+
+                    Explora las clases disponibles
+                    y solicita tu primera reserva.
+
+                    Las solicitudes que realices aparecerán
+                    en esta sección.
+
+                </p>
+
+                <a th:href="@{/cliente/reservas/disponibles}"
+                   class="btn btn-primary">
+
+                    <i class="bi bi-calendar-plus me-1"></i>
+                    Ver clases disponibles
+
+                </a>
+
+            </div>
+
+            <!-- Informacion del historial -->
+
+            <div th:if="${!#lists.isEmpty(reservas)}"
+                 class="info-box mt-4">
+
+                <i class="bi bi-info-circle me-1"></i>
+
+                Puedes consultar el estado de tus solicitudes
+                y cancelar las reservas pendientes o confirmadas.
+
+                Las reservas rechazadas y canceladas permanecen
+                disponibles como parte de tu historial.
+
+            </div>
+
+        </div>
+
+        <!-- ==========================================
+             7. INFORMACION SOBRE LOS ESTADOS
+             ========================================== -->
+
+        <div class="content-card">
+
+            <h2 class="section-title">
+
+                <i class="bi bi-info-circle me-1"></i>
+                Estados de mis reservas
+
+            </h2>
+
+            <div class="row g-4">
+
+                <!-- Estado pendiente -->
+
+                <div class="col-12 col-lg-6">
+
+                    <div class="status-description">
+
+                        <div class="status-description-icon icon-orange">
+
+                            <i class="bi bi-hourglass-split"></i>
+
+                        </div>
+
+                        <div>
+
+                            <div class="status-description-title">
+
+                                Pendiente
+
+                            </div>
+
+                            <div class="status-description-text">
+
+                                Tu solicitud ha sido registrada
+                                y está a la espera de una respuesta
+                                del entrenador responsable.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Estado confirmado -->
+
+                <div class="col-12 col-lg-6">
+
+                    <div class="status-description">
+
+                        <div class="status-description-icon icon-green">
+
+                            <i class="bi bi-check-circle"></i>
+
+                        </div>
+
+                        <div>
+
+                            <div class="status-description-title">
+
+                                Confirmada
+
+                            </div>
+
+                            <div class="status-description-text">
+
+                                El entrenador ha aprobado tu solicitud
+                                de participación en la clase.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Estado rechazado -->
+
+                <div class="col-12 col-lg-6">
+
+                    <div class="status-description">
+
+                        <div class="status-description-icon icon-red">
+
+                            <i class="bi bi-x-circle"></i>
+
+                        </div>
+
+                        <div>
+
+                            <div class="status-description-title">
+
+                                Rechazada
+
+                            </div>
+
+                            <div class="status-description-text">
+
+                                Tu solicitud de participación
+                                no fue aprobada por el entrenador.
+
+                                Puedes consultar otras clases disponibles.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Estado cancelado -->
+
+                <div class="col-12 col-lg-6">
+
+                    <div class="status-description">
+
+                        <div class="status-description-icon icon-gray">
+
+                            <i class="bi bi-slash-circle"></i>
+
+                        </div>
+
+                        <div>
+
+                            <div class="status-description-title">
+
+                                Cancelada
+
+                            </div>
+
+                            <div class="status-description-text">
+
+                                La reserva ha sido cancelada
+                                y ya no representa una solicitud
+                                de participación activa.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ==========================================
+             8. BOTONES INFERIORES
+             ========================================== -->
+
+        <div class="d-flex justify-content-end
+                    flex-wrap gap-2 mb-4">
+
+            <a th:href="@{/cliente/dashboard}"
+               class="btn btn-outline-secondary">
+
+                <i class="bi bi-arrow-left me-1"></i>
+                Volver al dashboard
+
+            </a>
+
+            <a th:href="@{/cliente/reservas/disponibles}"
+               class="btn btn-primary">
+
+                <i class="bi bi-calendar-plus me-1"></i>
+                Reservar otra clase
+
+            </a>
+
+        </div>
+
+        <!-- ==========================================
+             9. PIE DE PAGINA
+             ========================================== -->
+
+        <footer class="footer-text">
+
+            © 2026 Fidness Web |
+            Sistema de gestión integral de gimnasio
+
+        </footer>
+
+    </main>
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+</body>
+
+</html>
